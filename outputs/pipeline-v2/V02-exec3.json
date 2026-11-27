@@ -1,0 +1,170 @@
+{
+  "id": "V02",
+  "modo": "pipeline-v2",
+  "entrada": {
+    "canal": "LinkedIn",
+    "mensagem": "Bom dia, represento uma empresa de software de RH e acredito que uma parceria entre nossas soluções seria interessante para os dois lados."
+  },
+  "flags": [
+    "texto_nulo_normalizado:empresa",
+    "texto_nulo_normalizado:cargo",
+    "texto_nulo_normalizado:dor",
+    "texto_nulo_normalizado:prazo_texto",
+    "texto_nulo_normalizado:sistema_atual",
+    "score_diferente_da_soma"
+  ],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 702,
+        "completion_tokens": 22
+      },
+      "saida": {
+        "classificacao": "frio",
+        "motivo": "Mensagem genérica sem necessidade clara ou sinal de compra."
+      },
+      "ms": 904
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "texto_nulo_normalizado:empresa",
+        "texto_nulo_normalizado:cargo",
+        "texto_nulo_normalizado:dor",
+        "texto_nulo_normalizado:prazo_texto",
+        "texto_nulo_normalizado:sistema_atual"
+      ],
+      "tokens": {
+        "prompt_tokens": 1098,
+        "completion_tokens": 152
+      },
+      "saida": {
+        "empresa": null,
+        "setor": "software de RH",
+        "eh_industria": null,
+        "funcionarios": null,
+        "cargo": null,
+        "papel_decisao": "desconhecido",
+        "dor": null,
+        "pedido_explicito": "nenhum",
+        "prazo_texto": null,
+        "prazo_meses": null,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": true,
+        "motivo_fora_do_perfil": "empresa fora do perfil: fornecedores oferecendo produtos ou serviços",
+        "evidencias": [
+          {
+            "campo": "setor",
+            "trecho": "empresa de software de RH"
+          },
+          {
+            "campo": "fora_do_perfil",
+            "trecho": "empresa fora do perfil: fornecedores oferecendo produtos ou serviços"
+          }
+        ]
+      },
+      "ms": 3059
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "score_diferente_da_soma"
+      ],
+      "tokens": {
+        "prompt_tokens": 801,
+        "completion_tokens": 58
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "teto fora do perfil",
+            "pontos": -2
+          }
+        ],
+        "score": 0,
+        "justificativa": "O lead está fora do perfil, o que limita o score a 2. Além disso, não há necessidade clara ou sinal de compra."
+      },
+      "ms": 1325
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 871,
+        "completion_tokens": 69
+      },
+      "saida": {
+        "acao": "descartar",
+        "responsavel": "nenhum",
+        "prazo_contato": "sem_contato",
+        "mensagem_sugerida": "Agradecemos seu contato, mas no momento não podemos oferecer soluções que atendam suas necessidades. Desejamos sucesso em sua busca!",
+        "motivo": "empresa fora do perfil: fornecedores oferecendo produtos ou serviços"
+      },
+      "ms": 1371
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "Mensagem genérica sem necessidade clara ou sinal de compra.",
+    "extracao": {
+      "empresa": null,
+      "setor": "software de RH",
+      "eh_industria": null,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "nenhum",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": true,
+      "motivo_fora_do_perfil": "empresa fora do perfil: fornecedores oferecendo produtos ou serviços",
+      "evidencias": [
+        {
+          "campo": "setor",
+          "trecho": "empresa de software de RH"
+        },
+        {
+          "campo": "fora_do_perfil",
+          "trecho": "empresa fora do perfil: fornecedores oferecendo produtos ou serviços"
+        }
+      ]
+    },
+    "score": 0,
+    "criterios_score": [
+      {
+        "criterio": "teto fora do perfil",
+        "pontos": -2
+      }
+    ],
+    "justificativa_score": "O lead está fora do perfil, o que limita o score a 2. Além disso, não há necessidade clara ou sinal de compra.",
+    "acao": "descartar",
+    "responsavel": "nenhum",
+    "prazo_contato": "sem_contato",
+    "mensagem_sugerida": "Agradecemos seu contato, mas no momento não podemos oferecer soluções que atendam suas necessidades. Desejamos sucesso em sua busca!",
+    "motivo_acao": "empresa fora do perfil: fornecedores oferecendo produtos ou serviços"
+  },
+  "tokens": {
+    "prompt_tokens": 3472,
+    "completion_tokens": 301
+  },
+  "custo": 0.0007014,
+  "ms": 6659
+}

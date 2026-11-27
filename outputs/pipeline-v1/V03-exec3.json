@@ -1,0 +1,241 @@
+{
+  "id": "V03",
+  "modo": "pipeline-v1",
+  "entrada": {
+    "canal": "formulário do site",
+    "mensagem": "Somos uma fábrica de calçados de Franca com uns 120 trabalhadores. Nosso contador sugeriu trocarmos o sistema, mas ainda não decidimos nada. O que vocês oferecem?"
+  },
+  "flags": [
+    "texto_nulo_normalizado:sistema_atual",
+    "extracao_sem_evidencia:sistema_atual"
+  ],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 660,
+        "completion_tokens": 26
+      },
+      "saida": {
+        "classificacao": "morno",
+        "motivo": "interesse em trocar de sistema, mas sem decisão clara ou prazo próximo."
+      },
+      "ms": 866
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "texto_nulo_normalizado:sistema_atual",
+        "extracao_sem_evidencia:sistema_atual"
+      ],
+      "tokens": {
+        "prompt_tokens": 1110,
+        "completion_tokens": 190
+      },
+      "saida": {
+        "empresa": "fábrica de calçados",
+        "setor": "calçados",
+        "eh_industria": true,
+        "funcionarios": 120,
+        "cargo": "contador",
+        "papel_decisao": "influenciador",
+        "dor": "trocar o sistema",
+        "pedido_explicito": "nenhum",
+        "prazo_texto": "ainda não decidimos nada",
+        "prazo_meses": null,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "empresa",
+            "trecho": "fábrica de calçados"
+          },
+          {
+            "campo": "funcionarios",
+            "trecho": "uns 120 trabalhadores"
+          },
+          {
+            "campo": "cargo",
+            "trecho": "Nosso contador sugeriu"
+          },
+          {
+            "campo": "dor",
+            "trecho": "trocar o sistema"
+          },
+          {
+            "campo": "prazo_texto",
+            "trecho": "ainda não decidimos nada"
+          }
+        ]
+      },
+      "ms": 3917
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 825,
+        "completion_tokens": 174
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "dor preenchida",
+            "pontos": 2
+          },
+          {
+            "criterio": "papel de decisão = influenciador",
+            "pontos": 1
+          },
+          {
+            "criterio": "porte no perfil (120 funcionários)",
+            "pontos": 1
+          },
+          {
+            "criterio": "é indústria",
+            "pontos": 1
+          },
+          {
+            "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+            "pontos": 0
+          },
+          {
+            "criterio": "prazo de até 3 meses",
+            "pontos": 0
+          },
+          {
+            "criterio": "orçamento = não informado",
+            "pontos": 0
+          },
+          {
+            "criterio": "ajuste de faixa para morno",
+            "pontos": 0
+          }
+        ],
+        "score": 5,
+        "justificativa": "O lead apresenta uma dor clara e está dentro do perfil, mas não possui um pedido explícito e não há um prazo definido, resultando em um score na faixa morna."
+      },
+      "ms": 2739
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1133,
+        "completion_tokens": 84
+      },
+      "saida": {
+        "acao": "qualificar_mais",
+        "responsavel": "sdr",
+        "prazo_contato": "ate_2_dias",
+        "mensagem_sugerida": "Olá! Vi que você está considerando trocar de sistema. Gostaria de entender melhor suas necessidades e o que está impedindo essa decisão. Podemos conversar nos próximos dias?",
+        "motivo": "interesse em trocar de sistema, mas sem decisão clara ou prazo próximo."
+      },
+      "ms": 1339
+    }
+  ],
+  "resultado": {
+    "classificacao": "morno",
+    "motivo_classificacao": "interesse em trocar de sistema, mas sem decisão clara ou prazo próximo.",
+    "extracao": {
+      "empresa": "fábrica de calçados",
+      "setor": "calçados",
+      "eh_industria": true,
+      "funcionarios": 120,
+      "cargo": "contador",
+      "papel_decisao": "influenciador",
+      "dor": "trocar o sistema",
+      "pedido_explicito": "nenhum",
+      "prazo_texto": "ainda não decidimos nada",
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "empresa",
+          "trecho": "fábrica de calçados"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "uns 120 trabalhadores"
+        },
+        {
+          "campo": "cargo",
+          "trecho": "Nosso contador sugeriu"
+        },
+        {
+          "campo": "dor",
+          "trecho": "trocar o sistema"
+        },
+        {
+          "campo": "prazo_texto",
+          "trecho": "ainda não decidimos nada"
+        }
+      ]
+    },
+    "score": 5,
+    "criterios_score": [
+      {
+        "criterio": "dor preenchida",
+        "pontos": 2
+      },
+      {
+        "criterio": "papel de decisão = influenciador",
+        "pontos": 1
+      },
+      {
+        "criterio": "porte no perfil (120 funcionários)",
+        "pontos": 1
+      },
+      {
+        "criterio": "é indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+        "pontos": 0
+      },
+      {
+        "criterio": "prazo de até 3 meses",
+        "pontos": 0
+      },
+      {
+        "criterio": "orçamento = não informado",
+        "pontos": 0
+      },
+      {
+        "criterio": "ajuste de faixa para morno",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "O lead apresenta uma dor clara e está dentro do perfil, mas não possui um pedido explícito e não há um prazo definido, resultando em um score na faixa morna.",
+    "acao": "qualificar_mais",
+    "responsavel": "sdr",
+    "prazo_contato": "ate_2_dias",
+    "mensagem_sugerida": "Olá! Vi que você está considerando trocar de sistema. Gostaria de entender melhor suas necessidades e o que está impedindo essa decisão. Podemos conversar nos próximos dias?",
+    "motivo_acao": "interesse em trocar de sistema, mas sem decisão clara ou prazo próximo."
+  },
+  "tokens": {
+    "prompt_tokens": 3728,
+    "completion_tokens": 474
+  },
+  "custo": 0.0008435999999999999,
+  "ms": 8862
+}

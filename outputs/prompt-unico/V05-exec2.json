@@ -1,0 +1,190 @@
+{
+  "id": "V05",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "formulário do site",
+    "mensagem": "Precisamos implantar um ERP até o início de 2027 porque vamos abrir uma segunda unidade industrial. Sou o proprietário, temos 85 empregados. Me passem valores."
+  },
+  "flags": [
+    "score_fora_da_faixa"
+  ],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "morno",
+          "motivo": "Interesse em implantar um ERP, mas com prazo de decisão maior que 3 meses."
+        },
+        "extracao": {
+          "empresa": null,
+          "setor": null,
+          "eh_industria": true,
+          "funcionarios": 85,
+          "cargo": "proprietário",
+          "papel_decisao": "decisor",
+          "dor": "Implantar um ERP até o início de 2027.",
+          "pedido_explicito": "preco",
+          "prazo_texto": "início de 2027",
+          "prazo_meses": 26,
+          "orcamento": "nao_informado",
+          "sistema_atual": null,
+          "fora_do_perfil": false,
+          "motivo_fora_do_perfil": null,
+          "evidencias": [
+            {
+              "campo": "prazo",
+              "trecho": "Precisamos implantar um ERP até o início de 2027"
+            },
+            {
+              "campo": "funcionarios",
+              "trecho": "temos 85 empregados"
+            },
+            {
+              "campo": "papel_decisao",
+              "trecho": "Sou o proprietário"
+            },
+            {
+              "campo": "pedido_explicito",
+              "trecho": "Me passem valores"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "dor clara",
+              "pontos": 2
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 2
+            },
+            {
+              "criterio": "prazo ≤ 3 meses",
+              "pontos": 0
+            },
+            {
+              "criterio": "decisor",
+              "pontos": 2
+            },
+            {
+              "criterio": "porte de 50 a 1.000",
+              "pontos": 1
+            },
+            {
+              "criterio": "indústria",
+              "pontos": 1
+            },
+            {
+              "criterio": "sem orçamento",
+              "pontos": -1
+            }
+          ],
+          "score": 7,
+          "justificativa": "O lead tem uma necessidade clara de implantar um ERP e é o decisor, mas o prazo de decisão é maior que 3 meses."
+        },
+        "acao": {
+          "acao": "qualificar_mais",
+          "responsavel": "sdr",
+          "prazo_contato": "ate_1_semana",
+          "mensagem_sugerida": "Olá! Obrigado pelo seu interesse em nosso ERP. Podemos agendar uma conversa para entender melhor suas necessidades e apresentar as opções disponíveis?",
+          "motivo": "Precisamos entender mais sobre o projeto e o orçamento."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "morno",
+    "motivo_classificacao": "Interesse em implantar um ERP, mas com prazo de decisão maior que 3 meses.",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": true,
+      "funcionarios": 85,
+      "cargo": "proprietário",
+      "papel_decisao": "decisor",
+      "dor": "Implantar um ERP até o início de 2027.",
+      "pedido_explicito": "preco",
+      "prazo_texto": "início de 2027",
+      "prazo_meses": 26,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "prazo",
+          "trecho": "Precisamos implantar um ERP até o início de 2027"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "temos 85 empregados"
+        },
+        {
+          "campo": "papel_decisao",
+          "trecho": "Sou o proprietário"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "Me passem valores"
+        }
+      ]
+    },
+    "score": 7,
+    "criterios_score": [
+      {
+        "criterio": "dor clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo ≤ 3 meses",
+        "pontos": 0
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 2
+      },
+      {
+        "criterio": "porte de 50 a 1.000",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "sem orçamento",
+        "pontos": -1
+      }
+    ],
+    "justificativa_score": "O lead tem uma necessidade clara de implantar um ERP e é o decisor, mas o prazo de decisão é maior que 3 meses.",
+    "acao": "qualificar_mais",
+    "responsavel": "sdr",
+    "prazo_contato": "ate_1_semana",
+    "mensagem_sugerida": "Olá! Obrigado pelo seu interesse em nosso ERP. Podemos agendar uma conversa para entender melhor suas necessidades e apresentar as opções disponíveis?",
+    "motivo_acao": "Precisamos entender mais sobre o projeto e o orçamento."
+  },
+  "tokens": {
+    "prompt_tokens": 1219,
+    "completion_tokens": 431,
+    "total_tokens": 1650,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.0004414499999999999,
+  "ms": 7026
+}

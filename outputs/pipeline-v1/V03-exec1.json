@@ -1,0 +1,257 @@
+{
+  "id": "V03",
+  "modo": "pipeline-v1",
+  "entrada": {
+    "canal": "formulário do site",
+    "mensagem": "Somos uma fábrica de calçados de Franca com uns 120 trabalhadores. Nosso contador sugeriu trocarmos o sistema, mas ainda não decidimos nada. O que vocês oferecem?"
+  },
+  "flags": [
+    "score_fora_da_faixa"
+  ],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 660,
+        "completion_tokens": 30
+      },
+      "saida": {
+        "classificacao": "morno",
+        "motivo": "interesse ou necessidade real e dentro do perfil, mas sem prazo próximo e sem pedido concreto."
+      },
+      "ms": 932
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1110,
+        "completion_tokens": 202
+      },
+      "saida": {
+        "empresa": "fábrica de calçados",
+        "setor": "calçados",
+        "eh_industria": true,
+        "funcionarios": 120,
+        "cargo": "contador",
+        "papel_decisao": "influenciador",
+        "dor": "trocar o sistema",
+        "pedido_explicito": "nenhum",
+        "prazo_texto": null,
+        "prazo_meses": null,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "empresa",
+            "trecho": "fábrica de calçados"
+          },
+          {
+            "campo": "funcionarios",
+            "trecho": "uns 120 trabalhadores"
+          },
+          {
+            "campo": "cargo",
+            "trecho": "Nosso contador sugeriu"
+          },
+          {
+            "campo": "papel_decisao",
+            "trecho": "Nosso contador sugeriu"
+          },
+          {
+            "campo": "dor",
+            "trecho": "sugeriu trocarmos o sistema"
+          },
+          {
+            "campo": "pedido_explicito",
+            "trecho": "O que vocês oferecem?"
+          }
+        ]
+      },
+      "ms": 4123
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "fallback (validação)",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "score_fora_da_faixa"
+      ],
+      "tokens": {
+        "prompt_tokens": 852,
+        "completion_tokens": 199
+      },
+      "saidaLlm": {
+        "criterios": [
+          {
+            "criterio": "necessidade ou dor clara",
+            "pontos": 2
+          },
+          {
+            "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+            "pontos": 2
+          },
+          {
+            "criterio": "prazo de até 3 meses",
+            "pontos": 0
+          },
+          {
+            "criterio": "papel_decisao = 'decisor'",
+            "pontos": 1
+          },
+          {
+            "criterio": "porte no perfil (50 a 1.000 funcionários)",
+            "pontos": 1
+          },
+          {
+            "criterio": "é indústria",
+            "pontos": 1
+          },
+          {
+            "criterio": "orcamento = 'sem_orcamento'",
+            "pontos": 0
+          },
+          {
+            "criterio": "fora_do_perfil = false",
+            "pontos": 0
+          },
+          {
+            "criterio": "ajuste de faixa para morno",
+            "pontos": 0
+          }
+        ],
+        "score": 7,
+        "justificativa": "O lead apresenta uma dor clara e um pedido explícito, mas não possui um prazo definido. O score foi ajustado para se manter na faixa de morno."
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "necessidade clara",
+            "pontos": 2
+          },
+          {
+            "criterio": "influenciador",
+            "pontos": 1
+          },
+          {
+            "criterio": "porte no perfil",
+            "pontos": 1
+          },
+          {
+            "criterio": "indústria",
+            "pontos": 1
+          }
+        ],
+        "score": 5,
+        "justificativa": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras)."
+      },
+      "ms": 3231
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1028,
+        "completion_tokens": 92
+      },
+      "saida": {
+        "acao": "qualificar_mais",
+        "responsavel": "sdr",
+        "prazo_contato": "ate_2_dias",
+        "mensagem_sugerida": "Olá! Vi que você mencionou a necessidade de trocar o sistema na sua fábrica de calçados. Gostaria de entender melhor o seu prazo e orçamento para essa mudança. Podemos conversar?",
+        "motivo": "interesse ou necessidade real e dentro do perfil, mas sem prazo próximo e sem pedido concreto."
+      },
+      "ms": 1644
+    }
+  ],
+  "resultado": {
+    "classificacao": "morno",
+    "motivo_classificacao": "interesse ou necessidade real e dentro do perfil, mas sem prazo próximo e sem pedido concreto.",
+    "extracao": {
+      "empresa": "fábrica de calçados",
+      "setor": "calçados",
+      "eh_industria": true,
+      "funcionarios": 120,
+      "cargo": "contador",
+      "papel_decisao": "influenciador",
+      "dor": "trocar o sistema",
+      "pedido_explicito": "nenhum",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "empresa",
+          "trecho": "fábrica de calçados"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "uns 120 trabalhadores"
+        },
+        {
+          "campo": "cargo",
+          "trecho": "Nosso contador sugeriu"
+        },
+        {
+          "campo": "papel_decisao",
+          "trecho": "Nosso contador sugeriu"
+        },
+        {
+          "campo": "dor",
+          "trecho": "sugeriu trocarmos o sistema"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "O que vocês oferecem?"
+        }
+      ]
+    },
+    "score": 5,
+    "criterios_score": [
+      {
+        "criterio": "necessidade clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "influenciador",
+        "pontos": 1
+      },
+      {
+        "criterio": "porte no perfil",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      }
+    ],
+    "justificativa_score": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras).",
+    "acao": "qualificar_mais",
+    "responsavel": "sdr",
+    "prazo_contato": "ate_2_dias",
+    "mensagem_sugerida": "Olá! Vi que você mencionou a necessidade de trocar o sistema na sua fábrica de calçados. Gostaria de entender melhor o seu prazo e orçamento para essa mudança. Podemos conversar?",
+    "motivo_acao": "interesse ou necessidade real e dentro do perfil, mas sem prazo próximo e sem pedido concreto."
+  },
+  "tokens": {
+    "prompt_tokens": 3650,
+    "completion_tokens": 523
+  },
+  "custo": 0.0008613,
+  "ms": 9931
+}

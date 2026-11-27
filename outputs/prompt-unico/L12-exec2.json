@@ -1,0 +1,156 @@
+{
+  "id": "L12",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "Instagram",
+    "mensagem": "Vi o anúncio de vocês. Talvez tenha interesse."
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "frio",
+          "motivo": "Mensagem genérica sem necessidade clara ou informações relevantes."
+        },
+        "extracao": {
+          "empresa": null,
+          "setor": null,
+          "eh_industria": null,
+          "funcionarios": null,
+          "cargo": null,
+          "papel_decisao": "desconhecido",
+          "dor": null,
+          "pedido_explicito": "nenhum",
+          "prazo_texto": null,
+          "prazo_meses": null,
+          "orcamento": "nao_informado",
+          "sistema_atual": null,
+          "fora_do_perfil": false,
+          "motivo_fora_do_perfil": null,
+          "evidencias": [
+            {
+              "campo": "interesse",
+              "trecho": "Talvez tenha interesse."
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "mensagem com dor clara",
+              "pontos": 0
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 0
+            },
+            {
+              "criterio": "prazo de decisão",
+              "pontos": 0
+            },
+            {
+              "criterio": "papel de decisão",
+              "pontos": 0
+            },
+            {
+              "criterio": "porte da empresa",
+              "pontos": 0
+            },
+            {
+              "criterio": "setor industrial",
+              "pontos": 0
+            }
+          ],
+          "score": 0,
+          "justificativa": "Mensagem não apresenta necessidade clara, pedido explícito ou informações relevantes."
+        },
+        "acao": {
+          "acao": "nutrir_email",
+          "responsavel": "sdr",
+          "prazo_contato": "ate_1_semana",
+          "mensagem_sugerida": "Olá! Obrigado pelo seu interesse. Gostaríamos de entender melhor suas necessidades e como podemos ajudar. Você gostaria de receber mais informações sobre nosso software?",
+          "motivo": "Lead demonstrou algum interesse, mas sem informações concretas."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "Mensagem genérica sem necessidade clara ou informações relevantes.",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": null,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "nenhum",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "interesse",
+          "trecho": "Talvez tenha interesse."
+        }
+      ]
+    },
+    "score": 0,
+    "criterios_score": [
+      {
+        "criterio": "mensagem com dor clara",
+        "pontos": 0
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 0
+      },
+      {
+        "criterio": "prazo de decisão",
+        "pontos": 0
+      },
+      {
+        "criterio": "papel de decisão",
+        "pontos": 0
+      },
+      {
+        "criterio": "porte da empresa",
+        "pontos": 0
+      },
+      {
+        "criterio": "setor industrial",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "Mensagem não apresenta necessidade clara, pedido explícito ou informações relevantes.",
+    "acao": "nutrir_email",
+    "responsavel": "sdr",
+    "prazo_contato": "ate_1_semana",
+    "mensagem_sugerida": "Olá! Obrigado pelo seu interesse. Gostaríamos de entender melhor suas necessidades e como podemos ajudar. Você gostaria de receber mais informações sobre nosso software?",
+    "motivo_acao": "Lead demonstrou algum interesse, mas sem informações concretas."
+  },
+  "tokens": {
+    "prompt_tokens": 1192,
+    "completion_tokens": 328,
+    "total_tokens": 1520,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.00037559999999999997,
+  "ms": 4460
+}

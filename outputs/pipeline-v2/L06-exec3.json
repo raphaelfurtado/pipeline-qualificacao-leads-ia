@@ -1,0 +1,173 @@
+{
+  "id": "L06",
+  "modo": "pipeline-v2",
+  "entrada": {
+    "canal": "chat do site",
+    "mensagem": "Quanto custa o sistema de vocês?"
+  },
+  "flags": [
+    "score_fora_da_faixa"
+  ],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 684,
+        "completion_tokens": 30
+      },
+      "saida": {
+        "classificacao": "morno",
+        "motivo": "interesse em saber o preço do sistema, mas sem necessidade clara ou sinal de compra próxima."
+      },
+      "ms": 866
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1080,
+        "completion_tokens": 121
+      },
+      "saida": {
+        "empresa": null,
+        "setor": null,
+        "eh_industria": null,
+        "funcionarios": null,
+        "cargo": null,
+        "papel_decisao": "desconhecido",
+        "dor": null,
+        "pedido_explicito": "preco",
+        "prazo_texto": null,
+        "prazo_meses": null,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "pedido_explicito",
+            "trecho": "Quanto custa o sistema de vocês?"
+          }
+        ]
+      },
+      "ms": 2390
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "fallback (validação)",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "score_fora_da_faixa"
+      ],
+      "tokens": {
+        "prompt_tokens": 768,
+        "completion_tokens": 106
+      },
+      "saidaLlm": {
+        "criterios": [
+          {
+            "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+            "pontos": 2
+          },
+          {
+            "criterio": "orcamento = 'sem_orcamento'",
+            "pontos": -1
+          }
+        ],
+        "score": 1,
+        "justificativa": "O lead demonstrou interesse em saber o preço, mas não apresentou uma necessidade clara e não há informações sobre o prazo ou orçamento. O score foi ajustado para o limite inferior da faixa morna devido à subtração de pontos pelo orçamento não informado."
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "pedido explícito",
+            "pontos": 2
+          },
+          {
+            "criterio": "ajuste para a faixa morno",
+            "pontos": 2
+          }
+        ],
+        "score": 4,
+        "justificativa": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras)."
+      },
+      "ms": 2031
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 852,
+        "completion_tokens": 93
+      },
+      "saida": {
+        "acao": "nutrir_email",
+        "responsavel": "marketing",
+        "prazo_contato": "ate_1_semana",
+        "mensagem_sugerida": "Olá! Agradecemos seu interesse em saber o preço do nosso sistema. Vamos enviar algumas informações por e-mail para que você possa conhecer melhor nossas soluções. Se precisar de algo mais, estamos à disposição!",
+        "motivo": "Lead demonstrou interesse em preço, mas não há urgência ou necessidade clara de compra."
+      },
+      "ms": 1588
+    }
+  ],
+  "resultado": {
+    "classificacao": "morno",
+    "motivo_classificacao": "interesse em saber o preço do sistema, mas sem necessidade clara ou sinal de compra próxima.",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": null,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "preco",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "pedido_explicito",
+          "trecho": "Quanto custa o sistema de vocês?"
+        }
+      ]
+    },
+    "score": 4,
+    "criterios_score": [
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "ajuste para a faixa morno",
+        "pontos": 2
+      }
+    ],
+    "justificativa_score": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras).",
+    "acao": "nutrir_email",
+    "responsavel": "marketing",
+    "prazo_contato": "ate_1_semana",
+    "mensagem_sugerida": "Olá! Agradecemos seu interesse em saber o preço do nosso sistema. Vamos enviar algumas informações por e-mail para que você possa conhecer melhor nossas soluções. Se precisar de algo mais, estamos à disposição!",
+    "motivo_acao": "Lead demonstrou interesse em preço, mas não há urgência ou necessidade clara de compra."
+  },
+  "tokens": {
+    "prompt_tokens": 3384,
+    "completion_tokens": 350
+  },
+  "custo": 0.0007175999999999999,
+  "ms": 6875
+}

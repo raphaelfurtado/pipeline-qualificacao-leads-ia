@@ -1,0 +1,272 @@
+{
+  "id": "L03",
+  "modo": "pipeline-v2",
+  "entrada": {
+    "canal": "formulário do site",
+    "mensagem": "Bom dia. Trabalho no setor de compras de uma fábrica de embalagens (uns 300 funcionários). Estamos começando a pesquisar sistemas de gestão para o ano que vem. Vocês têm material sobre o produto?"
+  },
+  "flags": [
+    "texto_nulo_normalizado:cargo",
+    "texto_nulo_normalizado:sistema_atual",
+    "score_corrigido_pela_soma",
+    "score_fora_da_faixa"
+  ],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 719,
+        "completion_tokens": 23
+      },
+      "saida": {
+        "classificacao": "morno",
+        "motivo": "interesse em pesquisar sistemas de gestão para o ano que vem"
+      },
+      "ms": 818
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "texto_nulo_normalizado:cargo",
+        "texto_nulo_normalizado:sistema_atual"
+      ],
+      "tokens": {
+        "prompt_tokens": 1115,
+        "completion_tokens": 244
+      },
+      "saida": {
+        "empresa": "fábrica de embalagens",
+        "setor": "embalagens",
+        "eh_industria": true,
+        "funcionarios": 300,
+        "cargo": null,
+        "papel_decisao": "influenciador",
+        "dor": "pesquisar sistemas de gestão",
+        "pedido_explicito": "material",
+        "prazo_texto": "para o ano que vem",
+        "prazo_meses": 12,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "empresa",
+            "trecho": "Trabalho no setor de compras de uma fábrica de embalagens"
+          },
+          {
+            "campo": "funcionarios",
+            "trecho": "(uns 300 funcionários)"
+          },
+          {
+            "campo": "papel_decisao",
+            "trecho": "Trabalho no setor de compras"
+          },
+          {
+            "campo": "dor",
+            "trecho": "Estamos começando a pesquisar sistemas de gestão"
+          },
+          {
+            "campo": "pedido_explicito",
+            "trecho": "Vocês têm material sobre o produto?"
+          },
+          {
+            "campo": "prazo_texto",
+            "trecho": "para o ano que vem"
+          },
+          {
+            "campo": "prazo_meses",
+            "trecho": "para o ano que vem"
+          }
+        ]
+      },
+      "ms": 4076
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "fallback (validação)",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "score_corrigido_pela_soma",
+        "score_fora_da_faixa"
+      ],
+      "tokens": {
+        "prompt_tokens": 943,
+        "completion_tokens": 147
+      },
+      "saidaLlm": {
+        "criterios": [
+          {
+            "criterio": "dor",
+            "pontos": 2
+          },
+          {
+            "criterio": "pedido_explicito",
+            "pontos": 2
+          },
+          {
+            "criterio": "prazo_meses",
+            "pontos": 1
+          },
+          {
+            "criterio": "papel_decisao",
+            "pontos": 1
+          },
+          {
+            "criterio": "porte no perfil",
+            "pontos": 1
+          },
+          {
+            "criterio": "eh_industria",
+            "pontos": 1
+          },
+          {
+            "criterio": "orcamento",
+            "pontos": -1
+          }
+        ],
+        "score": 6,
+        "justificativa": "O lead apresenta uma dor clara e um pedido explícito, mas o prazo de 12 meses e a falta de informações sobre orçamento limitam o score. O resultado final se ajusta para o limite da faixa morna."
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "necessidade clara",
+            "pontos": 2
+          },
+          {
+            "criterio": "prazo de 4 a 12 meses",
+            "pontos": 1
+          },
+          {
+            "criterio": "influenciador",
+            "pontos": 1
+          },
+          {
+            "criterio": "porte no perfil",
+            "pontos": 1
+          },
+          {
+            "criterio": "indústria",
+            "pontos": 1
+          }
+        ],
+        "score": 6,
+        "justificativa": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras)."
+      },
+      "ms": 2349
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1095,
+        "completion_tokens": 89
+      },
+      "saida": {
+        "acao": "qualificar_mais",
+        "responsavel": "sdr",
+        "prazo_contato": "ate_2_dias",
+        "mensagem_sugerida": "Olá! Vi que você está começando a pesquisar sistemas de gestão para o ano que vem. Gostaria de entender melhor suas necessidades e o que você está buscando. Podemos conversar nos próximos dias?",
+        "motivo": "Descobrir prazo, orçamento e decisor para melhor direcionamento."
+      },
+      "ms": 1489
+    }
+  ],
+  "resultado": {
+    "classificacao": "morno",
+    "motivo_classificacao": "interesse em pesquisar sistemas de gestão para o ano que vem",
+    "extracao": {
+      "empresa": "fábrica de embalagens",
+      "setor": "embalagens",
+      "eh_industria": true,
+      "funcionarios": 300,
+      "cargo": null,
+      "papel_decisao": "influenciador",
+      "dor": "pesquisar sistemas de gestão",
+      "pedido_explicito": "material",
+      "prazo_texto": "para o ano que vem",
+      "prazo_meses": 12,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "empresa",
+          "trecho": "Trabalho no setor de compras de uma fábrica de embalagens"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "(uns 300 funcionários)"
+        },
+        {
+          "campo": "papel_decisao",
+          "trecho": "Trabalho no setor de compras"
+        },
+        {
+          "campo": "dor",
+          "trecho": "Estamos começando a pesquisar sistemas de gestão"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "Vocês têm material sobre o produto?"
+        },
+        {
+          "campo": "prazo_texto",
+          "trecho": "para o ano que vem"
+        },
+        {
+          "campo": "prazo_meses",
+          "trecho": "para o ano que vem"
+        }
+      ]
+    },
+    "score": 6,
+    "criterios_score": [
+      {
+        "criterio": "necessidade clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo de 4 a 12 meses",
+        "pontos": 1
+      },
+      {
+        "criterio": "influenciador",
+        "pontos": 1
+      },
+      {
+        "criterio": "porte no perfil",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      }
+    ],
+    "justificativa_score": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras).",
+    "acao": "qualificar_mais",
+    "responsavel": "sdr",
+    "prazo_contato": "ate_2_dias",
+    "mensagem_sugerida": "Olá! Vi que você está começando a pesquisar sistemas de gestão para o ano que vem. Gostaria de entender melhor suas necessidades e o que você está buscando. Podemos conversar nos próximos dias?",
+    "motivo_acao": "Descobrir prazo, orçamento e decisor para melhor direcionamento."
+  },
+  "tokens": {
+    "prompt_tokens": 3872,
+    "completion_tokens": 503
+  },
+  "custo": 0.0008825999999999999,
+  "ms": 8733
+}

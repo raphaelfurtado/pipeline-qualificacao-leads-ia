@@ -1,0 +1,188 @@
+{
+  "id": "L04",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "WhatsApp",
+    "mensagem": "Sou o CEO da Têxtil Bom Fio (95 colaboradores). Precisamos de um ERP com controle de produção com urgência, o sistema atual vai ser descontinuado em janeiro. Quero uma demonstração esta semana."
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "quente",
+          "motivo": "necessidade clara e sinal de compra próxima (pedido de demonstração e prazo de decisão em janeiro)"
+        },
+        "extracao": {
+          "empresa": "Têxtil Bom Fio",
+          "setor": "têxtil",
+          "eh_industria": true,
+          "funcionarios": 95,
+          "cargo": "CEO",
+          "papel_decisao": "decisor",
+          "dor": "precisamos de um ERP com controle de produção com urgência",
+          "pedido_explicito": "demonstracao",
+          "prazo_texto": "em janeiro",
+          "prazo_meses": 2,
+          "orcamento": "nao_informado",
+          "sistema_atual": "sistema atual vai ser descontinuado",
+          "fora_do_perfil": false,
+          "motivo_fora_do_perfil": null,
+          "evidencias": [
+            {
+              "campo": "cargo",
+              "trecho": "Sou o CEO"
+            },
+            {
+              "campo": "funcionarios",
+              "trecho": "95 colaboradores"
+            },
+            {
+              "campo": "dor",
+              "trecho": "Precisamos de um ERP com controle de produção com urgência"
+            },
+            {
+              "campo": "pedido_explicito",
+              "trecho": "Quero uma demonstração esta semana"
+            },
+            {
+              "campo": "prazo",
+              "trecho": "o sistema atual vai ser descontinuado em janeiro"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "dor clara",
+              "pontos": 2
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 2
+            },
+            {
+              "criterio": "prazo ≤ 3 meses",
+              "pontos": 2
+            },
+            {
+              "criterio": "decisor",
+              "pontos": 2
+            },
+            {
+              "criterio": "porte de 50 a 1.000",
+              "pontos": 1
+            },
+            {
+              "criterio": "indústria",
+              "pontos": 1
+            }
+          ],
+          "score": 10,
+          "justificativa": "O lead é o CEO de uma indústria têxtil com 95 colaboradores, tem uma necessidade clara de um ERP com urgência e pediu uma demonstração para esta semana, com prazo de decisão em janeiro."
+        },
+        "acao": {
+          "acao": "agendar_demonstracao",
+          "responsavel": "executivo_de_vendas",
+          "prazo_contato": "hoje",
+          "mensagem_sugerida": "Olá! Vamos agendar a demonstração do nosso ERP para esta semana? Estou à disposição para encontrar um horário que funcione para você.",
+          "motivo": "lead demonstrou urgência e interesse em uma demonstração."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "necessidade clara e sinal de compra próxima (pedido de demonstração e prazo de decisão em janeiro)",
+    "extracao": {
+      "empresa": "Têxtil Bom Fio",
+      "setor": "têxtil",
+      "eh_industria": true,
+      "funcionarios": 95,
+      "cargo": "CEO",
+      "papel_decisao": "decisor",
+      "dor": "precisamos de um ERP com controle de produção com urgência",
+      "pedido_explicito": "demonstracao",
+      "prazo_texto": "em janeiro",
+      "prazo_meses": 2,
+      "orcamento": "nao_informado",
+      "sistema_atual": "sistema atual vai ser descontinuado",
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "cargo",
+          "trecho": "Sou o CEO"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "95 colaboradores"
+        },
+        {
+          "campo": "dor",
+          "trecho": "Precisamos de um ERP com controle de produção com urgência"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "Quero uma demonstração esta semana"
+        },
+        {
+          "campo": "prazo",
+          "trecho": "o sistema atual vai ser descontinuado em janeiro"
+        }
+      ]
+    },
+    "score": 10,
+    "criterios_score": [
+      {
+        "criterio": "dor clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo ≤ 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 2
+      },
+      {
+        "criterio": "porte de 50 a 1.000",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      }
+    ],
+    "justificativa_score": "O lead é o CEO de uma indústria têxtil com 95 colaboradores, tem uma necessidade clara de um ERP com urgência e pediu uma demonstração para esta semana, com prazo de decisão em janeiro.",
+    "acao": "agendar_demonstracao",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "hoje",
+    "mensagem_sugerida": "Olá! Vamos agendar a demonstração do nosso ERP para esta semana? Estou à disposição para encontrar um horário que funcione para você.",
+    "motivo_acao": "lead demonstrou urgência e interesse em uma demonstração."
+  },
+  "tokens": {
+    "prompt_tokens": 1229,
+    "completion_tokens": 463,
+    "total_tokens": 1692,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.00046215,
+  "ms": 5468
+}

@@ -1,0 +1,70 @@
+{
+  "id": "L08",
+  "modo": "somente-regras",
+  "entrada": {
+    "canal": "formulário do site",
+    "mensagem": "Olá, sou sócio de uma indústria de móveis em Bento Gonçalves, temos 70 funcionários. Hoje controlamos tudo em planilhas e um sistema antigo de faturamento. Sei que precisamos de um ERP, mas este ano não tem verba; talvez no segundo semestre do ano que vem. Queria entender por cima como funciona a implantação e quanto tempo leva."
+  },
+  "flags": [],
+  "etapas": [],
+  "resultado": {
+    "classificacao": "morno",
+    "motivo_classificacao": "Regra: interesse ou pedido sem urgência clara.",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": true,
+      "funcionarios": 70,
+      "cargo": "socio",
+      "papel_decisao": "decisor",
+      "dor": "necessidade citada na mensagem",
+      "pedido_explicito": "nenhum",
+      "prazo_texto": null,
+      "prazo_meses": 12,
+      "orcamento": "sem_orcamento",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": []
+    },
+    "score": 6,
+    "criterios_score": [
+      {
+        "criterio": "necessidade clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo de 4 a 12 meses",
+        "pontos": 1
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 2
+      },
+      {
+        "criterio": "porte no perfil",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "sem orçamento",
+        "pontos": -1
+      }
+    ],
+    "justificativa_score": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras).",
+    "acao": "qualificar_mais",
+    "responsavel": "sdr",
+    "prazo_contato": "ate_2_dias",
+    "mensagem_sugerida": "Olá! Obrigado pelo interesse. Podemos conversar rapidamente para entender seu cenário, prazos e quem participa da decisão?",
+    "motivo_acao": "Ação definida pela matriz de decisão (fallback por regras)."
+  },
+  "tokens": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "custo": 0,
+  "ms": 0
+}

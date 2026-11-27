@@ -1,0 +1,174 @@
+{
+  "id": "V02",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "LinkedIn",
+    "mensagem": "Bom dia, represento uma empresa de software de RH e acredito que uma parceria entre nossas soluções seria interessante para os dois lados."
+  },
+  "flags": [
+    "score_diferente_da_soma"
+  ],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "frio",
+          "motivo": "Mensagem genérica sem necessidade clara ou informações relevantes sobre a empresa."
+        },
+        "extracao": {
+          "empresa": null,
+          "setor": null,
+          "eh_industria": null,
+          "funcionarios": null,
+          "cargo": null,
+          "papel_decisao": "desconhecido",
+          "dor": null,
+          "pedido_explicito": "nenhum",
+          "prazo_texto": null,
+          "prazo_meses": null,
+          "orcamento": "nao_informado",
+          "sistema_atual": null,
+          "fora_do_perfil": true,
+          "motivo_fora_do_perfil": "Representa uma empresa de software de RH, que não é o perfil ideal para o Vértice ERP.",
+          "evidencias": [
+            {
+              "campo": "Mensagem",
+              "trecho": "represento uma empresa de software de RH"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "Mensagem genérica",
+              "pontos": 0
+            },
+            {
+              "criterio": "Necessidade clara",
+              "pontos": 0
+            },
+            {
+              "criterio": "Pedido explícito",
+              "pontos": 0
+            },
+            {
+              "criterio": "Prazo de decisão",
+              "pontos": 0
+            },
+            {
+              "criterio": "Decisor identificado",
+              "pontos": 0
+            },
+            {
+              "criterio": "Porte da empresa",
+              "pontos": 0
+            },
+            {
+              "criterio": "Setor industrial",
+              "pontos": 0
+            },
+            {
+              "criterio": "Fora do perfil",
+              "pontos": 2
+            }
+          ],
+          "score": 0,
+          "justificativa": "Mensagem não apresenta necessidade clara, não é de um decisor e a empresa não se encaixa no perfil ideal."
+        },
+        "acao": {
+          "acao": "descartar",
+          "responsavel": "nenhum",
+          "prazo_contato": "sem_contato",
+          "mensagem_sugerida": "",
+          "motivo": "Lead fora do perfil e sem necessidade clara."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "Mensagem genérica sem necessidade clara ou informações relevantes sobre a empresa.",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": null,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "nenhum",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": true,
+      "motivo_fora_do_perfil": "Representa uma empresa de software de RH, que não é o perfil ideal para o Vértice ERP.",
+      "evidencias": [
+        {
+          "campo": "Mensagem",
+          "trecho": "represento uma empresa de software de RH"
+        }
+      ]
+    },
+    "score": 0,
+    "criterios_score": [
+      {
+        "criterio": "Mensagem genérica",
+        "pontos": 0
+      },
+      {
+        "criterio": "Necessidade clara",
+        "pontos": 0
+      },
+      {
+        "criterio": "Pedido explícito",
+        "pontos": 0
+      },
+      {
+        "criterio": "Prazo de decisão",
+        "pontos": 0
+      },
+      {
+        "criterio": "Decisor identificado",
+        "pontos": 0
+      },
+      {
+        "criterio": "Porte da empresa",
+        "pontos": 0
+      },
+      {
+        "criterio": "Setor industrial",
+        "pontos": 0
+      },
+      {
+        "criterio": "Fora do perfil",
+        "pontos": 2
+      }
+    ],
+    "justificativa_score": "Mensagem não apresenta necessidade clara, não é de um decisor e a empresa não se encaixa no perfil ideal.",
+    "acao": "descartar",
+    "responsavel": "nenhum",
+    "prazo_contato": "sem_contato",
+    "mensagem_sugerida": "",
+    "motivo_acao": "Lead fora do perfil e sem necessidade clara."
+  },
+  "tokens": {
+    "prompt_tokens": 1209,
+    "completion_tokens": 349,
+    "total_tokens": 1558,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.00039075,
+  "ms": 7377
+}

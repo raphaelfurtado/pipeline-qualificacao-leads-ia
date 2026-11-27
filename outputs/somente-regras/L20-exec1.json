@@ -1,0 +1,62 @@
+{
+  "id": "L20",
+  "modo": "somente-regras",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Sou consultor e represento um cliente, uma indústria de 500 funcionários. Ele quer trocar de ERP no próximo trimestre e me pediu para solicitar uma proposta em nome dele, sem revelar o nome por enquanto."
+  },
+  "flags": [],
+  "etapas": [],
+  "resultado": {
+    "classificacao": "morno",
+    "motivo_classificacao": "Regra: interesse ou pedido sem urgência clara.",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": true,
+      "funcionarios": 500,
+      "cargo": "consultor",
+      "papel_decisao": "usuario",
+      "dor": null,
+      "pedido_explicito": "proposta",
+      "prazo_texto": null,
+      "prazo_meses": 3,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": []
+    },
+    "score": 6,
+    "criterios_score": [
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo de até 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "porte no perfil",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      }
+    ],
+    "justificativa_score": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras).",
+    "acao": "qualificar_mais",
+    "responsavel": "sdr",
+    "prazo_contato": "ate_2_dias",
+    "mensagem_sugerida": "Olá! Obrigado pelo interesse. Podemos conversar rapidamente para entender seu cenário, prazos e quem participa da decisão?",
+    "motivo_acao": "Ação definida pela matriz de decisão (fallback por regras)."
+  },
+  "tokens": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "custo": 0,
+  "ms": 0
+}

@@ -1,0 +1,257 @@
+{
+  "id": "L20",
+  "modo": "pipeline-v1",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Sou consultor e represento um cliente, uma indústria de 500 funcionários. Ele quer trocar de ERP no próximo trimestre e me pediu para solicitar uma proposta em nome dele, sem revelar o nome por enquanto."
+  },
+  "flags": [
+    "texto_nulo_normalizado:empresa",
+    "texto_nulo_normalizado:setor",
+    "texto_nulo_normalizado:sistema_atual",
+    "texto_nulo_normalizado:motivo_fora_do_perfil",
+    "extracao_sem_evidencia:empresa",
+    "extracao_sem_evidencia:sistema_atual"
+  ],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 664,
+        "completion_tokens": 24
+      },
+      "saida": {
+        "classificacao": "quente",
+        "motivo": "pede proposta e tem prazo de decisão de até 3 meses"
+      },
+      "ms": 939
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "texto_nulo_normalizado:empresa",
+        "texto_nulo_normalizado:setor",
+        "texto_nulo_normalizado:sistema_atual",
+        "texto_nulo_normalizado:motivo_fora_do_perfil",
+        "extracao_sem_evidencia:empresa",
+        "extracao_sem_evidencia:sistema_atual"
+      ],
+      "tokens": {
+        "prompt_tokens": 1114,
+        "completion_tokens": 208
+      },
+      "saida": {
+        "empresa": null,
+        "setor": null,
+        "eh_industria": true,
+        "funcionarios": 500,
+        "cargo": "consultor",
+        "papel_decisao": "influenciador",
+        "dor": "trocar de ERP",
+        "pedido_explicito": "proposta",
+        "prazo_texto": "próximo trimestre",
+        "prazo_meses": 3,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "funcionarios",
+            "trecho": "uma indústria de 500 funcionários"
+          },
+          {
+            "campo": "papel_decisao",
+            "trecho": "Sou consultor e represento um cliente"
+          },
+          {
+            "campo": "dor",
+            "trecho": "Ele quer trocar de ERP"
+          },
+          {
+            "campo": "pedido_explicito",
+            "trecho": "me pediu para solicitar uma proposta em nome dele"
+          },
+          {
+            "campo": "prazo_texto",
+            "trecho": "no próximo trimestre"
+          },
+          {
+            "campo": "prazo_meses",
+            "trecho": "próximo trimestre"
+          }
+        ]
+      },
+      "ms": 4084
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 854,
+        "completion_tokens": 180
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "dor preenchida",
+            "pontos": 2
+          },
+          {
+            "criterio": "pedido explícito de proposta",
+            "pontos": 2
+          },
+          {
+            "criterio": "prazo de até 3 meses",
+            "pontos": 2
+          },
+          {
+            "criterio": "papel de decisão é influenciador",
+            "pontos": 1
+          },
+          {
+            "criterio": "porte no perfil (500 funcionários)",
+            "pontos": 1
+          },
+          {
+            "criterio": "é indústria",
+            "pontos": 1
+          },
+          {
+            "criterio": "orcamento não informado",
+            "pontos": -1
+          },
+          {
+            "criterio": "ajuste de faixa para quente",
+            "pontos": 0
+          }
+        ],
+        "score": 8,
+        "justificativa": "O lead apresenta uma dor clara e um pedido explícito de proposta, além de um prazo de decisão curto. O papel de influenciador e a falta de orçamento impactam levemente o score, mas ainda assim se mantém na faixa de quente."
+      },
+      "ms": 2749
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1167,
+        "completion_tokens": 94
+      },
+      "saida": {
+        "acao": "enviar_proposta",
+        "responsavel": "executivo_de_vendas",
+        "prazo_contato": "hoje",
+        "mensagem_sugerida": "Olá! Recebemos seu pedido de proposta para a troca de ERP e estamos prontos para ajudar. Vamos enviar as informações necessárias para que você possa apresentar ao seu cliente. Se precisar de algo mais, estou à disposição!",
+        "motivo": "pede proposta e tem prazo de decisão de até 3 meses"
+      },
+      "ms": 1559
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "pede proposta e tem prazo de decisão de até 3 meses",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": true,
+      "funcionarios": 500,
+      "cargo": "consultor",
+      "papel_decisao": "influenciador",
+      "dor": "trocar de ERP",
+      "pedido_explicito": "proposta",
+      "prazo_texto": "próximo trimestre",
+      "prazo_meses": 3,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "funcionarios",
+          "trecho": "uma indústria de 500 funcionários"
+        },
+        {
+          "campo": "papel_decisao",
+          "trecho": "Sou consultor e represento um cliente"
+        },
+        {
+          "campo": "dor",
+          "trecho": "Ele quer trocar de ERP"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "me pediu para solicitar uma proposta em nome dele"
+        },
+        {
+          "campo": "prazo_texto",
+          "trecho": "no próximo trimestre"
+        },
+        {
+          "campo": "prazo_meses",
+          "trecho": "próximo trimestre"
+        }
+      ]
+    },
+    "score": 8,
+    "criterios_score": [
+      {
+        "criterio": "dor preenchida",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito de proposta",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo de até 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "papel de decisão é influenciador",
+        "pontos": 1
+      },
+      {
+        "criterio": "porte no perfil (500 funcionários)",
+        "pontos": 1
+      },
+      {
+        "criterio": "é indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "orcamento não informado",
+        "pontos": -1
+      },
+      {
+        "criterio": "ajuste de faixa para quente",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "O lead apresenta uma dor clara e um pedido explícito de proposta, além de um prazo de decisão curto. O papel de influenciador e a falta de orçamento impactam levemente o score, mas ainda assim se mantém na faixa de quente.",
+    "acao": "enviar_proposta",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "hoje",
+    "mensagem_sugerida": "Olá! Recebemos seu pedido de proposta para a troca de ERP e estamos prontos para ajudar. Vamos enviar as informações necessárias para que você possa apresentar ao seu cliente. Se precisar de algo mais, estou à disposição!",
+    "motivo_acao": "pede proposta e tem prazo de decisão de até 3 meses"
+  },
+  "tokens": {
+    "prompt_tokens": 3799,
+    "completion_tokens": 506
+  },
+  "custo": 0.00087345,
+  "ms": 9332
+}

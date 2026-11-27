@@ -1,0 +1,70 @@
+{
+  "id": "L16",
+  "modo": "somente-regras",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Hi, I'm the COO of a packaging manufacturer in Mexico with 600 employees. We're looking for an ERP with production control, decision expected next quarter. Can we schedule a demo?"
+  },
+  "flags": [],
+  "etapas": [],
+  "resultado": {
+    "classificacao": "morno",
+    "motivo_classificacao": "Regra: interesse ou pedido sem urgência clara.",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": true,
+      "funcionarios": 600,
+      "cargo": "coo",
+      "papel_decisao": "decisor",
+      "dor": null,
+      "pedido_explicito": "demonstracao",
+      "prazo_texto": null,
+      "prazo_meses": 3,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": []
+    },
+    "score": 6,
+    "criterios_score": [
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo de até 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 2
+      },
+      {
+        "criterio": "porte no perfil",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "ajuste para a faixa morno",
+        "pontos": -2
+      }
+    ],
+    "justificativa_score": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras).",
+    "acao": "agendar_demonstracao",
+    "responsavel": "sdr",
+    "prazo_contato": "ate_2_dias",
+    "mensagem_sugerida": "Olá! Obrigado pelo contato. Vamos agendar a demonstração: quais horários funcionam para você nos próximos dias?",
+    "motivo_acao": "Ação definida pela matriz de decisão (fallback por regras)."
+  },
+  "tokens": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "custo": 0,
+  "ms": 0
+}

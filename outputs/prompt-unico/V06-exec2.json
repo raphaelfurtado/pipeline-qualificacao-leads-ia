@@ -1,0 +1,156 @@
+{
+  "id": "V06",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "chat do site",
+    "mensagem": "Vocês integram com o Mercado Livre?"
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "frio",
+          "motivo": "Mensagem genérica sem necessidade clara ou informações relevantes sobre a empresa."
+        },
+        "extracao": {
+          "empresa": null,
+          "setor": null,
+          "eh_industria": null,
+          "funcionarios": null,
+          "cargo": null,
+          "papel_decisao": "desconhecido",
+          "dor": null,
+          "pedido_explicito": "nenhum",
+          "prazo_texto": null,
+          "prazo_meses": null,
+          "orcamento": "nao_informado",
+          "sistema_atual": null,
+          "fora_do_perfil": true,
+          "motivo_fora_do_perfil": "Mensagem não demonstra interesse em adquirir um ERP ou informações sobre a empresa.",
+          "evidencias": [
+            {
+              "campo": "Mensagem",
+              "trecho": "Vocês integram com o Mercado Livre?"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "Mensagem com dor clara",
+              "pontos": 0
+            },
+            {
+              "criterio": "Pedido explícito",
+              "pontos": 0
+            },
+            {
+              "criterio": "Prazo de decisão",
+              "pontos": 0
+            },
+            {
+              "criterio": "Decisor identificado",
+              "pontos": 0
+            },
+            {
+              "criterio": "Porte da empresa",
+              "pontos": 0
+            },
+            {
+              "criterio": "Setor industrial",
+              "pontos": 0
+            }
+          ],
+          "score": 0,
+          "justificativa": "Mensagem não apresenta necessidade clara, não é de um decisor e não fornece informações relevantes."
+        },
+        "acao": {
+          "acao": "descartar",
+          "responsavel": "nenhum",
+          "prazo_contato": "sem_contato",
+          "mensagem_sugerida": "",
+          "motivo": "Mensagem não demonstra interesse em adquirir um ERP ou informações sobre a empresa."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "Mensagem genérica sem necessidade clara ou informações relevantes sobre a empresa.",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": null,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "nenhum",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": true,
+      "motivo_fora_do_perfil": "Mensagem não demonstra interesse em adquirir um ERP ou informações sobre a empresa.",
+      "evidencias": [
+        {
+          "campo": "Mensagem",
+          "trecho": "Vocês integram com o Mercado Livre?"
+        }
+      ]
+    },
+    "score": 0,
+    "criterios_score": [
+      {
+        "criterio": "Mensagem com dor clara",
+        "pontos": 0
+      },
+      {
+        "criterio": "Pedido explícito",
+        "pontos": 0
+      },
+      {
+        "criterio": "Prazo de decisão",
+        "pontos": 0
+      },
+      {
+        "criterio": "Decisor identificado",
+        "pontos": 0
+      },
+      {
+        "criterio": "Porte da empresa",
+        "pontos": 0
+      },
+      {
+        "criterio": "Setor industrial",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "Mensagem não apresenta necessidade clara, não é de um decisor e não fornece informações relevantes.",
+    "acao": "descartar",
+    "responsavel": "nenhum",
+    "prazo_contato": "sem_contato",
+    "mensagem_sugerida": "",
+    "motivo_acao": "Mensagem não demonstra interesse em adquirir um ERP ou informações sobre a empresa."
+  },
+  "tokens": {
+    "prompt_tokens": 1193,
+    "completion_tokens": 317,
+    "total_tokens": 1510,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.00036915,
+  "ms": 4547
+}

@@ -1,0 +1,211 @@
+{
+  "id": "L12",
+  "modo": "pipeline-v1",
+  "entrada": {
+    "canal": "Instagram",
+    "mensagem": "Vi o anúncio de vocês. Talvez tenha interesse."
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 631,
+        "completion_tokens": 18
+      },
+      "saida": {
+        "classificacao": "frio",
+        "motivo": "mensagem genérica ou sem conteúdo"
+      },
+      "ms": 874
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1081,
+        "completion_tokens": 119
+      },
+      "saida": {
+        "empresa": null,
+        "setor": null,
+        "eh_industria": null,
+        "funcionarios": null,
+        "cargo": null,
+        "papel_decisao": "desconhecido",
+        "dor": null,
+        "pedido_explicito": "nenhum",
+        "prazo_texto": null,
+        "prazo_meses": null,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "pedido_explicito",
+            "trecho": "Talvez tenha interesse."
+          }
+        ]
+      },
+      "ms": 2394
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 703,
+        "completion_tokens": 142
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "fora_do_perfil",
+            "pontos": 0
+          },
+          {
+            "criterio": "dor",
+            "pontos": 0
+          },
+          {
+            "criterio": "pedido explícito",
+            "pontos": 0
+          },
+          {
+            "criterio": "prazo",
+            "pontos": 0
+          },
+          {
+            "criterio": "papel_decisao",
+            "pontos": 0
+          },
+          {
+            "criterio": "porte",
+            "pontos": 0
+          },
+          {
+            "criterio": "indústria",
+            "pontos": 0
+          },
+          {
+            "criterio": "orcamento",
+            "pontos": 0
+          },
+          {
+            "criterio": "ajuste de faixa",
+            "pontos": 0
+          }
+        ],
+        "score": 0,
+        "justificativa": "O lead não apresenta informações relevantes que indiquem uma necessidade ou interesse claro, resultando em um score mínimo."
+      },
+      "ms": 2257
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 990,
+        "completion_tokens": 86
+      },
+      "saida": {
+        "acao": "nutrir_email",
+        "responsavel": "marketing",
+        "prazo_contato": "ate_1_semana",
+        "mensagem_sugerida": "Olá! Notamos que você mencionou que talvez tenha interesse. Gostaríamos de compartilhar algumas informações que podem ser úteis para você. Fique à vontade para entrar em contato caso tenha alguma dúvida!",
+        "motivo": "Lead dentro do perfil, mas sem interesse claro no momento."
+      },
+      "ms": 1496
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "mensagem genérica ou sem conteúdo",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": null,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "nenhum",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "pedido_explicito",
+          "trecho": "Talvez tenha interesse."
+        }
+      ]
+    },
+    "score": 0,
+    "criterios_score": [
+      {
+        "criterio": "fora_do_perfil",
+        "pontos": 0
+      },
+      {
+        "criterio": "dor",
+        "pontos": 0
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 0
+      },
+      {
+        "criterio": "prazo",
+        "pontos": 0
+      },
+      {
+        "criterio": "papel_decisao",
+        "pontos": 0
+      },
+      {
+        "criterio": "porte",
+        "pontos": 0
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 0
+      },
+      {
+        "criterio": "orcamento",
+        "pontos": 0
+      },
+      {
+        "criterio": "ajuste de faixa",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "O lead não apresenta informações relevantes que indiquem uma necessidade ou interesse claro, resultando em um score mínimo.",
+    "acao": "nutrir_email",
+    "responsavel": "marketing",
+    "prazo_contato": "ate_1_semana",
+    "mensagem_sugerida": "Olá! Notamos que você mencionou que talvez tenha interesse. Gostaríamos de compartilhar algumas informações que podem ser úteis para você. Fique à vontade para entrar em contato caso tenha alguma dúvida!",
+    "motivo_acao": "Lead dentro do perfil, mas sem interesse claro no momento."
+  },
+  "tokens": {
+    "prompt_tokens": 3405,
+    "completion_tokens": 365
+  },
+  "custo": 0.00072975,
+  "ms": 7021
+}

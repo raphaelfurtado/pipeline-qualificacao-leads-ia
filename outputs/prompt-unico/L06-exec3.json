@@ -1,0 +1,166 @@
+{
+  "id": "L06",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "chat do site",
+    "mensagem": "Quanto custa o sistema de vocês?"
+  },
+  "flags": [
+    "score_fora_da_faixa"
+  ],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "quente",
+          "motivo": "necessidade clara e pedido explícito de preço"
+        },
+        "extracao": {
+          "empresa": null,
+          "setor": null,
+          "eh_industria": null,
+          "funcionarios": null,
+          "cargo": null,
+          "papel_decisao": "desconhecido",
+          "dor": null,
+          "pedido_explicito": "preco",
+          "prazo_texto": null,
+          "prazo_meses": null,
+          "orcamento": "nao_informado",
+          "sistema_atual": null,
+          "fora_do_perfil": false,
+          "motivo_fora_do_perfil": null,
+          "evidencias": [
+            {
+              "campo": "pedido_explicito",
+              "trecho": "Quanto custa o sistema de vocês?"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "dor clara",
+              "pontos": 2
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 2
+            },
+            {
+              "criterio": "prazo ≤ 3 meses",
+              "pontos": 0
+            },
+            {
+              "criterio": "decisor",
+              "pontos": 0
+            },
+            {
+              "criterio": "porte de 50 a 1.000",
+              "pontos": 0
+            },
+            {
+              "criterio": "indústria",
+              "pontos": 0
+            },
+            {
+              "criterio": "sem orçamento",
+              "pontos": 0
+            }
+          ],
+          "score": 4,
+          "justificativa": "O lead demonstrou interesse claro ao perguntar sobre o preço, mas não há informações sobre a urgência ou se é um decisor."
+        },
+        "acao": {
+          "acao": "enviar_proposta",
+          "responsavel": "executivo_de_vendas",
+          "prazo_contato": "ate_1_semana",
+          "mensagem_sugerida": "Olá! Obrigado pelo seu interesse no nosso sistema. Posso enviar uma proposta detalhada com os preços e funcionalidades?",
+          "motivo": "Lead pediu informações sobre preço, indicando interesse em avançar."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "necessidade clara e pedido explícito de preço",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": null,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "preco",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "pedido_explicito",
+          "trecho": "Quanto custa o sistema de vocês?"
+        }
+      ]
+    },
+    "score": 4,
+    "criterios_score": [
+      {
+        "criterio": "dor clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo ≤ 3 meses",
+        "pontos": 0
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 0
+      },
+      {
+        "criterio": "porte de 50 a 1.000",
+        "pontos": 0
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 0
+      },
+      {
+        "criterio": "sem orçamento",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "O lead demonstrou interesse claro ao perguntar sobre o preço, mas não há informações sobre a urgência ou se é um decisor.",
+    "acao": "enviar_proposta",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "ate_1_semana",
+    "mensagem_sugerida": "Olá! Obrigado pelo seu interesse no nosso sistema. Posso enviar uma proposta detalhada com os preços e funcionalidades?",
+    "motivo_acao": "Lead pediu informações sobre preço, indicando interesse em avançar."
+  },
+  "tokens": {
+    "prompt_tokens": 1191,
+    "completion_tokens": 356,
+    "total_tokens": 1547,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.00039225,
+  "ms": 4364
+}

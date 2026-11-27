@@ -1,0 +1,275 @@
+{
+  "id": "L10",
+  "modo": "pipeline-v1",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Sou diretora de operações da Alimentos Serra Verde (150 funcionários). Já vimos a demonstração de vocês e de mais um concorrente (Omie). Gostamos do módulo de produção, mas achamos o preço alto. Se conseguirem uma condição melhor, fechamos ainda este mês. Podem revisar a proposta?"
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 686,
+        "completion_tokens": 24
+      },
+      "saida": {
+        "classificacao": "quente",
+        "motivo": "pede revisão de proposta e sinaliza fechamento ainda este mês."
+      },
+      "ms": 982
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1136,
+        "completion_tokens": 264
+      },
+      "saida": {
+        "empresa": "Alimentos Serra Verde",
+        "setor": "Alimentos",
+        "eh_industria": true,
+        "funcionarios": 150,
+        "cargo": "diretora de operações",
+        "papel_decisao": "decisor",
+        "dor": "preço alto",
+        "pedido_explicito": "proposta",
+        "prazo_texto": "ainda este mês",
+        "prazo_meses": 0,
+        "orcamento": "em_discussao",
+        "sistema_atual": "Omie",
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "empresa",
+            "trecho": "Alimentos Serra Verde"
+          },
+          {
+            "campo": "funcionarios",
+            "trecho": "150 funcionários"
+          },
+          {
+            "campo": "cargo",
+            "trecho": "Sou diretora de operações"
+          },
+          {
+            "campo": "papel_decisao",
+            "trecho": "Sou diretora de operações"
+          },
+          {
+            "campo": "dor",
+            "trecho": "achamos o preço alto"
+          },
+          {
+            "campo": "pedido_explicito",
+            "trecho": "Podem revisar a proposta?"
+          },
+          {
+            "campo": "prazo_texto",
+            "trecho": "fechamos ainda este mês"
+          },
+          {
+            "campo": "prazo_meses",
+            "trecho": "ainda este mês"
+          },
+          {
+            "campo": "orcamento",
+            "trecho": "achamos o preço alto"
+          },
+          {
+            "campo": "sistema_atual",
+            "trecho": "de mais um concorrente (Omie)"
+          }
+        ]
+      },
+      "ms": 4528
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 950,
+        "completion_tokens": 182
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "necessidade ou dor clara",
+            "pontos": 2
+          },
+          {
+            "criterio": "pedido explícito de proposta",
+            "pontos": 2
+          },
+          {
+            "criterio": "prazo de até 3 meses",
+            "pontos": 2
+          },
+          {
+            "criterio": "papel_decisao = 'decisor'",
+            "pontos": 2
+          },
+          {
+            "criterio": "porte no perfil (50 a 1.000 funcionários)",
+            "pontos": 1
+          },
+          {
+            "criterio": "é indústria",
+            "pontos": 1
+          },
+          {
+            "criterio": "orcamento = 'em_discussao'",
+            "pontos": 0
+          },
+          {
+            "criterio": "ajuste de faixa para quente",
+            "pontos": 0
+          }
+        ],
+        "score": 10,
+        "justificativa": "O lead apresenta uma dor clara e um pedido explícito de proposta, além de ser decisor e ter um prazo curto para fechamento. O score foi ajustado para o máximo da faixa quente."
+      },
+      "ms": 2977
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1264,
+        "completion_tokens": 82
+      },
+      "saida": {
+        "acao": "enviar_proposta",
+        "responsavel": "executivo_de_vendas",
+        "prazo_contato": "hoje",
+        "mensagem_sugerida": "Olá! Agradecemos seu interesse. Vamos revisar a proposta conforme solicitado e enviá-la ainda hoje. Estamos aqui para ajudar a encontrar a melhor solução para sua necessidade.",
+        "motivo": "pede revisão de proposta e sinaliza fechamento ainda este mês."
+      },
+      "ms": 1539
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "pede revisão de proposta e sinaliza fechamento ainda este mês.",
+    "extracao": {
+      "empresa": "Alimentos Serra Verde",
+      "setor": "Alimentos",
+      "eh_industria": true,
+      "funcionarios": 150,
+      "cargo": "diretora de operações",
+      "papel_decisao": "decisor",
+      "dor": "preço alto",
+      "pedido_explicito": "proposta",
+      "prazo_texto": "ainda este mês",
+      "prazo_meses": 0,
+      "orcamento": "em_discussao",
+      "sistema_atual": "Omie",
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "empresa",
+          "trecho": "Alimentos Serra Verde"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "150 funcionários"
+        },
+        {
+          "campo": "cargo",
+          "trecho": "Sou diretora de operações"
+        },
+        {
+          "campo": "papel_decisao",
+          "trecho": "Sou diretora de operações"
+        },
+        {
+          "campo": "dor",
+          "trecho": "achamos o preço alto"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "Podem revisar a proposta?"
+        },
+        {
+          "campo": "prazo_texto",
+          "trecho": "fechamos ainda este mês"
+        },
+        {
+          "campo": "prazo_meses",
+          "trecho": "ainda este mês"
+        },
+        {
+          "campo": "orcamento",
+          "trecho": "achamos o preço alto"
+        },
+        {
+          "campo": "sistema_atual",
+          "trecho": "de mais um concorrente (Omie)"
+        }
+      ]
+    },
+    "score": 10,
+    "criterios_score": [
+      {
+        "criterio": "necessidade ou dor clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito de proposta",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo de até 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "papel_decisao = 'decisor'",
+        "pontos": 2
+      },
+      {
+        "criterio": "porte no perfil (50 a 1.000 funcionários)",
+        "pontos": 1
+      },
+      {
+        "criterio": "é indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "orcamento = 'em_discussao'",
+        "pontos": 0
+      },
+      {
+        "criterio": "ajuste de faixa para quente",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "O lead apresenta uma dor clara e um pedido explícito de proposta, além de ser decisor e ter um prazo curto para fechamento. O score foi ajustado para o máximo da faixa quente.",
+    "acao": "enviar_proposta",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "hoje",
+    "mensagem_sugerida": "Olá! Agradecemos seu interesse. Vamos revisar a proposta conforme solicitado e enviá-la ainda hoje. Estamos aqui para ajudar a encontrar a melhor solução para sua necessidade.",
+    "motivo_acao": "pede revisão de proposta e sinaliza fechamento ainda este mês."
+  },
+  "tokens": {
+    "prompt_tokens": 4036,
+    "completion_tokens": 552
+  },
+  "custo": 0.0009365999999999999,
+  "ms": 10026
+}

@@ -1,0 +1,194 @@
+{
+  "id": "L16",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Hi, I'm the COO of a packaging manufacturer in Mexico with 600 employees. We're looking for an ERP with production control, decision expected next quarter. Can we schedule a demo?"
+  },
+  "flags": [
+    "score_diferente_da_soma",
+    "score_fora_da_faixa",
+    "texto_nulo_normalizado:empresa",
+    "texto_nulo_normalizado:sistema_atual",
+    "extracao_sem_evidencia:prazo_texto"
+  ],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "frio",
+          "motivo": "Lead fora do perfil, pois a empresa está localizada no México."
+        },
+        "extracao": {
+          "empresa": "null",
+          "setor": "embalagem",
+          "eh_industria": true,
+          "funcionarios": 600,
+          "cargo": "COO",
+          "papel_decisao": "decisor",
+          "dor": "procurando um ERP com controle de produção",
+          "pedido_explicito": "demonstracao",
+          "prazo_texto": "próximo trimestre",
+          "prazo_meses": 3,
+          "orcamento": "nao_informado",
+          "sistema_atual": "null",
+          "fora_do_perfil": true,
+          "motivo_fora_do_perfil": "empresa localizada fora do Brasil",
+          "evidencias": [
+            {
+              "campo": "localizacao",
+              "trecho": "empresa localizada no México"
+            },
+            {
+              "campo": "funcionarios",
+              "trecho": "600 funcionários"
+            },
+            {
+              "campo": "cargo",
+              "trecho": "COO"
+            },
+            {
+              "campo": "pedido",
+              "trecho": "podemos agendar uma demonstração?"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "dor clara",
+              "pontos": 2
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 2
+            },
+            {
+              "criterio": "prazo ≤ 3 meses",
+              "pontos": 2
+            },
+            {
+              "criterio": "decisor",
+              "pontos": 2
+            },
+            {
+              "criterio": "porte de 50 a 1.000",
+              "pontos": 1
+            },
+            {
+              "criterio": "indústria",
+              "pontos": 1
+            },
+            {
+              "criterio": "fora do perfil",
+              "pontos": -2
+            }
+          ],
+          "score": 6,
+          "justificativa": "Lead apresenta uma necessidade clara e um pedido explícito, mas está fora do perfil por estar localizado no México."
+        },
+        "acao": {
+          "acao": "descartar",
+          "responsavel": "nenhum",
+          "prazo_contato": "sem_contato",
+          "mensagem_sugerida": "Agradecemos o contato, mas no momento não atendemos empresas fora do Brasil.",
+          "motivo": "Lead fora do perfil."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "Lead fora do perfil, pois a empresa está localizada no México.",
+    "extracao": {
+      "empresa": "null",
+      "setor": "embalagem",
+      "eh_industria": true,
+      "funcionarios": 600,
+      "cargo": "COO",
+      "papel_decisao": "decisor",
+      "dor": "procurando um ERP com controle de produção",
+      "pedido_explicito": "demonstracao",
+      "prazo_texto": "próximo trimestre",
+      "prazo_meses": 3,
+      "orcamento": "nao_informado",
+      "sistema_atual": "null",
+      "fora_do_perfil": true,
+      "motivo_fora_do_perfil": "empresa localizada fora do Brasil",
+      "evidencias": [
+        {
+          "campo": "localizacao",
+          "trecho": "empresa localizada no México"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "600 funcionários"
+        },
+        {
+          "campo": "cargo",
+          "trecho": "COO"
+        },
+        {
+          "campo": "pedido",
+          "trecho": "podemos agendar uma demonstração?"
+        }
+      ]
+    },
+    "score": 6,
+    "criterios_score": [
+      {
+        "criterio": "dor clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo ≤ 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 2
+      },
+      {
+        "criterio": "porte de 50 a 1.000",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "fora do perfil",
+        "pontos": -2
+      }
+    ],
+    "justificativa_score": "Lead apresenta uma necessidade clara e um pedido explícito, mas está fora do perfil por estar localizado no México.",
+    "acao": "descartar",
+    "responsavel": "nenhum",
+    "prazo_contato": "sem_contato",
+    "mensagem_sugerida": "Agradecemos o contato, mas no momento não atendemos empresas fora do Brasil.",
+    "motivo_acao": "Lead fora do perfil."
+  },
+  "tokens": {
+    "prompt_tokens": 1219,
+    "completion_tokens": 384,
+    "total_tokens": 1603,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.00041325,
+  "ms": 5249
+}

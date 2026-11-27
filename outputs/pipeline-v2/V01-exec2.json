@@ -1,0 +1,267 @@
+{
+  "id": "V01",
+  "modo": "pipeline-v2",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Boa tarde, aqui é a Fernanda, controller da Fundição Gaúcha (cerca de 230 pessoas). A diretoria liberou verba para substituir o Datasul e precisamos assinar até o fim de janeiro. Conseguem nos apresentar o sistema na terça?"
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 731,
+        "completion_tokens": 32
+      },
+      "saida": {
+        "classificacao": "quente",
+        "motivo": "A diretoria liberou verba para substituir o Datasul e precisam assinar até o fim de janeiro."
+      },
+      "ms": 856
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1127,
+        "completion_tokens": 272
+      },
+      "saida": {
+        "empresa": "Fundição Gaúcha",
+        "setor": "fundição",
+        "eh_industria": true,
+        "funcionarios": 230,
+        "cargo": "controller",
+        "papel_decisao": "influenciador",
+        "dor": "substituir o Datasul",
+        "pedido_explicito": "demonstracao",
+        "prazo_texto": "até o fim de janeiro",
+        "prazo_meses": 2,
+        "orcamento": "aprovado",
+        "sistema_atual": "Datasul",
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "empresa",
+            "trecho": "Fundição Gaúcha"
+          },
+          {
+            "campo": "funcionarios",
+            "trecho": "cerca de 230 pessoas"
+          },
+          {
+            "campo": "cargo",
+            "trecho": "controller"
+          },
+          {
+            "campo": "papel_decisao",
+            "trecho": "A diretoria liberou verba"
+          },
+          {
+            "campo": "dor",
+            "trecho": "substituir o Datasul"
+          },
+          {
+            "campo": "pedido_explicito",
+            "trecho": "conseguem nos apresentar o sistema na terça?"
+          },
+          {
+            "campo": "prazo_texto",
+            "trecho": "até o fim de janeiro"
+          },
+          {
+            "campo": "prazo_meses",
+            "trecho": "até o fim de janeiro"
+          },
+          {
+            "campo": "orcamento",
+            "trecho": "A diretoria liberou verba"
+          },
+          {
+            "campo": "sistema_atual",
+            "trecho": "substituir o Datasul"
+          }
+        ]
+      },
+      "ms": 4874
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1019,
+        "completion_tokens": 148
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "dor",
+            "pontos": 2
+          },
+          {
+            "criterio": "pedido_explicito",
+            "pontos": 2
+          },
+          {
+            "criterio": "prazo_meses",
+            "pontos": 2
+          },
+          {
+            "criterio": "papel_decisao",
+            "pontos": 1
+          },
+          {
+            "criterio": "porte",
+            "pontos": 1
+          },
+          {
+            "criterio": "eh_industria",
+            "pontos": 1
+          },
+          {
+            "criterio": "orcamento",
+            "pontos": 0
+          }
+        ],
+        "score": 9,
+        "justificativa": "O lead apresenta uma dor clara e um pedido explícito de demonstração, além de um prazo curto e ser um influenciador em uma empresa do setor industrial. O score foi ajustado para se manter na faixa de 'quente'."
+      },
+      "ms": 2750
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1240,
+        "completion_tokens": 91
+      },
+      "saida": {
+        "acao": "agendar_demonstracao",
+        "responsavel": "executivo_de_vendas",
+        "prazo_contato": "hoje",
+        "mensagem_sugerida": "Olá! Vi que vocês estão buscando substituir o Datasul e que a diretoria já liberou verba para isso. Podemos agendar a demonstração do nosso sistema para a terça-feira?",
+        "motivo": "O lead pediu explicitamente uma demonstração e tem um prazo curto para a decisão."
+      },
+      "ms": 1577
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "A diretoria liberou verba para substituir o Datasul e precisam assinar até o fim de janeiro.",
+    "extracao": {
+      "empresa": "Fundição Gaúcha",
+      "setor": "fundição",
+      "eh_industria": true,
+      "funcionarios": 230,
+      "cargo": "controller",
+      "papel_decisao": "influenciador",
+      "dor": "substituir o Datasul",
+      "pedido_explicito": "demonstracao",
+      "prazo_texto": "até o fim de janeiro",
+      "prazo_meses": 2,
+      "orcamento": "aprovado",
+      "sistema_atual": "Datasul",
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "empresa",
+          "trecho": "Fundição Gaúcha"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "cerca de 230 pessoas"
+        },
+        {
+          "campo": "cargo",
+          "trecho": "controller"
+        },
+        {
+          "campo": "papel_decisao",
+          "trecho": "A diretoria liberou verba"
+        },
+        {
+          "campo": "dor",
+          "trecho": "substituir o Datasul"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "conseguem nos apresentar o sistema na terça?"
+        },
+        {
+          "campo": "prazo_texto",
+          "trecho": "até o fim de janeiro"
+        },
+        {
+          "campo": "prazo_meses",
+          "trecho": "até o fim de janeiro"
+        },
+        {
+          "campo": "orcamento",
+          "trecho": "A diretoria liberou verba"
+        },
+        {
+          "campo": "sistema_atual",
+          "trecho": "substituir o Datasul"
+        }
+      ]
+    },
+    "score": 9,
+    "criterios_score": [
+      {
+        "criterio": "dor",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido_explicito",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo_meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "papel_decisao",
+        "pontos": 1
+      },
+      {
+        "criterio": "porte",
+        "pontos": 1
+      },
+      {
+        "criterio": "eh_industria",
+        "pontos": 1
+      },
+      {
+        "criterio": "orcamento",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "O lead apresenta uma dor clara e um pedido explícito de demonstração, além de um prazo curto e ser um influenciador em uma empresa do setor industrial. O score foi ajustado para se manter na faixa de 'quente'.",
+    "acao": "agendar_demonstracao",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "hoje",
+    "mensagem_sugerida": "Olá! Vi que vocês estão buscando substituir o Datasul e que a diretoria já liberou verba para isso. Podemos agendar a demonstração do nosso sistema para a terça-feira?",
+    "motivo_acao": "O lead pediu explicitamente uma demonstração e tem um prazo curto para a decisão."
+  },
+  "tokens": {
+    "prompt_tokens": 4117,
+    "completion_tokens": 543
+  },
+  "custo": 0.0009433499999999999,
+  "ms": 10057
+}

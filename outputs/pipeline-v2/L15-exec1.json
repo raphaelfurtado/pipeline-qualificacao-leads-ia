@@ -1,0 +1,70 @@
+{
+  "id": "L15",
+  "modo": "pipeline-v2",
+  "entrada": {
+    "canal": "formulário do site",
+    "mensagem": ""
+  },
+  "flags": [
+    "mensagem_vazia"
+  ],
+  "etapas": [
+    {
+      "etapa": "0-guardrail",
+      "fonte": "guardrail",
+      "tentativas": 0,
+      "erros": [],
+      "flags": [
+        "mensagem_vazia"
+      ],
+      "saida": {
+        "classificacao": {
+          "classificacao": "frio",
+          "motivo": "Mensagem vazia ou sem conteúdo."
+        },
+        "extracao": null,
+        "score": {
+          "criterios": [
+            {
+              "criterio": "mensagem sem conteúdo",
+              "pontos": 0
+            }
+          ],
+          "score": 0,
+          "justificativa": "Sem informação para avaliar."
+        },
+        "acao": {
+          "acao": "descartar",
+          "responsavel": "nenhum",
+          "prazo_contato": "sem_contato",
+          "mensagem_sugerida": "—",
+          "motivo": "Mensagem vazia."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "Mensagem vazia ou sem conteúdo.",
+    "extracao": null,
+    "score": 0,
+    "criterios_score": [
+      {
+        "criterio": "mensagem sem conteúdo",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "Sem informação para avaliar.",
+    "acao": "descartar",
+    "responsavel": "nenhum",
+    "prazo_contato": "sem_contato",
+    "mensagem_sugerida": "—",
+    "motivo_acao": "Mensagem vazia."
+  },
+  "tokens": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "custo": 0,
+  "ms": 1
+}

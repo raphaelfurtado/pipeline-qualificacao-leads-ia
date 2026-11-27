@@ -1,0 +1,166 @@
+{
+  "id": "V06",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "chat do site",
+    "mensagem": "Vocês integram com o Mercado Livre?"
+  },
+  "flags": [
+    "score_diferente_da_soma"
+  ],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "frio",
+          "motivo": "Mensagem genérica sem necessidade clara ou informações relevantes sobre a empresa."
+        },
+        "extracao": {
+          "empresa": null,
+          "setor": null,
+          "eh_industria": null,
+          "funcionarios": null,
+          "cargo": null,
+          "papel_decisao": "desconhecido",
+          "dor": null,
+          "pedido_explicito": "nenhum",
+          "prazo_texto": null,
+          "prazo_meses": null,
+          "orcamento": "nao_informado",
+          "sistema_atual": null,
+          "fora_do_perfil": true,
+          "motivo_fora_do_perfil": "Pergunta sobre integração com o Mercado Livre, sem informações sobre a empresa ou necessidade específica.",
+          "evidencias": [
+            {
+              "campo": "mensagem",
+              "trecho": "Vocês integram com o Mercado Livre?"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "dor clara",
+              "pontos": 0
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 0
+            },
+            {
+              "criterio": "prazo ≤ 3 meses",
+              "pontos": 0
+            },
+            {
+              "criterio": "decisor",
+              "pontos": 0
+            },
+            {
+              "criterio": "porte de 50 a 1.000",
+              "pontos": 0
+            },
+            {
+              "criterio": "indústria",
+              "pontos": 0
+            },
+            {
+              "criterio": "sem orçamento",
+              "pontos": -1
+            }
+          ],
+          "score": 0,
+          "justificativa": "Sem informações relevantes ou necessidade clara."
+        },
+        "acao": {
+          "acao": "descartar",
+          "responsavel": "nenhum",
+          "prazo_contato": "sem_contato",
+          "mensagem_sugerida": "",
+          "motivo": "Mensagem genérica sem informações sobre a empresa."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "Mensagem genérica sem necessidade clara ou informações relevantes sobre a empresa.",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": null,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "nenhum",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": true,
+      "motivo_fora_do_perfil": "Pergunta sobre integração com o Mercado Livre, sem informações sobre a empresa ou necessidade específica.",
+      "evidencias": [
+        {
+          "campo": "mensagem",
+          "trecho": "Vocês integram com o Mercado Livre?"
+        }
+      ]
+    },
+    "score": 0,
+    "criterios_score": [
+      {
+        "criterio": "dor clara",
+        "pontos": 0
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 0
+      },
+      {
+        "criterio": "prazo ≤ 3 meses",
+        "pontos": 0
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 0
+      },
+      {
+        "criterio": "porte de 50 a 1.000",
+        "pontos": 0
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 0
+      },
+      {
+        "criterio": "sem orçamento",
+        "pontos": -1
+      }
+    ],
+    "justificativa_score": "Sem informações relevantes ou necessidade clara.",
+    "acao": "descartar",
+    "responsavel": "nenhum",
+    "prazo_contato": "sem_contato",
+    "mensagem_sugerida": "",
+    "motivo_acao": "Mensagem genérica sem informações sobre a empresa."
+  },
+  "tokens": {
+    "prompt_tokens": 1193,
+    "completion_tokens": 321,
+    "total_tokens": 1514,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.00037154999999999995,
+  "ms": 3951
+}

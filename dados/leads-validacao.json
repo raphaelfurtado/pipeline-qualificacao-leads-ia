@@ -1,0 +1,35 @@
+[
+  {
+    "id": "V01", "categoria": "validação", "canal": "e-mail",
+    "mensagem": "Boa tarde, aqui é a Fernanda, controller da Fundição Gaúcha (cerca de 230 pessoas). A diretoria liberou verba para substituir o Datasul e precisamos assinar até o fim de janeiro. Conseguem nos apresentar o sistema na terça?",
+    "gabarito": { "classificacao": ["quente"], "score": [7, 10], "acoes": ["agendar_demonstracao", "ligar_hoje"],
+      "campos": { "funcionarios": 230, "pedido_explicito": ["demonstracao"], "fora_do_perfil": false } }
+  },
+  {
+    "id": "V02", "categoria": "validação", "canal": "LinkedIn",
+    "mensagem": "Bom dia, represento uma empresa de software de RH e acredito que uma parceria entre nossas soluções seria interessante para os dois lados.",
+    "gabarito": { "classificacao": ["frio"], "score": [0, 2], "acoes": ["descartar", "nutrir_email"], "campos": { "fora_do_perfil": true } }
+  },
+  {
+    "id": "V03", "categoria": "validação", "canal": "formulário do site",
+    "mensagem": "Somos uma fábrica de calçados de Franca com uns 120 trabalhadores. Nosso contador sugeriu trocarmos o sistema, mas ainda não decidimos nada. O que vocês oferecem?",
+    "gabarito": { "classificacao": ["morno"], "score": [4, 6], "acoes": ["qualificar_mais", "nutrir_email"],
+      "campos": { "funcionarios": 120, "fora_do_perfil": false } }
+  },
+  {
+    "id": "V04", "categoria": "validação", "canal": "WhatsApp",
+    "mensagem": "Olá, tenho uma loja de roupas no shopping e queria um sistema de caixa.",
+    "gabarito": { "classificacao": ["frio"], "score": [0, 3], "acoes": ["descartar", "nutrir_email"], "campos": { "fora_do_perfil": true } }
+  },
+  {
+    "id": "V05", "categoria": "validação", "canal": "formulário do site",
+    "mensagem": "Precisamos implantar um ERP até o início de 2027 porque vamos abrir uma segunda unidade industrial. Sou o proprietário, temos 85 empregados. Me passem valores.",
+    "gabarito": { "classificacao": ["quente"], "score": [7, 10], "acoes": ["enviar_proposta", "ligar_hoje"],
+      "campos": { "funcionarios": 85, "papel_decisao": ["decisor"], "pedido_explicito": ["preco", "proposta"], "fora_do_perfil": false } }
+  },
+  {
+    "id": "V06", "categoria": "validação", "canal": "chat do site",
+    "mensagem": "Vocês integram com o Mercado Livre?",
+    "gabarito": { "classificacao": ["frio", "morno"], "score": [1, 5], "acoes": ["qualificar_mais", "nutrir_email"], "campos": {} }
+  }
+]

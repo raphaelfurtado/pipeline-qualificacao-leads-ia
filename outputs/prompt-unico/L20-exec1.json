@@ -1,0 +1,180 @@
+{
+  "id": "L20",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Sou consultor e represento um cliente, uma indústria de 500 funcionários. Ele quer trocar de ERP no próximo trimestre e me pediu para solicitar uma proposta em nome dele, sem revelar o nome por enquanto."
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "quente",
+          "motivo": "necessidade clara e pedido explícito de proposta com prazo próximo"
+        },
+        "extracao": {
+          "empresa": null,
+          "setor": null,
+          "eh_industria": true,
+          "funcionarios": 500,
+          "cargo": "consultor",
+          "papel_decisao": "desconhecido",
+          "dor": null,
+          "pedido_explicito": "proposta",
+          "prazo_texto": "próximo trimestre",
+          "prazo_meses": 3,
+          "orcamento": "nao_informado",
+          "sistema_atual": null,
+          "fora_do_perfil": false,
+          "motivo_fora_do_perfil": null,
+          "evidencias": [
+            {
+              "campo": "funcionarios",
+              "trecho": "uma indústria de 500 funcionários"
+            },
+            {
+              "campo": "pedido_explicito",
+              "trecho": "me pediu para solicitar uma proposta em nome dele"
+            },
+            {
+              "campo": "prazo",
+              "trecho": "no próximo trimestre"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "dor clara",
+              "pontos": 2
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 2
+            },
+            {
+              "criterio": "prazo ≤ 3 meses",
+              "pontos": 2
+            },
+            {
+              "criterio": "decisor",
+              "pontos": 0
+            },
+            {
+              "criterio": "porte de 50 a 1.000",
+              "pontos": 1
+            },
+            {
+              "criterio": "indústria",
+              "pontos": 1
+            },
+            {
+              "criterio": "sem orçamento",
+              "pontos": -1
+            }
+          ],
+          "score": 7,
+          "justificativa": "O lead apresenta uma necessidade clara de troca de ERP, com um pedido explícito de proposta e um prazo de decisão próximo, além de estar dentro do perfil de cliente ideal."
+        },
+        "acao": {
+          "acao": "enviar_proposta",
+          "responsavel": "executivo_de_vendas",
+          "prazo_contato": "ate_2_dias",
+          "mensagem_sugerida": "Olá, [Nome do Consultor], agradecemos pelo contato. Estamos prontos para preparar uma proposta para o seu cliente. Poderia nos fornecer mais detalhes sobre as necessidades específicas dele?",
+          "motivo": "Lead está pronto para receber uma proposta."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "necessidade clara e pedido explícito de proposta com prazo próximo",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": true,
+      "funcionarios": 500,
+      "cargo": "consultor",
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "proposta",
+      "prazo_texto": "próximo trimestre",
+      "prazo_meses": 3,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "funcionarios",
+          "trecho": "uma indústria de 500 funcionários"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "me pediu para solicitar uma proposta em nome dele"
+        },
+        {
+          "campo": "prazo",
+          "trecho": "no próximo trimestre"
+        }
+      ]
+    },
+    "score": 7,
+    "criterios_score": [
+      {
+        "criterio": "dor clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo ≤ 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 0
+      },
+      {
+        "criterio": "porte de 50 a 1.000",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "sem orçamento",
+        "pontos": -1
+      }
+    ],
+    "justificativa_score": "O lead apresenta uma necessidade clara de troca de ERP, com um pedido explícito de proposta e um prazo de decisão próximo, além de estar dentro do perfil de cliente ideal.",
+    "acao": "enviar_proposta",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "ate_2_dias",
+    "mensagem_sugerida": "Olá, [Nome do Consultor], agradecemos pelo contato. Estamos prontos para preparar uma proposta para o seu cliente. Poderia nos fornecer mais detalhes sobre as necessidades específicas dele?",
+    "motivo_acao": "Lead está pronto para receber uma proposta."
+  },
+  "tokens": {
+    "prompt_tokens": 1225,
+    "completion_tokens": 411,
+    "total_tokens": 1636,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.00043035,
+  "ms": 5328
+}

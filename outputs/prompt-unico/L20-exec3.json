@@ -1,0 +1,184 @@
+{
+  "id": "L20",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Sou consultor e represento um cliente, uma indústria de 500 funcionários. Ele quer trocar de ERP no próximo trimestre e me pediu para solicitar uma proposta em nome dele, sem revelar o nome por enquanto."
+  },
+  "flags": [
+    "texto_nulo_normalizado:empresa",
+    "texto_nulo_normalizado:sistema_atual",
+    "texto_nulo_normalizado:motivo_fora_do_perfil"
+  ],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "quente",
+          "motivo": "necessidade clara e sinal de compra próxima, pedido explícito de proposta e prazo de decisão de até 3 meses."
+        },
+        "extracao": {
+          "empresa": "null",
+          "setor": "indústria",
+          "eh_industria": true,
+          "funcionarios": 500,
+          "cargo": "consultor",
+          "papel_decisao": "desconhecido",
+          "dor": "trocar de ERP",
+          "pedido_explicito": "proposta",
+          "prazo_texto": "próximo trimestre",
+          "prazo_meses": 3,
+          "orcamento": "nao_informado",
+          "sistema_atual": "null",
+          "fora_do_perfil": false,
+          "motivo_fora_do_perfil": "null",
+          "evidencias": [
+            {
+              "campo": "dor",
+              "trecho": "quer trocar de ERP"
+            },
+            {
+              "campo": "pedido_explicito",
+              "trecho": "solicitar uma proposta"
+            },
+            {
+              "campo": "prazo",
+              "trecho": "no próximo trimestre"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "dor clara",
+              "pontos": 2
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 2
+            },
+            {
+              "criterio": "prazo ≤ 3 meses",
+              "pontos": 2
+            },
+            {
+              "criterio": "decisor",
+              "pontos": 0
+            },
+            {
+              "criterio": "porte de 50 a 1.000",
+              "pontos": 1
+            },
+            {
+              "criterio": "indústria",
+              "pontos": 1
+            },
+            {
+              "criterio": "sem orçamento",
+              "pontos": -1
+            }
+          ],
+          "score": 7,
+          "justificativa": "O lead apresenta uma necessidade clara de troca de ERP, com um pedido explícito de proposta e um prazo de decisão de até 3 meses, além de estar dentro do perfil de cliente ideal."
+        },
+        "acao": {
+          "acao": "enviar_proposta",
+          "responsavel": "executivo_de_vendas",
+          "prazo_contato": "ate_2_dias",
+          "mensagem_sugerida": "Olá, sou [Seu Nome] da Vértice ERP. Recebi sua solicitação de proposta para o ERP e estou à disposição para ajudar. Podemos agendar uma conversa para entender melhor as necessidades do seu cliente?",
+          "motivo": "Lead está pronto para receber uma proposta."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "necessidade clara e sinal de compra próxima, pedido explícito de proposta e prazo de decisão de até 3 meses.",
+    "extracao": {
+      "empresa": "null",
+      "setor": "indústria",
+      "eh_industria": true,
+      "funcionarios": 500,
+      "cargo": "consultor",
+      "papel_decisao": "desconhecido",
+      "dor": "trocar de ERP",
+      "pedido_explicito": "proposta",
+      "prazo_texto": "próximo trimestre",
+      "prazo_meses": 3,
+      "orcamento": "nao_informado",
+      "sistema_atual": "null",
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": "null",
+      "evidencias": [
+        {
+          "campo": "dor",
+          "trecho": "quer trocar de ERP"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "solicitar uma proposta"
+        },
+        {
+          "campo": "prazo",
+          "trecho": "no próximo trimestre"
+        }
+      ]
+    },
+    "score": 7,
+    "criterios_score": [
+      {
+        "criterio": "dor clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo ≤ 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 0
+      },
+      {
+        "criterio": "porte de 50 a 1.000",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "sem orçamento",
+        "pontos": -1
+      }
+    ],
+    "justificativa_score": "O lead apresenta uma necessidade clara de troca de ERP, com um pedido explícito de proposta e um prazo de decisão de até 3 meses, além de estar dentro do perfil de cliente ideal.",
+    "acao": "enviar_proposta",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "ate_2_dias",
+    "mensagem_sugerida": "Olá, sou [Seu Nome] da Vértice ERP. Recebi sua solicitação de proposta para o ERP e estou à disposição para ajudar. Podemos agendar uma conversa para entender melhor as necessidades do seu cliente?",
+    "motivo_acao": "Lead está pronto para receber uma proposta."
+  },
+  "tokens": {
+    "prompt_tokens": 1225,
+    "completion_tokens": 429,
+    "total_tokens": 1654,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.00044114999999999996,
+  "ms": 5125
+}

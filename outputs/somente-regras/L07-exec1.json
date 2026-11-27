@@ -1,0 +1,66 @@
+{
+  "id": "L07",
+  "modo": "somente-regras",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Prezados, sou gerente de TI da Plastimax Indústria de Plásticos, com 420 funcionários em duas plantas (Joinville e Curitiba). Hoje usamos o Protheus, mas o custo de customização ficou insustentável e a diretoria aprovou a troca de sistema no orçamento de 2027, com início da implantação previsto para fevereiro. Eu conduzo a avaliação técnica, mas a decisão final é do nosso diretor financeiro, Carlos. Precisamos de integração com o MES do chão de fábrica e emissão de NF-e. Vocês conseguem fazer uma demonstração para mim e para o Carlos nas próximas duas semanas? Também gostaríamos de uma estimativa de preço para 60 usuários."
+  },
+  "flags": [],
+  "etapas": [],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "Regra: pedido concreto com urgência.",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": true,
+      "funcionarios": 420,
+      "cargo": "gerente",
+      "papel_decisao": "influenciador",
+      "dor": "necessidade citada na mensagem",
+      "pedido_explicito": "preco",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": []
+    },
+    "score": 7,
+    "criterios_score": [
+      {
+        "criterio": "necessidade clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "influenciador",
+        "pontos": 1
+      },
+      {
+        "criterio": "porte no perfil",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      }
+    ],
+    "justificativa_score": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras).",
+    "acao": "enviar_proposta",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "hoje",
+    "mensagem_sugerida": "Olá! Obrigado pelo interesse na Vértice ERP. Vou preparar a proposta com base no que você nos contou e envio ainda hoje.",
+    "motivo_acao": "Ação definida pela matriz de decisão (fallback por regras)."
+  },
+  "tokens": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "custo": 0,
+  "ms": 0
+}

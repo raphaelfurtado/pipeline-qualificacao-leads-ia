@@ -1,0 +1,166 @@
+{
+  "id": "L14",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "chat do site",
+    "mensagem": "Preciso de um ERP para minha indústria. Me liga: (47) 99999-0000."
+  },
+  "flags": [
+    "score_fora_da_faixa"
+  ],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "quente",
+          "motivo": "necessidade clara e pedido explícito de contato"
+        },
+        "extracao": {
+          "empresa": null,
+          "setor": null,
+          "eh_industria": null,
+          "funcionarios": null,
+          "cargo": null,
+          "papel_decisao": "desconhecido",
+          "dor": "preciso de um ERP para minha indústria",
+          "pedido_explicito": "contato",
+          "prazo_texto": null,
+          "prazo_meses": null,
+          "orcamento": "nao_informado",
+          "sistema_atual": null,
+          "fora_do_perfil": false,
+          "motivo_fora_do_perfil": null,
+          "evidencias": [
+            {
+              "campo": "pedido",
+              "trecho": "Me liga: (47) 99999-0000."
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "dor clara",
+              "pontos": 2
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 2
+            },
+            {
+              "criterio": "prazo ≤ 3 meses",
+              "pontos": 0
+            },
+            {
+              "criterio": "decisor",
+              "pontos": 0
+            },
+            {
+              "criterio": "porte de 50 a 1.000",
+              "pontos": 0
+            },
+            {
+              "criterio": "indústria",
+              "pontos": 0
+            },
+            {
+              "criterio": "sem orçamento",
+              "pontos": 0
+            }
+          ],
+          "score": 4,
+          "justificativa": "Possui uma necessidade clara de um ERP e fez um pedido explícito de contato, mas não há informações sobre o porte da empresa ou quem decide."
+        },
+        "acao": {
+          "acao": "ligar_hoje",
+          "responsavel": "executivo_de_vendas",
+          "prazo_contato": "hoje",
+          "mensagem_sugerida": "Olá, estou entrando em contato em resposta ao seu pedido sobre um ERP para sua indústria. Podemos conversar sobre suas necessidades?",
+          "motivo": "pedido explícito de contato"
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "necessidade clara e pedido explícito de contato",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": null,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": "preciso de um ERP para minha indústria",
+      "pedido_explicito": "contato",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "pedido",
+          "trecho": "Me liga: (47) 99999-0000."
+        }
+      ]
+    },
+    "score": 4,
+    "criterios_score": [
+      {
+        "criterio": "dor clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo ≤ 3 meses",
+        "pontos": 0
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 0
+      },
+      {
+        "criterio": "porte de 50 a 1.000",
+        "pontos": 0
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 0
+      },
+      {
+        "criterio": "sem orçamento",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "Possui uma necessidade clara de um ERP e fez um pedido explícito de contato, mas não há informações sobre o porte da empresa ou quem decide.",
+    "acao": "ligar_hoje",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "hoje",
+    "mensagem_sugerida": "Olá, estou entrando em contato em resposta ao seu pedido sobre um ERP para sua indústria. Podemos conversar sobre suas necessidades?",
+    "motivo_acao": "pedido explícito de contato"
+  },
+  "tokens": {
+    "prompt_tokens": 1206,
+    "completion_tokens": 360,
+    "total_tokens": 1566,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.0003969,
+  "ms": 4888
+}

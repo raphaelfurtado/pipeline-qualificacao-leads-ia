@@ -1,0 +1,258 @@
+{
+  "id": "L13",
+  "modo": "pipeline-v2",
+  "entrada": {
+    "canal": "WhatsApp",
+    "mensagem": "Sou dono de uma pequena serralheria com 8 funcionários e quero organizar o estoque e as notas. Vocês atendem empresas do meu tamanho? Preciso para já."
+  },
+  "flags": [
+    "texto_nulo_normalizado:setor",
+    "texto_nulo_normalizado:sistema_atual",
+    "score_fora_da_faixa"
+  ],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 712,
+        "completion_tokens": 23
+      },
+      "saida": {
+        "classificacao": "frio",
+        "motivo": "A empresa tem apenas 8 funcionários, fora do perfil."
+      },
+      "ms": 761
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "texto_nulo_normalizado:setor",
+        "texto_nulo_normalizado:sistema_atual"
+      ],
+      "tokens": {
+        "prompt_tokens": 1108,
+        "completion_tokens": 215
+      },
+      "saida": {
+        "empresa": "serralheria",
+        "setor": null,
+        "eh_industria": true,
+        "funcionarios": 8,
+        "cargo": "dono",
+        "papel_decisao": "decisor",
+        "dor": "organizar o estoque e as notas",
+        "pedido_explicito": "nenhum",
+        "prazo_texto": "para já",
+        "prazo_meses": 0,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": true,
+        "motivo_fora_do_perfil": "empresas com menos de 20 funcionários",
+        "evidencias": [
+          {
+            "campo": "empresa",
+            "trecho": "dono de uma pequena serralheria"
+          },
+          {
+            "campo": "funcionarios",
+            "trecho": "8 funcionários"
+          },
+          {
+            "campo": "cargo",
+            "trecho": "dono"
+          },
+          {
+            "campo": "papel_decisao",
+            "trecho": "dono"
+          },
+          {
+            "campo": "dor",
+            "trecho": "quero organizar o estoque e as notas"
+          },
+          {
+            "campo": "prazo_texto",
+            "trecho": "Preciso para já"
+          },
+          {
+            "campo": "prazo_meses",
+            "trecho": "0"
+          }
+        ]
+      },
+      "ms": 4057
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "fallback (validação)",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "score_fora_da_faixa"
+      ],
+      "tokens": {
+        "prompt_tokens": 923,
+        "completion_tokens": 110
+      },
+      "saidaLlm": {
+        "criterios": [
+          {
+            "criterio": "dor",
+            "pontos": 2
+          },
+          {
+            "criterio": "prazo de até 3 meses",
+            "pontos": 2
+          },
+          {
+            "criterio": "papel_decisao = decisor",
+            "pontos": 2
+          },
+          {
+            "criterio": "teto fora do perfil",
+            "pontos": -2
+          }
+        ],
+        "score": 4,
+        "justificativa": "O lead apresenta uma dor clara e um prazo imediato, além de ser o decisor. No entanto, está fora do perfil por ter apenas 8 funcionários, limitando o score."
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "necessidade clara",
+            "pontos": 2
+          },
+          {
+            "criterio": "prazo de até 3 meses",
+            "pontos": 2
+          },
+          {
+            "criterio": "decisor",
+            "pontos": 2
+          },
+          {
+            "criterio": "indústria",
+            "pontos": 1
+          },
+          {
+            "criterio": "fora do perfil: limite de 2",
+            "pontos": -5
+          }
+        ],
+        "score": 2,
+        "justificativa": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras)."
+      },
+      "ms": 2263
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1076,
+        "completion_tokens": 76
+      },
+      "saida": {
+        "acao": "descartar",
+        "responsavel": "nenhum",
+        "prazo_contato": "sem_contato",
+        "mensagem_sugerida": "Agradecemos seu interesse, mas no momento não podemos atender empresas com menos de 20 funcionários. Desejamos sucesso na organização do seu estoque e notas!",
+        "motivo": "A empresa tem apenas 8 funcionários, fora do perfil."
+      },
+      "ms": 1291
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "A empresa tem apenas 8 funcionários, fora do perfil.",
+    "extracao": {
+      "empresa": "serralheria",
+      "setor": null,
+      "eh_industria": true,
+      "funcionarios": 8,
+      "cargo": "dono",
+      "papel_decisao": "decisor",
+      "dor": "organizar o estoque e as notas",
+      "pedido_explicito": "nenhum",
+      "prazo_texto": "para já",
+      "prazo_meses": 0,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": true,
+      "motivo_fora_do_perfil": "empresas com menos de 20 funcionários",
+      "evidencias": [
+        {
+          "campo": "empresa",
+          "trecho": "dono de uma pequena serralheria"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "8 funcionários"
+        },
+        {
+          "campo": "cargo",
+          "trecho": "dono"
+        },
+        {
+          "campo": "papel_decisao",
+          "trecho": "dono"
+        },
+        {
+          "campo": "dor",
+          "trecho": "quero organizar o estoque e as notas"
+        },
+        {
+          "campo": "prazo_texto",
+          "trecho": "Preciso para já"
+        },
+        {
+          "campo": "prazo_meses",
+          "trecho": "0"
+        }
+      ]
+    },
+    "score": 2,
+    "criterios_score": [
+      {
+        "criterio": "necessidade clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo de até 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 2
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "fora do perfil: limite de 2",
+        "pontos": -5
+      }
+    ],
+    "justificativa_score": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras).",
+    "acao": "descartar",
+    "responsavel": "nenhum",
+    "prazo_contato": "sem_contato",
+    "mensagem_sugerida": "Agradecemos seu interesse, mas no momento não podemos atender empresas com menos de 20 funcionários. Desejamos sucesso na organização do seu estoque e notas!",
+    "motivo_acao": "A empresa tem apenas 8 funcionários, fora do perfil."
+  },
+  "tokens": {
+    "prompt_tokens": 3819,
+    "completion_tokens": 424
+  },
+  "custo": 0.00082725,
+  "ms": 8373
+}

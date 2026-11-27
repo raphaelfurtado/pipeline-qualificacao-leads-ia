@@ -1,0 +1,283 @@
+{
+  "id": "L07",
+  "modo": "pipeline-v1",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Prezados, sou gerente de TI da Plastimax Indústria de Plásticos, com 420 funcionários em duas plantas (Joinville e Curitiba). Hoje usamos o Protheus, mas o custo de customização ficou insustentável e a diretoria aprovou a troca de sistema no orçamento de 2027, com início da implantação previsto para fevereiro. Eu conduzo a avaliação técnica, mas a decisão final é do nosso diretor financeiro, Carlos. Precisamos de integração com o MES do chão de fábrica e emissão de NF-e. Vocês conseguem fazer uma demonstração para mim e para o Carlos nas próximas duas semanas? Também gostaríamos de uma estimativa de preço para 60 usuários."
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 762,
+        "completion_tokens": 32
+      },
+      "saida": {
+        "classificacao": "quente",
+        "motivo": "pede demonstração e estimativa de preço com prazo de decisão definido para fevereiro de 2027."
+      },
+      "ms": 1031
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1212,
+        "completion_tokens": 301
+      },
+      "saida": {
+        "empresa": "Plastimax Indústria de Plásticos",
+        "setor": "Plásticos",
+        "eh_industria": true,
+        "funcionarios": 420,
+        "cargo": "gerente de TI",
+        "papel_decisao": "influenciador",
+        "dor": "custo de customização insustentável",
+        "pedido_explicito": "demonstracao",
+        "prazo_texto": "nas próximas duas semanas",
+        "prazo_meses": 0,
+        "orcamento": "aprovado",
+        "sistema_atual": "Protheus",
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "empresa",
+            "trecho": "Plastimax Indústria de Plásticos"
+          },
+          {
+            "campo": "funcionarios",
+            "trecho": "420 funcionários"
+          },
+          {
+            "campo": "cargo",
+            "trecho": "gerente de TI"
+          },
+          {
+            "campo": "papel_decisao",
+            "trecho": "a decisão final é do nosso diretor financeiro, Carlos"
+          },
+          {
+            "campo": "dor",
+            "trecho": "o custo de customização ficou insustentável"
+          },
+          {
+            "campo": "pedido_explicito",
+            "trecho": "Vocês conseguem fazer uma demonstração para mim e para o Carlos"
+          },
+          {
+            "campo": "prazo_texto",
+            "trecho": "nas próximas duas semanas"
+          },
+          {
+            "campo": "prazo_meses",
+            "trecho": "nas próximas duas semanas"
+          },
+          {
+            "campo": "orcamento",
+            "trecho": "a diretoria aprovou a troca de sistema no orçamento de 2027"
+          },
+          {
+            "campo": "sistema_atual",
+            "trecho": "Hoje usamos o Protheus"
+          }
+        ]
+      },
+      "ms": 5381
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 997,
+        "completion_tokens": 208
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "dor",
+            "pontos": 2
+          },
+          {
+            "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+            "pontos": 2
+          },
+          {
+            "criterio": "prazo de até 3 meses",
+            "pontos": 2
+          },
+          {
+            "criterio": "papel_decisao = influenciador",
+            "pontos": 1
+          },
+          {
+            "criterio": "porte no perfil (50 a 1.000 funcionários)",
+            "pontos": 1
+          },
+          {
+            "criterio": "é indústria",
+            "pontos": 1
+          },
+          {
+            "criterio": "orcamento = aprovado",
+            "pontos": 0
+          },
+          {
+            "criterio": "fora_do_perfil = false",
+            "pontos": 0
+          },
+          {
+            "criterio": "ajuste de faixa para quente",
+            "pontos": 0
+          }
+        ],
+        "score": 9,
+        "justificativa": "O lead apresenta uma dor clara e um pedido explícito de demonstração, além de um prazo de decisão curto. O papel de influenciador e o porte da empresa contribuem para um score alto, que se mantém dentro da faixa de 'quente'."
+      },
+      "ms": 3108
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1349,
+        "completion_tokens": 77
+      },
+      "saida": {
+        "acao": "agendar_demonstracao",
+        "responsavel": "executivo_de_vendas",
+        "prazo_contato": "hoje",
+        "mensagem_sugerida": "Olá! Vi que você pediu uma demonstração para você e para o Carlos. Podemos agendar isso para as próximas duas semanas?",
+        "motivo": "O lead pediu explicitamente uma demonstração e tem um prazo definido."
+      },
+      "ms": 1386
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "pede demonstração e estimativa de preço com prazo de decisão definido para fevereiro de 2027.",
+    "extracao": {
+      "empresa": "Plastimax Indústria de Plásticos",
+      "setor": "Plásticos",
+      "eh_industria": true,
+      "funcionarios": 420,
+      "cargo": "gerente de TI",
+      "papel_decisao": "influenciador",
+      "dor": "custo de customização insustentável",
+      "pedido_explicito": "demonstracao",
+      "prazo_texto": "nas próximas duas semanas",
+      "prazo_meses": 0,
+      "orcamento": "aprovado",
+      "sistema_atual": "Protheus",
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "empresa",
+          "trecho": "Plastimax Indústria de Plásticos"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "420 funcionários"
+        },
+        {
+          "campo": "cargo",
+          "trecho": "gerente de TI"
+        },
+        {
+          "campo": "papel_decisao",
+          "trecho": "a decisão final é do nosso diretor financeiro, Carlos"
+        },
+        {
+          "campo": "dor",
+          "trecho": "o custo de customização ficou insustentável"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "Vocês conseguem fazer uma demonstração para mim e para o Carlos"
+        },
+        {
+          "campo": "prazo_texto",
+          "trecho": "nas próximas duas semanas"
+        },
+        {
+          "campo": "prazo_meses",
+          "trecho": "nas próximas duas semanas"
+        },
+        {
+          "campo": "orcamento",
+          "trecho": "a diretoria aprovou a troca de sistema no orçamento de 2027"
+        },
+        {
+          "campo": "sistema_atual",
+          "trecho": "Hoje usamos o Protheus"
+        }
+      ]
+    },
+    "score": 9,
+    "criterios_score": [
+      {
+        "criterio": "dor",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo de até 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "papel_decisao = influenciador",
+        "pontos": 1
+      },
+      {
+        "criterio": "porte no perfil (50 a 1.000 funcionários)",
+        "pontos": 1
+      },
+      {
+        "criterio": "é indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "orcamento = aprovado",
+        "pontos": 0
+      },
+      {
+        "criterio": "fora_do_perfil = false",
+        "pontos": 0
+      },
+      {
+        "criterio": "ajuste de faixa para quente",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "O lead apresenta uma dor clara e um pedido explícito de demonstração, além de um prazo de decisão curto. O papel de influenciador e o porte da empresa contribuem para um score alto, que se mantém dentro da faixa de 'quente'.",
+    "acao": "agendar_demonstracao",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "hoje",
+    "mensagem_sugerida": "Olá! Vi que você pediu uma demonstração para você e para o Carlos. Podemos agendar isso para as próximas duas semanas?",
+    "motivo_acao": "O lead pediu explicitamente uma demonstração e tem um prazo definido."
+  },
+  "tokens": {
+    "prompt_tokens": 4320,
+    "completion_tokens": 618
+  },
+  "custo": 0.0010188,
+  "ms": 10906
+}

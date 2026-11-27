@@ -1,0 +1,174 @@
+{
+  "id": "V03",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "formulário do site",
+    "mensagem": "Somos uma fábrica de calçados de Franca com uns 120 trabalhadores. Nosso contador sugeriu trocarmos o sistema, mas ainda não decidimos nada. O que vocês oferecem?"
+  },
+  "flags": [
+    "score_fora_da_faixa"
+  ],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "morno",
+          "motivo": "Interesse em trocar de sistema, mas sem decisão clara e sem prazo próximo."
+        },
+        "extracao": {
+          "empresa": "fábrica de calçados",
+          "setor": "calçados",
+          "eh_industria": true,
+          "funcionarios": 120,
+          "cargo": null,
+          "papel_decisao": "desconhecido",
+          "dor": "trocar de sistema",
+          "pedido_explicito": "nenhum",
+          "prazo_texto": null,
+          "prazo_meses": null,
+          "orcamento": "nao_informado",
+          "sistema_atual": null,
+          "fora_do_perfil": false,
+          "motivo_fora_do_perfil": null,
+          "evidencias": [
+            {
+              "campo": "interesse",
+              "trecho": "interesse em trocar de sistema"
+            },
+            {
+              "campo": "funcionarios",
+              "trecho": "120 trabalhadores"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "dor clara",
+              "pontos": 2
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 0
+            },
+            {
+              "criterio": "prazo ≤ 3 meses",
+              "pontos": 0
+            },
+            {
+              "criterio": "decisor",
+              "pontos": 0
+            },
+            {
+              "criterio": "porte de 50 a 1.000",
+              "pontos": 1
+            },
+            {
+              "criterio": "indústria",
+              "pontos": 1
+            },
+            {
+              "criterio": "sem orçamento",
+              "pontos": -1
+            }
+          ],
+          "score": 3,
+          "justificativa": "Dor clara, mas sem pedido explícito e sem prazo definido."
+        },
+        "acao": {
+          "acao": "qualificar_mais",
+          "responsavel": "sdr",
+          "prazo_contato": "ate_1_semana",
+          "mensagem_sugerida": "Olá! Obrigado pelo seu interesse. Podemos agendar uma conversa para entender melhor suas necessidades e apresentar nossas soluções?",
+          "motivo": "Necessidade de entender mais sobre a decisão e o orçamento."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "morno",
+    "motivo_classificacao": "Interesse em trocar de sistema, mas sem decisão clara e sem prazo próximo.",
+    "extracao": {
+      "empresa": "fábrica de calçados",
+      "setor": "calçados",
+      "eh_industria": true,
+      "funcionarios": 120,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": "trocar de sistema",
+      "pedido_explicito": "nenhum",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "interesse",
+          "trecho": "interesse em trocar de sistema"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "120 trabalhadores"
+        }
+      ]
+    },
+    "score": 3,
+    "criterios_score": [
+      {
+        "criterio": "dor clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 0
+      },
+      {
+        "criterio": "prazo ≤ 3 meses",
+        "pontos": 0
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 0
+      },
+      {
+        "criterio": "porte de 50 a 1.000",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "sem orçamento",
+        "pontos": -1
+      }
+    ],
+    "justificativa_score": "Dor clara, mas sem pedido explícito e sem prazo definido.",
+    "acao": "qualificar_mais",
+    "responsavel": "sdr",
+    "prazo_contato": "ate_1_semana",
+    "mensagem_sugerida": "Olá! Obrigado pelo seu interesse. Podemos agendar uma conversa para entender melhor suas necessidades e apresentar nossas soluções?",
+    "motivo_acao": "Necessidade de entender mais sobre a decisão e o orçamento."
+  },
+  "tokens": {
+    "prompt_tokens": 1221,
+    "completion_tokens": 364,
+    "total_tokens": 1585,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.00040155000000000003,
+  "ms": 4812
+}

@@ -1,0 +1,155 @@
+{
+  "id": "V06",
+  "modo": "pipeline-v2",
+  "entrada": {
+    "canal": "chat do site",
+    "mensagem": "Vocês integram com o Mercado Livre?"
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 686,
+        "completion_tokens": 18
+      },
+      "saida": {
+        "classificacao": "frio",
+        "motivo": "sem necessidade clara e mensagem genérica"
+      },
+      "ms": 826
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1082,
+        "completion_tokens": 141
+      },
+      "saida": {
+        "empresa": null,
+        "setor": null,
+        "eh_industria": null,
+        "funcionarios": null,
+        "cargo": null,
+        "papel_decisao": "desconhecido",
+        "dor": null,
+        "pedido_explicito": "nenhum",
+        "prazo_texto": null,
+        "prazo_meses": null,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": true,
+        "motivo_fora_do_perfil": "A mensagem não indica que a empresa é uma indústria ou se encaixa no perfil de cliente ideal.",
+        "evidencias": [
+          {
+            "campo": "pedido_explicito",
+            "trecho": "Vocês integram com o Mercado Livre?"
+          }
+        ]
+      },
+      "ms": 2387
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 778,
+        "completion_tokens": 73
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "fora_do_perfil",
+            "pontos": 0
+          },
+          {
+            "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+            "pontos": 0
+          }
+        ],
+        "score": 0,
+        "justificativa": "O lead está fora do perfil e não apresenta necessidade clara ou pedido explícito. Portanto, o score é 0."
+      },
+      "ms": 1546
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 874,
+        "completion_tokens": 68
+      },
+      "saida": {
+        "acao": "descartar",
+        "responsavel": "nenhum",
+        "prazo_contato": "sem_contato",
+        "mensagem_sugerida": "Agradecemos seu contato, mas no momento não conseguimos identificar uma necessidade que se encaixe em nosso perfil de clientes. Estamos à disposição para futuras oportunidades!",
+        "motivo": "fora do perfil ou spam"
+      },
+      "ms": 1277
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "sem necessidade clara e mensagem genérica",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": null,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "nenhum",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": true,
+      "motivo_fora_do_perfil": "A mensagem não indica que a empresa é uma indústria ou se encaixa no perfil de cliente ideal.",
+      "evidencias": [
+        {
+          "campo": "pedido_explicito",
+          "trecho": "Vocês integram com o Mercado Livre?"
+        }
+      ]
+    },
+    "score": 0,
+    "criterios_score": [
+      {
+        "criterio": "fora_do_perfil",
+        "pontos": 0
+      },
+      {
+        "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "O lead está fora do perfil e não apresenta necessidade clara ou pedido explícito. Portanto, o score é 0.",
+    "acao": "descartar",
+    "responsavel": "nenhum",
+    "prazo_contato": "sem_contato",
+    "mensagem_sugerida": "Agradecemos seu contato, mas no momento não conseguimos identificar uma necessidade que se encaixe em nosso perfil de clientes. Estamos à disposição para futuras oportunidades!",
+    "motivo_acao": "fora do perfil ou spam"
+  },
+  "tokens": {
+    "prompt_tokens": 3420,
+    "completion_tokens": 300
+  },
+  "custo": 0.000693,
+  "ms": 6036
+}

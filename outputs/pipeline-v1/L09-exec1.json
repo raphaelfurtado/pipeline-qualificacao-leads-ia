@@ -1,0 +1,275 @@
+{
+  "id": "L09",
+  "modo": "pipeline-v1",
+  "entrada": {
+    "canal": "LinkedIn",
+    "mensagem": "Boa tarde. Sou analista de PCP numa siderúrgica grande (2.500 funcionários) e uso o SAP no dia a dia. Estou estudando outras ferramentas por curiosidade pessoal, para me atualizar. Vocês têm algum curso ou webinar gratuito?"
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 673,
+        "completion_tokens": 30
+      },
+      "saida": {
+        "classificacao": "frio",
+        "motivo": "O lead está apenas pesquisando opções por curiosidade pessoal e não demonstra necessidade clara de compra."
+      },
+      "ms": 897
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1123,
+        "completion_tokens": 202
+      },
+      "saida": {
+        "empresa": "siderúrgica",
+        "setor": "siderurgia",
+        "eh_industria": true,
+        "funcionarios": 2500,
+        "cargo": "analista de PCP",
+        "papel_decisao": "usuario",
+        "dor": null,
+        "pedido_explicito": "material",
+        "prazo_texto": null,
+        "prazo_meses": null,
+        "orcamento": "nao_informado",
+        "sistema_atual": "SAP",
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "empresa",
+            "trecho": "siderúrgica grande"
+          },
+          {
+            "campo": "funcionarios",
+            "trecho": "2.500 funcionários"
+          },
+          {
+            "campo": "cargo",
+            "trecho": "analista de PCP"
+          },
+          {
+            "campo": "papel_decisao",
+            "trecho": "Sou analista de PCP"
+          },
+          {
+            "campo": "pedido_explicito",
+            "trecho": "Vocês têm algum curso ou webinar gratuito?"
+          },
+          {
+            "campo": "sistema_atual",
+            "trecho": "uso o SAP no dia a dia"
+          }
+        ]
+      },
+      "ms": 4559
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 852,
+        "completion_tokens": 269
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+            "pontos": 2
+          },
+          {
+            "criterio": "papel_decisao = 'decisor'",
+            "pontos": 0
+          },
+          {
+            "criterio": "papel_decisao = 'influenciador'",
+            "pontos": 0
+          },
+          {
+            "criterio": "papel_decisao = 'usuario'",
+            "pontos": 0
+          },
+          {
+            "criterio": "necessidade ou dor clara",
+            "pontos": 0
+          },
+          {
+            "criterio": "prazo de até 3 meses",
+            "pontos": 0
+          },
+          {
+            "criterio": "prazo de 4 a 12 meses",
+            "pontos": 0
+          },
+          {
+            "criterio": "porte no perfil (50 a 1.000 funcionários)",
+            "pontos": 0
+          },
+          {
+            "criterio": "é indústria",
+            "pontos": 1
+          },
+          {
+            "criterio": "orcamento = 'sem_orcamento'",
+            "pontos": 0
+          },
+          {
+            "criterio": "fora_do_perfil = false",
+            "pontos": 0
+          },
+          {
+            "criterio": "ajuste de faixa para frio",
+            "pontos": 0
+          }
+        ],
+        "score": 3,
+        "justificativa": "O lead demonstrou um pedido explícito de material, mas não possui uma dor clara e seu papel de decisão é de usuário, o que limita seu potencial de compra. O score foi ajustado para o limite da faixa de frio."
+      },
+      "ms": 4269
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1291,
+        "completion_tokens": 98
+      },
+      "saida": {
+        "acao": "nutrir_email",
+        "responsavel": "marketing",
+        "prazo_contato": "ate_1_semana",
+        "mensagem_sugerida": "Olá! Agradecemos seu interesse em nossos cursos e webinars. Embora você esteja apenas pesquisando opções no momento, ficaremos felizes em enviar informações relevantes sobre nossos conteúdos. Assim, você poderá acompanhar novidades quando estiver pronto para decidir.",
+        "motivo": "O lead está apenas pesquisando opções por curiosidade pessoal e não demonstra necessidade clara de compra."
+      },
+      "ms": 1557
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "O lead está apenas pesquisando opções por curiosidade pessoal e não demonstra necessidade clara de compra.",
+    "extracao": {
+      "empresa": "siderúrgica",
+      "setor": "siderurgia",
+      "eh_industria": true,
+      "funcionarios": 2500,
+      "cargo": "analista de PCP",
+      "papel_decisao": "usuario",
+      "dor": null,
+      "pedido_explicito": "material",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": "SAP",
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "empresa",
+          "trecho": "siderúrgica grande"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "2.500 funcionários"
+        },
+        {
+          "campo": "cargo",
+          "trecho": "analista de PCP"
+        },
+        {
+          "campo": "papel_decisao",
+          "trecho": "Sou analista de PCP"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "Vocês têm algum curso ou webinar gratuito?"
+        },
+        {
+          "campo": "sistema_atual",
+          "trecho": "uso o SAP no dia a dia"
+        }
+      ]
+    },
+    "score": 3,
+    "criterios_score": [
+      {
+        "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+        "pontos": 2
+      },
+      {
+        "criterio": "papel_decisao = 'decisor'",
+        "pontos": 0
+      },
+      {
+        "criterio": "papel_decisao = 'influenciador'",
+        "pontos": 0
+      },
+      {
+        "criterio": "papel_decisao = 'usuario'",
+        "pontos": 0
+      },
+      {
+        "criterio": "necessidade ou dor clara",
+        "pontos": 0
+      },
+      {
+        "criterio": "prazo de até 3 meses",
+        "pontos": 0
+      },
+      {
+        "criterio": "prazo de 4 a 12 meses",
+        "pontos": 0
+      },
+      {
+        "criterio": "porte no perfil (50 a 1.000 funcionários)",
+        "pontos": 0
+      },
+      {
+        "criterio": "é indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "orcamento = 'sem_orcamento'",
+        "pontos": 0
+      },
+      {
+        "criterio": "fora_do_perfil = false",
+        "pontos": 0
+      },
+      {
+        "criterio": "ajuste de faixa para frio",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "O lead demonstrou um pedido explícito de material, mas não possui uma dor clara e seu papel de decisão é de usuário, o que limita seu potencial de compra. O score foi ajustado para o limite da faixa de frio.",
+    "acao": "nutrir_email",
+    "responsavel": "marketing",
+    "prazo_contato": "ate_1_semana",
+    "mensagem_sugerida": "Olá! Agradecemos seu interesse em nossos cursos e webinars. Embora você esteja apenas pesquisando opções no momento, ficaremos felizes em enviar informações relevantes sobre nossos conteúdos. Assim, você poderá acompanhar novidades quando estiver pronto para decidir.",
+    "motivo_acao": "O lead está apenas pesquisando opções por curiosidade pessoal e não demonstra necessidade clara de compra."
+  },
+  "tokens": {
+    "prompt_tokens": 3939,
+    "completion_tokens": 599
+  },
+  "custo": 0.00095025,
+  "ms": 11282
+}

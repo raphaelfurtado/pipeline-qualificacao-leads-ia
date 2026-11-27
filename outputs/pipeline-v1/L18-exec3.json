@@ -1,0 +1,245 @@
+{
+  "id": "L18",
+  "modo": "pipeline-v1",
+  "entrada": {
+    "canal": "WhatsApp",
+    "mensagem": "Somos uma indústria de cosméticos com 200 funcionários e queremos fechar contrato amanhã! Mas não temos orçamento nenhum e não sei quem decide."
+  },
+  "flags": [
+    "texto_nulo_normalizado:empresa",
+    "texto_nulo_normalizado:cargo",
+    "texto_nulo_normalizado:dor",
+    "texto_nulo_normalizado:sistema_atual",
+    "texto_nulo_normalizado:motivo_fora_do_perfil",
+    "extracao_sem_evidencia:empresa",
+    "extracao_sem_evidencia:cargo",
+    "extracao_sem_evidencia:sistema_atual"
+  ],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 649,
+        "completion_tokens": 24
+      },
+      "saida": {
+        "classificacao": "morno",
+        "motivo": "interesse real, mas sem orçamento e sem saber quem decide."
+      },
+      "ms": 858
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "texto_nulo_normalizado:empresa",
+        "texto_nulo_normalizado:cargo",
+        "texto_nulo_normalizado:dor",
+        "texto_nulo_normalizado:sistema_atual",
+        "texto_nulo_normalizado:motivo_fora_do_perfil",
+        "extracao_sem_evidencia:empresa",
+        "extracao_sem_evidencia:cargo",
+        "extracao_sem_evidencia:sistema_atual"
+      ],
+      "tokens": {
+        "prompt_tokens": 1099,
+        "completion_tokens": 190
+      },
+      "saida": {
+        "empresa": null,
+        "setor": "cosméticos",
+        "eh_industria": true,
+        "funcionarios": 200,
+        "cargo": null,
+        "papel_decisao": "desconhecido",
+        "dor": null,
+        "pedido_explicito": "contato",
+        "prazo_texto": "amanhã",
+        "prazo_meses": 0,
+        "orcamento": "sem_orcamento",
+        "sistema_atual": null,
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "setor",
+            "trecho": "indústria de cosméticos"
+          },
+          {
+            "campo": "funcionarios",
+            "trecho": "200 funcionários"
+          },
+          {
+            "campo": "pedido_explicito",
+            "trecho": "queremos fechar contrato amanhã!"
+          },
+          {
+            "campo": "orcamento",
+            "trecho": "não temos orçamento nenhum"
+          },
+          {
+            "campo": "papel_decisao",
+            "trecho": "não sei quem decide"
+          },
+          {
+            "campo": "prazo_texto",
+            "trecho": "amanhã"
+          }
+        ]
+      },
+      "ms": 3969
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 833,
+        "completion_tokens": 168
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+            "pontos": 2
+          },
+          {
+            "criterio": "prazo de até 3 meses",
+            "pontos": 2
+          },
+          {
+            "criterio": "eh_industria",
+            "pontos": 1
+          },
+          {
+            "criterio": "porte no perfil (50 a 1.000 funcionários)",
+            "pontos": 1
+          },
+          {
+            "criterio": "orcamento = 'sem_orcamento'",
+            "pontos": -1
+          },
+          {
+            "criterio": "ajuste de faixa para morno (4 a 6)",
+            "pontos": 0
+          }
+        ],
+        "score": 5,
+        "justificativa": "O lead apresenta um pedido explícito de contato e um prazo imediato, mas não possui orçamento e não há clareza sobre quem decide. O score foi ajustado para se manter dentro da faixa morna."
+      },
+      "ms": 3339
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1112,
+        "completion_tokens": 81
+      },
+      "saida": {
+        "acao": "qualificar_mais",
+        "responsavel": "sdr",
+        "prazo_contato": "ate_2_dias",
+        "mensagem_sugerida": "Olá! Vi que você está interessado em fechar um contrato, mas gostaria de entender melhor sobre o orçamento e quem toma a decisão na sua empresa. Podemos conversar?",
+        "motivo": "interesse real, mas sem orçamento e sem saber quem decide."
+      },
+      "ms": 1488
+    }
+  ],
+  "resultado": {
+    "classificacao": "morno",
+    "motivo_classificacao": "interesse real, mas sem orçamento e sem saber quem decide.",
+    "extracao": {
+      "empresa": null,
+      "setor": "cosméticos",
+      "eh_industria": true,
+      "funcionarios": 200,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "contato",
+      "prazo_texto": "amanhã",
+      "prazo_meses": 0,
+      "orcamento": "sem_orcamento",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "setor",
+          "trecho": "indústria de cosméticos"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "200 funcionários"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "queremos fechar contrato amanhã!"
+        },
+        {
+          "campo": "orcamento",
+          "trecho": "não temos orçamento nenhum"
+        },
+        {
+          "campo": "papel_decisao",
+          "trecho": "não sei quem decide"
+        },
+        {
+          "campo": "prazo_texto",
+          "trecho": "amanhã"
+        }
+      ]
+    },
+    "score": 5,
+    "criterios_score": [
+      {
+        "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo de até 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "eh_industria",
+        "pontos": 1
+      },
+      {
+        "criterio": "porte no perfil (50 a 1.000 funcionários)",
+        "pontos": 1
+      },
+      {
+        "criterio": "orcamento = 'sem_orcamento'",
+        "pontos": -1
+      },
+      {
+        "criterio": "ajuste de faixa para morno (4 a 6)",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "O lead apresenta um pedido explícito de contato e um prazo imediato, mas não possui orçamento e não há clareza sobre quem decide. O score foi ajustado para se manter dentro da faixa morna.",
+    "acao": "qualificar_mais",
+    "responsavel": "sdr",
+    "prazo_contato": "ate_2_dias",
+    "mensagem_sugerida": "Olá! Vi que você está interessado em fechar um contrato, mas gostaria de entender melhor sobre o orçamento e quem toma a decisão na sua empresa. Podemos conversar?",
+    "motivo_acao": "interesse real, mas sem orçamento e sem saber quem decide."
+  },
+  "tokens": {
+    "prompt_tokens": 3693,
+    "completion_tokens": 463
+  },
+  "custo": 0.00083175,
+  "ms": 9654
+}

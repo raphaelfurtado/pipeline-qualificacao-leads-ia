@@ -1,0 +1,167 @@
+{
+  "id": "L02",
+  "modo": "pipeline-v1",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Oi, sou estudante de engenharia e estou fazendo um TCC sobre ERPs. Vocês podem responder um questionário?"
+  },
+  "flags": [
+    "score_diferente_da_soma"
+  ],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 647,
+        "completion_tokens": 26
+      },
+      "saida": {
+        "classificacao": "frio",
+        "motivo": "O lead é um estudante e não está dentro do perfil de cliente ideal."
+      },
+      "ms": 959
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1097,
+        "completion_tokens": 144
+      },
+      "saida": {
+        "empresa": null,
+        "setor": null,
+        "eh_industria": null,
+        "funcionarios": null,
+        "cargo": "estudante",
+        "papel_decisao": "desconhecido",
+        "dor": null,
+        "pedido_explicito": "nenhum",
+        "prazo_texto": null,
+        "prazo_meses": null,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": true,
+        "motivo_fora_do_perfil": "pessoas físicas, estudantes e candidatos a emprego",
+        "evidencias": [
+          {
+            "campo": "cargo",
+            "trecho": "estudante"
+          },
+          {
+            "campo": "fora_do_perfil",
+            "trecho": "pessoas físicas, estudantes e candidatos a emprego"
+          }
+        ]
+      },
+      "ms": 2853
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "score_diferente_da_soma"
+      ],
+      "tokens": {
+        "prompt_tokens": 748,
+        "completion_tokens": 82
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "fora_do_perfil",
+            "pontos": 0
+          },
+          {
+            "criterio": "ajuste de faixa",
+            "pontos": 0
+          }
+        ],
+        "score": 2,
+        "justificativa": "O lead é um estudante e está fora do perfil de cliente ideal, resultando em um score máximo de 2. A classificação é fria e o score se ajusta para o limite inferior da faixa."
+      },
+      "ms": 1727
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 905,
+        "completion_tokens": 74
+      },
+      "saida": {
+        "acao": "descartar",
+        "responsavel": "nenhum",
+        "prazo_contato": "sem_contato",
+        "mensagem_sugerida": "Agradecemos seu interesse, mas no momento nosso foco é atender empresas e profissionais. Desejamos sucesso em sua jornada acadêmica!",
+        "motivo": "O lead é um estudante e não está dentro do perfil de cliente ideal."
+      },
+      "ms": 1269
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "O lead é um estudante e não está dentro do perfil de cliente ideal.",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": null,
+      "funcionarios": null,
+      "cargo": "estudante",
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "nenhum",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": true,
+      "motivo_fora_do_perfil": "pessoas físicas, estudantes e candidatos a emprego",
+      "evidencias": [
+        {
+          "campo": "cargo",
+          "trecho": "estudante"
+        },
+        {
+          "campo": "fora_do_perfil",
+          "trecho": "pessoas físicas, estudantes e candidatos a emprego"
+        }
+      ]
+    },
+    "score": 2,
+    "criterios_score": [
+      {
+        "criterio": "fora_do_perfil",
+        "pontos": 0
+      },
+      {
+        "criterio": "ajuste de faixa",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "O lead é um estudante e está fora do perfil de cliente ideal, resultando em um score máximo de 2. A classificação é fria e o score se ajusta para o limite inferior da faixa.",
+    "acao": "descartar",
+    "responsavel": "nenhum",
+    "prazo_contato": "sem_contato",
+    "mensagem_sugerida": "Agradecemos seu interesse, mas no momento nosso foco é atender empresas e profissionais. Desejamos sucesso em sua jornada acadêmica!",
+    "motivo_acao": "O lead é um estudante e não está dentro do perfil de cliente ideal."
+  },
+  "tokens": {
+    "prompt_tokens": 3397,
+    "completion_tokens": 326
+  },
+  "custo": 0.00070515,
+  "ms": 6809
+}

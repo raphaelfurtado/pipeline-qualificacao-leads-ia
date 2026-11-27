@@ -1,0 +1,227 @@
+{
+  "id": "L11",
+  "modo": "pipeline-v2",
+  "entrada": {
+    "canal": "formulário do site",
+    "mensagem": "Oi, sou do financeiro de uma fábrica de autopeças. O diretor pediu para eu levantar 3 opções de ERP e mandar para ele até o fim do mês. Não sei o número exato de funcionários, acho que uns 250. Podem mandar uma apresentação e uma faixa de preço?"
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 738,
+        "completion_tokens": 24
+      },
+      "saida": {
+        "classificacao": "quente",
+        "motivo": "pede opções de ERP e manda até o fim do mês."
+      },
+      "ms": 689
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1134,
+        "completion_tokens": 229
+      },
+      "saida": {
+        "empresa": "fábrica de autopeças",
+        "setor": "autopeças",
+        "eh_industria": true,
+        "funcionarios": 250,
+        "cargo": "financeiro",
+        "papel_decisao": "influenciador",
+        "dor": null,
+        "pedido_explicito": "material",
+        "prazo_texto": "até o fim do mês",
+        "prazo_meses": 0,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "empresa",
+            "trecho": "fábrica de autopeças"
+          },
+          {
+            "campo": "funcionarios",
+            "trecho": "acho que uns 250"
+          },
+          {
+            "campo": "cargo",
+            "trecho": "sou do financeiro"
+          },
+          {
+            "campo": "papel_decisao",
+            "trecho": "O diretor pediu para eu levantar 3 opções de ERP"
+          },
+          {
+            "campo": "pedido_explicito",
+            "trecho": "Podem mandar uma apresentação e uma faixa de preço?"
+          },
+          {
+            "campo": "prazo_texto",
+            "trecho": "até o fim do mês"
+          },
+          {
+            "campo": "prazo_meses",
+            "trecho": "0"
+          }
+        ]
+      },
+      "ms": 3869
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 936,
+        "completion_tokens": 145
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+            "pontos": 2
+          },
+          {
+            "criterio": "prazo de até 3 meses",
+            "pontos": 2
+          },
+          {
+            "criterio": "papel_decisao = 'influenciador'",
+            "pontos": 1
+          },
+          {
+            "criterio": "porte no perfil (50 a 1.000 funcionários)",
+            "pontos": 1
+          },
+          {
+            "criterio": "é indústria",
+            "pontos": 1
+          }
+        ],
+        "score": 7,
+        "justificativa": "O lead possui um pedido explícito e um prazo curto, mas não apresenta uma dor clara e seu papel é de influenciador. O score foi ajustado para se manter na faixa de quente."
+      },
+      "ms": 2463
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1132,
+        "completion_tokens": 100
+      },
+      "saida": {
+        "acao": "enviar_proposta",
+        "responsavel": "executivo_de_vendas",
+        "prazo_contato": "hoje",
+        "mensagem_sugerida": "Olá! Recebemos seu pedido de opções de ERP e vamos enviar uma apresentação com as informações solicitadas. Como você mencionou que precisa até o fim do mês, faremos isso o mais rápido possível. Fique à vontade para perguntar qualquer coisa!",
+        "motivo": "pede opções de ERP e manda até o fim do mês."
+      },
+      "ms": 2012
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "pede opções de ERP e manda até o fim do mês.",
+    "extracao": {
+      "empresa": "fábrica de autopeças",
+      "setor": "autopeças",
+      "eh_industria": true,
+      "funcionarios": 250,
+      "cargo": "financeiro",
+      "papel_decisao": "influenciador",
+      "dor": null,
+      "pedido_explicito": "material",
+      "prazo_texto": "até o fim do mês",
+      "prazo_meses": 0,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "empresa",
+          "trecho": "fábrica de autopeças"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "acho que uns 250"
+        },
+        {
+          "campo": "cargo",
+          "trecho": "sou do financeiro"
+        },
+        {
+          "campo": "papel_decisao",
+          "trecho": "O diretor pediu para eu levantar 3 opções de ERP"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "Podem mandar uma apresentação e uma faixa de preço?"
+        },
+        {
+          "campo": "prazo_texto",
+          "trecho": "até o fim do mês"
+        },
+        {
+          "campo": "prazo_meses",
+          "trecho": "0"
+        }
+      ]
+    },
+    "score": 7,
+    "criterios_score": [
+      {
+        "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo de até 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "papel_decisao = 'influenciador'",
+        "pontos": 1
+      },
+      {
+        "criterio": "porte no perfil (50 a 1.000 funcionários)",
+        "pontos": 1
+      },
+      {
+        "criterio": "é indústria",
+        "pontos": 1
+      }
+    ],
+    "justificativa_score": "O lead possui um pedido explícito e um prazo curto, mas não apresenta uma dor clara e seu papel é de influenciador. O score foi ajustado para se manter na faixa de quente.",
+    "acao": "enviar_proposta",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "hoje",
+    "mensagem_sugerida": "Olá! Recebemos seu pedido de opções de ERP e vamos enviar uma apresentação com as informações solicitadas. Como você mencionou que precisa até o fim do mês, faremos isso o mais rápido possível. Fique à vontade para perguntar qualquer coisa!",
+    "motivo_acao": "pede opções de ERP e manda até o fim do mês."
+  },
+  "tokens": {
+    "prompt_tokens": 3940,
+    "completion_tokens": 498
+  },
+  "custo": 0.0008897999999999999,
+  "ms": 9033
+}

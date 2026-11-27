@@ -1,0 +1,126 @@
+{
+  "id": "L05",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Olá! Somos uma agência de marketing digital e gostaríamos de oferecer nossos serviços de SEO para a Vértice. Podemos marcar uma conversa?"
+  },
+  "flags": [
+    "score_diferente_da_soma"
+  ],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "frio",
+          "motivo": "Mensagem genérica de oferta de serviços, sem necessidade clara ou relevância para o perfil de cliente ideal."
+        },
+        "extracao": {
+          "empresa": "Vértice",
+          "setor": "marketing digital",
+          "eh_industria": null,
+          "funcionarios": null,
+          "cargo": null,
+          "papel_decisao": "desconhecido",
+          "dor": null,
+          "pedido_explicito": "contato",
+          "prazo_texto": null,
+          "prazo_meses": null,
+          "orcamento": "nao_informado",
+          "sistema_atual": null,
+          "fora_do_perfil": true,
+          "motivo_fora_do_perfil": "Agência de marketing digital não se encaixa no perfil de cliente ideal da Vértice ERP.",
+          "evidencias": [
+            {
+              "campo": "Mensagem",
+              "trecho": "Somos uma agência de marketing digital e gostaríamos de oferecer nossos serviços de SEO"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "Mensagem genérica",
+              "pontos": -2
+            },
+            {
+              "criterio": "Fora do perfil",
+              "pontos": -2
+            }
+          ],
+          "score": 0,
+          "justificativa": "A mensagem é de uma agência de marketing digital, que não se encaixa no perfil de cliente ideal da Vértice ERP."
+        },
+        "acao": {
+          "acao": "descartar",
+          "responsavel": "nenhum",
+          "prazo_contato": "sem_contato",
+          "mensagem_sugerida": "",
+          "motivo": "Lead fora do perfil."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "Mensagem genérica de oferta de serviços, sem necessidade clara ou relevância para o perfil de cliente ideal.",
+    "extracao": {
+      "empresa": "Vértice",
+      "setor": "marketing digital",
+      "eh_industria": null,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "contato",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": true,
+      "motivo_fora_do_perfil": "Agência de marketing digital não se encaixa no perfil de cliente ideal da Vértice ERP.",
+      "evidencias": [
+        {
+          "campo": "Mensagem",
+          "trecho": "Somos uma agência de marketing digital e gostaríamos de oferecer nossos serviços de SEO"
+        }
+      ]
+    },
+    "score": 0,
+    "criterios_score": [
+      {
+        "criterio": "Mensagem genérica",
+        "pontos": -2
+      },
+      {
+        "criterio": "Fora do perfil",
+        "pontos": -2
+      }
+    ],
+    "justificativa_score": "A mensagem é de uma agência de marketing digital, que não se encaixa no perfil de cliente ideal da Vértice ERP.",
+    "acao": "descartar",
+    "responsavel": "nenhum",
+    "prazo_contato": "sem_contato",
+    "mensagem_sugerida": "",
+    "motivo_acao": "Lead fora do perfil."
+  },
+  "tokens": {
+    "prompt_tokens": 1212,
+    "completion_tokens": 291,
+    "total_tokens": 1503,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.0003564,
+  "ms": 3798
+}

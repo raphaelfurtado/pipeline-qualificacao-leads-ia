@@ -1,0 +1,179 @@
+{
+  "id": "L14",
+  "modo": "pipeline-v2",
+  "entrada": {
+    "canal": "chat do site",
+    "mensagem": "Preciso de um ERP para minha indústria. Me liga: (47) 99999-0000."
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 699,
+        "completion_tokens": 28
+      },
+      "saida": {
+        "classificacao": "morno",
+        "motivo": "interesse em um ERP, mas sem detalhes sobre a empresa ou prazo de decisão."
+      },
+      "ms": 1214
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1095,
+        "completion_tokens": 151
+      },
+      "saida": {
+        "empresa": null,
+        "setor": null,
+        "eh_industria": true,
+        "funcionarios": null,
+        "cargo": null,
+        "papel_decisao": "desconhecido",
+        "dor": "Preciso de um ERP para minha indústria.",
+        "pedido_explicito": "contato",
+        "prazo_texto": null,
+        "prazo_meses": null,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "dor",
+            "trecho": "Preciso de um ERP para minha indústria."
+          },
+          {
+            "campo": "pedido_explicito",
+            "trecho": "Me liga: (47) 99999-0000."
+          }
+        ]
+      },
+      "ms": 2445
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 806,
+        "completion_tokens": 104
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "dor",
+            "pontos": 2
+          },
+          {
+            "criterio": "pedido_explicito",
+            "pontos": 2
+          },
+          {
+            "criterio": "eh_industria",
+            "pontos": 1
+          },
+          {
+            "criterio": "teto fora do perfil",
+            "pontos": 0
+          }
+        ],
+        "score": 5,
+        "justificativa": "O lead apresenta uma dor clara e um pedido explícito de contato, além de ser da indústria. No entanto, a falta de informações sobre o prazo e o papel de decisão limita o score."
+      },
+      "ms": 1843
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 953,
+        "completion_tokens": 83
+      },
+      "saida": {
+        "acao": "qualificar_mais",
+        "responsavel": "sdr",
+        "prazo_contato": "ate_2_dias",
+        "mensagem_sugerida": "Olá! Vi que você precisa de um ERP para sua indústria. Gostaria de entender melhor suas necessidades e o prazo para a decisão. Podemos conversar?",
+        "motivo": "Interesse em um ERP, mas sem detalhes sobre a empresa ou prazo de decisão."
+      },
+      "ms": 1662
+    }
+  ],
+  "resultado": {
+    "classificacao": "morno",
+    "motivo_classificacao": "interesse em um ERP, mas sem detalhes sobre a empresa ou prazo de decisão.",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": true,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": "Preciso de um ERP para minha indústria.",
+      "pedido_explicito": "contato",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "dor",
+          "trecho": "Preciso de um ERP para minha indústria."
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "Me liga: (47) 99999-0000."
+        }
+      ]
+    },
+    "score": 5,
+    "criterios_score": [
+      {
+        "criterio": "dor",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido_explicito",
+        "pontos": 2
+      },
+      {
+        "criterio": "eh_industria",
+        "pontos": 1
+      },
+      {
+        "criterio": "teto fora do perfil",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "O lead apresenta uma dor clara e um pedido explícito de contato, além de ser da indústria. No entanto, a falta de informações sobre o prazo e o papel de decisão limita o score.",
+    "acao": "qualificar_mais",
+    "responsavel": "sdr",
+    "prazo_contato": "ate_2_dias",
+    "mensagem_sugerida": "Olá! Vi que você precisa de um ERP para sua indústria. Gostaria de entender melhor suas necessidades e o prazo para a decisão. Podemos conversar?",
+    "motivo_acao": "Interesse em um ERP, mas sem detalhes sobre a empresa ou prazo de decisão."
+  },
+  "tokens": {
+    "prompt_tokens": 3553,
+    "completion_tokens": 366
+  },
+  "custo": 0.0007525499999999999,
+  "ms": 7164
+}

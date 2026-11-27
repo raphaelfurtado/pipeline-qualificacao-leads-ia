@@ -1,0 +1,255 @@
+{
+  "id": "L01",
+  "modo": "pipeline-v1",
+  "entrada": {
+    "canal": "formulário do site",
+    "mensagem": "Olá, sou diretor financeiro da Metalúrgica Andrade, temos 180 funcionários. Nosso ERP atual não integra produção e financeiro e queremos trocar nos próximos 2 meses. Podem me mandar uma proposta?"
+  },
+  "flags": [
+    "texto_nulo_normalizado:setor"
+  ],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 664,
+        "completion_tokens": 25
+      },
+      "saida": {
+        "classificacao": "quente",
+        "motivo": "pede proposta e tem prazo de decisão de até 2 meses."
+      },
+      "ms": 1673
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "texto_nulo_normalizado:setor"
+      ],
+      "tokens": {
+        "prompt_tokens": 1114,
+        "completion_tokens": 263
+      },
+      "saida": {
+        "empresa": "Metalúrgica Andrade",
+        "setor": null,
+        "eh_industria": true,
+        "funcionarios": 180,
+        "cargo": "diretor financeiro",
+        "papel_decisao": "decisor",
+        "dor": "nosso ERP atual não integra produção e financeiro",
+        "pedido_explicito": "proposta",
+        "prazo_texto": "nos próximos 2 meses",
+        "prazo_meses": 2,
+        "orcamento": "nao_informado",
+        "sistema_atual": "ERP atual",
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "empresa",
+            "trecho": "Metalúrgica Andrade"
+          },
+          {
+            "campo": "funcionarios",
+            "trecho": "temos 180 funcionários"
+          },
+          {
+            "campo": "cargo",
+            "trecho": "sou diretor financeiro"
+          },
+          {
+            "campo": "papel_decisao",
+            "trecho": "diretor financeiro"
+          },
+          {
+            "campo": "dor",
+            "trecho": "nosso ERP atual não integra produção e financeiro"
+          },
+          {
+            "campo": "pedido_explicito",
+            "trecho": "queremos trocar nos próximos 2 meses. Podem me mandar uma proposta?"
+          },
+          {
+            "campo": "prazo_texto",
+            "trecho": "nos próximos 2 meses"
+          },
+          {
+            "campo": "prazo_meses",
+            "trecho": "nos próximos 2 meses"
+          },
+          {
+            "campo": "sistema_atual",
+            "trecho": "nosso ERP atual"
+          }
+        ]
+      },
+      "ms": 4603
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 940,
+        "completion_tokens": 135
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "dor preenchida",
+            "pontos": 2
+          },
+          {
+            "criterio": "pedido explícito de proposta",
+            "pontos": 2
+          },
+          {
+            "criterio": "prazo de até 3 meses",
+            "pontos": 2
+          },
+          {
+            "criterio": "papel de decisão é decisor",
+            "pontos": 2
+          },
+          {
+            "criterio": "porte no perfil (180 funcionários)",
+            "pontos": 1
+          },
+          {
+            "criterio": "é indústria",
+            "pontos": 1
+          }
+        ],
+        "score": 10,
+        "justificativa": "O lead apresenta uma dor clara, solicita uma proposta e tem um prazo de decisão curto, além de ser um decisor em uma empresa do porte adequado e do setor industrial."
+      },
+      "ms": 2500
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1189,
+        "completion_tokens": 94
+      },
+      "saida": {
+        "acao": "enviar_proposta",
+        "responsavel": "executivo_de_vendas",
+        "prazo_contato": "hoje",
+        "mensagem_sugerida": "Olá! Agradecemos seu interesse. Vamos enviar a proposta para a Metalúrgica Andrade, considerando a integração entre produção e financeiro que você mencionou. Fique à vontade para nos contatar caso tenha alguma dúvida!",
+        "motivo": "pede proposta e tem prazo de decisão de até 2 meses."
+      },
+      "ms": 1526
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "pede proposta e tem prazo de decisão de até 2 meses.",
+    "extracao": {
+      "empresa": "Metalúrgica Andrade",
+      "setor": null,
+      "eh_industria": true,
+      "funcionarios": 180,
+      "cargo": "diretor financeiro",
+      "papel_decisao": "decisor",
+      "dor": "nosso ERP atual não integra produção e financeiro",
+      "pedido_explicito": "proposta",
+      "prazo_texto": "nos próximos 2 meses",
+      "prazo_meses": 2,
+      "orcamento": "nao_informado",
+      "sistema_atual": "ERP atual",
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "empresa",
+          "trecho": "Metalúrgica Andrade"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "temos 180 funcionários"
+        },
+        {
+          "campo": "cargo",
+          "trecho": "sou diretor financeiro"
+        },
+        {
+          "campo": "papel_decisao",
+          "trecho": "diretor financeiro"
+        },
+        {
+          "campo": "dor",
+          "trecho": "nosso ERP atual não integra produção e financeiro"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "queremos trocar nos próximos 2 meses. Podem me mandar uma proposta?"
+        },
+        {
+          "campo": "prazo_texto",
+          "trecho": "nos próximos 2 meses"
+        },
+        {
+          "campo": "prazo_meses",
+          "trecho": "nos próximos 2 meses"
+        },
+        {
+          "campo": "sistema_atual",
+          "trecho": "nosso ERP atual"
+        }
+      ]
+    },
+    "score": 10,
+    "criterios_score": [
+      {
+        "criterio": "dor preenchida",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito de proposta",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo de até 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "papel de decisão é decisor",
+        "pontos": 2
+      },
+      {
+        "criterio": "porte no perfil (180 funcionários)",
+        "pontos": 1
+      },
+      {
+        "criterio": "é indústria",
+        "pontos": 1
+      }
+    ],
+    "justificativa_score": "O lead apresenta uma dor clara, solicita uma proposta e tem um prazo de decisão curto, além de ser um decisor em uma empresa do porte adequado e do setor industrial.",
+    "acao": "enviar_proposta",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "hoje",
+    "mensagem_sugerida": "Olá! Agradecemos seu interesse. Vamos enviar a proposta para a Metalúrgica Andrade, considerando a integração entre produção e financeiro que você mencionou. Fique à vontade para nos contatar caso tenha alguma dúvida!",
+    "motivo_acao": "pede proposta e tem prazo de decisão de até 2 meses."
+  },
+  "tokens": {
+    "prompt_tokens": 3907,
+    "completion_tokens": 517
+  },
+  "custo": 0.00089625,
+  "ms": 10302
+}

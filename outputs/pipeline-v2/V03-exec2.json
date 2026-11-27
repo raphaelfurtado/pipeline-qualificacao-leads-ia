@@ -1,0 +1,203 @@
+{
+  "id": "V03",
+  "modo": "pipeline-v2",
+  "entrada": {
+    "canal": "formulário do site",
+    "mensagem": "Somos uma fábrica de calçados de Franca com uns 120 trabalhadores. Nosso contador sugeriu trocarmos o sistema, mas ainda não decidimos nada. O que vocês oferecem?"
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 714,
+        "completion_tokens": 23
+      },
+      "saida": {
+        "classificacao": "morno",
+        "motivo": "interesse em trocar de sistema, mas sem decisão próxima."
+      },
+      "ms": 755
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1110,
+        "completion_tokens": 165
+      },
+      "saida": {
+        "empresa": "fábrica de calçados",
+        "setor": "calçados",
+        "eh_industria": true,
+        "funcionarios": 120,
+        "cargo": "contador",
+        "papel_decisao": "influenciador",
+        "dor": "trocar o sistema",
+        "pedido_explicito": "nenhum",
+        "prazo_texto": null,
+        "prazo_meses": null,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "empresa",
+            "trecho": "fábrica de calçados"
+          },
+          {
+            "campo": "funcionarios",
+            "trecho": "uns 120 trabalhadores"
+          },
+          {
+            "campo": "cargo",
+            "trecho": "Nosso contador sugeriu"
+          },
+          {
+            "campo": "dor",
+            "trecho": "trocar o sistema"
+          }
+        ]
+      },
+      "ms": 3055
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 841,
+        "completion_tokens": 126
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "dor",
+            "pontos": 2
+          },
+          {
+            "criterio": "papel_decisao",
+            "pontos": 1
+          },
+          {
+            "criterio": "porte no perfil",
+            "pontos": 1
+          },
+          {
+            "criterio": "eh_industria",
+            "pontos": 1
+          },
+          {
+            "criterio": "orcamento",
+            "pontos": -1
+          }
+        ],
+        "score": 4,
+        "justificativa": "O lead apresenta uma dor clara e está dentro do perfil de porte e setor, mas não há pedido explícito e o orçamento não foi informado, resultando em um score baixo. O score foi ajustado para se manter na faixa de morno."
+      },
+      "ms": 2276
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1019,
+        "completion_tokens": 87
+      },
+      "saida": {
+        "acao": "nutrir_email",
+        "responsavel": "sdr",
+        "prazo_contato": "ate_1_semana",
+        "mensagem_sugerida": "Olá! Entendemos que você está considerando trocar de sistema. Gostaríamos de enviar algumas informações que podem ajudar na sua decisão. Você gostaria de receber conteúdos sobre as melhores práticas e soluções disponíveis?",
+        "motivo": "interesse em trocar de sistema, mas sem decisão próxima."
+      },
+      "ms": 1439
+    }
+  ],
+  "resultado": {
+    "classificacao": "morno",
+    "motivo_classificacao": "interesse em trocar de sistema, mas sem decisão próxima.",
+    "extracao": {
+      "empresa": "fábrica de calçados",
+      "setor": "calçados",
+      "eh_industria": true,
+      "funcionarios": 120,
+      "cargo": "contador",
+      "papel_decisao": "influenciador",
+      "dor": "trocar o sistema",
+      "pedido_explicito": "nenhum",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "empresa",
+          "trecho": "fábrica de calçados"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "uns 120 trabalhadores"
+        },
+        {
+          "campo": "cargo",
+          "trecho": "Nosso contador sugeriu"
+        },
+        {
+          "campo": "dor",
+          "trecho": "trocar o sistema"
+        }
+      ]
+    },
+    "score": 4,
+    "criterios_score": [
+      {
+        "criterio": "dor",
+        "pontos": 2
+      },
+      {
+        "criterio": "papel_decisao",
+        "pontos": 1
+      },
+      {
+        "criterio": "porte no perfil",
+        "pontos": 1
+      },
+      {
+        "criterio": "eh_industria",
+        "pontos": 1
+      },
+      {
+        "criterio": "orcamento",
+        "pontos": -1
+      }
+    ],
+    "justificativa_score": "O lead apresenta uma dor clara e está dentro do perfil de porte e setor, mas não há pedido explícito e o orçamento não foi informado, resultando em um score baixo. O score foi ajustado para se manter na faixa de morno.",
+    "acao": "nutrir_email",
+    "responsavel": "sdr",
+    "prazo_contato": "ate_1_semana",
+    "mensagem_sugerida": "Olá! Entendemos que você está considerando trocar de sistema. Gostaríamos de enviar algumas informações que podem ajudar na sua decisão. Você gostaria de receber conteúdos sobre as melhores práticas e soluções disponíveis?",
+    "motivo_acao": "interesse em trocar de sistema, mas sem decisão próxima."
+  },
+  "tokens": {
+    "prompt_tokens": 3684,
+    "completion_tokens": 401
+  },
+  "custo": 0.0007932000000000001,
+  "ms": 7525
+}

@@ -1,0 +1,156 @@
+{
+  "id": "L05",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Olá! Somos uma agência de marketing digital e gostaríamos de oferecer nossos serviços de SEO para a Vértice. Podemos marcar uma conversa?"
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "frio",
+          "motivo": "Mensagem genérica sem necessidade clara e fora do perfil."
+        },
+        "extracao": {
+          "empresa": "Vértice",
+          "setor": "marketing digital",
+          "eh_industria": null,
+          "funcionarios": null,
+          "cargo": null,
+          "papel_decisao": "desconhecido",
+          "dor": null,
+          "pedido_explicito": "nenhum",
+          "prazo_texto": null,
+          "prazo_meses": null,
+          "orcamento": "nao_informado",
+          "sistema_atual": null,
+          "fora_do_perfil": true,
+          "motivo_fora_do_perfil": "Agência de marketing digital não é uma indústria.",
+          "evidencias": [
+            {
+              "campo": "Mensagem",
+              "trecho": "Somos uma agência de marketing digital e gostaríamos de oferecer nossos serviços de SEO"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "Dor clara",
+              "pontos": 0
+            },
+            {
+              "criterio": "Pedido explícito",
+              "pontos": 0
+            },
+            {
+              "criterio": "Prazo ≤ 3 meses",
+              "pontos": 0
+            },
+            {
+              "criterio": "Decisor",
+              "pontos": 0
+            },
+            {
+              "criterio": "Porte de 50 a 1.000",
+              "pontos": 0
+            },
+            {
+              "criterio": "Indústria",
+              "pontos": 0
+            }
+          ],
+          "score": 0,
+          "justificativa": "Mensagem sem necessidade clara e fora do perfil."
+        },
+        "acao": {
+          "acao": "descartar",
+          "responsavel": "nenhum",
+          "prazo_contato": "sem_contato",
+          "mensagem_sugerida": "",
+          "motivo": "Lead fora do perfil."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "Mensagem genérica sem necessidade clara e fora do perfil.",
+    "extracao": {
+      "empresa": "Vértice",
+      "setor": "marketing digital",
+      "eh_industria": null,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "nenhum",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": true,
+      "motivo_fora_do_perfil": "Agência de marketing digital não é uma indústria.",
+      "evidencias": [
+        {
+          "campo": "Mensagem",
+          "trecho": "Somos uma agência de marketing digital e gostaríamos de oferecer nossos serviços de SEO"
+        }
+      ]
+    },
+    "score": 0,
+    "criterios_score": [
+      {
+        "criterio": "Dor clara",
+        "pontos": 0
+      },
+      {
+        "criterio": "Pedido explícito",
+        "pontos": 0
+      },
+      {
+        "criterio": "Prazo ≤ 3 meses",
+        "pontos": 0
+      },
+      {
+        "criterio": "Decisor",
+        "pontos": 0
+      },
+      {
+        "criterio": "Porte de 50 a 1.000",
+        "pontos": 0
+      },
+      {
+        "criterio": "Indústria",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "Mensagem sem necessidade clara e fora do perfil.",
+    "acao": "descartar",
+    "responsavel": "nenhum",
+    "prazo_contato": "sem_contato",
+    "mensagem_sugerida": "",
+    "motivo_acao": "Lead fora do perfil."
+  },
+  "tokens": {
+    "prompt_tokens": 1212,
+    "completion_tokens": 307,
+    "total_tokens": 1519,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.000366,
+  "ms": 3882
+}

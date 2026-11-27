@@ -1,0 +1,172 @@
+{
+  "id": "L11",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "formulário do site",
+    "mensagem": "Oi, sou do financeiro de uma fábrica de autopeças. O diretor pediu para eu levantar 3 opções de ERP e mandar para ele até o fim do mês. Não sei o número exato de funcionários, acho que uns 250. Podem mandar uma apresentação e uma faixa de preço?"
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "quente",
+          "motivo": "necessidade clara e sinal de compra próxima (pedido de apresentação e faixa de preço com prazo de decisão até o fim do mês)"
+        },
+        "extracao": {
+          "empresa": "fábrica de autopeças",
+          "setor": "autopeças",
+          "eh_industria": true,
+          "funcionarios": 250,
+          "cargo": "financeiro",
+          "papel_decisao": "influenciador",
+          "dor": "levantar opções de ERP",
+          "pedido_explicito": "material",
+          "prazo_texto": "até o fim do mês",
+          "prazo_meses": 0,
+          "orcamento": "nao_informado",
+          "sistema_atual": null,
+          "fora_do_perfil": false,
+          "motivo_fora_do_perfil": null,
+          "evidencias": [
+            {
+              "campo": "pedido_explicito",
+              "trecho": "podem mandar uma apresentação e uma faixa de preço?"
+            },
+            {
+              "campo": "prazo",
+              "trecho": "até o fim do mês"
+            },
+            {
+              "campo": "funcionarios",
+              "trecho": "acho que uns 250"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "dor clara",
+              "pontos": 2
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 2
+            },
+            {
+              "criterio": "prazo ≤ 3 meses",
+              "pontos": 2
+            },
+            {
+              "criterio": "decisor",
+              "pontos": 1
+            },
+            {
+              "criterio": "porte de 50 a 1.000",
+              "pontos": 1
+            },
+            {
+              "criterio": "indústria",
+              "pontos": 1
+            }
+          ],
+          "score": 9,
+          "justificativa": "O lead tem uma necessidade clara de levantar opções de ERP e um prazo curto para decisão, além de estar dentro do perfil de cliente ideal."
+        },
+        "acao": {
+          "acao": "enviar_proposta",
+          "responsavel": "executivo_de_vendas",
+          "prazo_contato": "ate_2_dias",
+          "mensagem_sugerida": "Olá! Agradecemos seu contato. Vamos enviar uma apresentação e uma faixa de preço do nosso ERP para sua análise. Se precisar de mais informações, estamos à disposição!",
+          "motivo": "lead pediu apresentação e faixa de preço com urgência."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "necessidade clara e sinal de compra próxima (pedido de apresentação e faixa de preço com prazo de decisão até o fim do mês)",
+    "extracao": {
+      "empresa": "fábrica de autopeças",
+      "setor": "autopeças",
+      "eh_industria": true,
+      "funcionarios": 250,
+      "cargo": "financeiro",
+      "papel_decisao": "influenciador",
+      "dor": "levantar opções de ERP",
+      "pedido_explicito": "material",
+      "prazo_texto": "até o fim do mês",
+      "prazo_meses": 0,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "pedido_explicito",
+          "trecho": "podem mandar uma apresentação e uma faixa de preço?"
+        },
+        {
+          "campo": "prazo",
+          "trecho": "até o fim do mês"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "acho que uns 250"
+        }
+      ]
+    },
+    "score": 9,
+    "criterios_score": [
+      {
+        "criterio": "dor clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo ≤ 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 1
+      },
+      {
+        "criterio": "porte de 50 a 1.000",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      }
+    ],
+    "justificativa_score": "O lead tem uma necessidade clara de levantar opções de ERP e um prazo curto para decisão, além de estar dentro do perfil de cliente ideal.",
+    "acao": "enviar_proposta",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "ate_2_dias",
+    "mensagem_sugerida": "Olá! Agradecemos seu contato. Vamos enviar uma apresentação e uma faixa de preço do nosso ERP para sua análise. Se precisar de mais informações, estamos à disposição!",
+    "motivo_acao": "lead pediu apresentação e faixa de preço com urgência."
+  },
+  "tokens": {
+    "prompt_tokens": 1245,
+    "completion_tokens": 421,
+    "total_tokens": 1666,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.00043935,
+  "ms": 6491
+}

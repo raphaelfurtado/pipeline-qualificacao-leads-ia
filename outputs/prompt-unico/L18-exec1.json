@@ -1,0 +1,196 @@
+{
+  "id": "L18",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "WhatsApp",
+    "mensagem": "Somos uma indústria de cosméticos com 200 funcionários e queremos fechar contrato amanhã! Mas não temos orçamento nenhum e não sei quem decide."
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "morno",
+          "motivo": "Interesse real, mas sem orçamento e sem saber quem decide."
+        },
+        "extracao": {
+          "empresa": "indústria de cosméticos",
+          "setor": "cosméticos",
+          "eh_industria": true,
+          "funcionarios": 200,
+          "cargo": null,
+          "papel_decisao": "desconhecido",
+          "dor": "fechar contrato",
+          "pedido_explicito": "nenhum",
+          "prazo_texto": "amanhã",
+          "prazo_meses": 0,
+          "orcamento": "sem_orcamento",
+          "sistema_atual": null,
+          "fora_do_perfil": false,
+          "motivo_fora_do_perfil": null,
+          "evidencias": [
+            {
+              "campo": "setor",
+              "trecho": "indústria de cosméticos"
+            },
+            {
+              "campo": "funcionarios",
+              "trecho": "200 funcionários"
+            },
+            {
+              "campo": "pedido_explicito",
+              "trecho": "queremos fechar contrato amanhã!"
+            },
+            {
+              "campo": "orcamento",
+              "trecho": "não temos orçamento nenhum"
+            },
+            {
+              "campo": "papel_decisao",
+              "trecho": "não sei quem decide"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "dor clara",
+              "pontos": 2
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 0
+            },
+            {
+              "criterio": "prazo ≤ 3 meses",
+              "pontos": 2
+            },
+            {
+              "criterio": "decisor",
+              "pontos": 0
+            },
+            {
+              "criterio": "porte de 50 a 1.000",
+              "pontos": 1
+            },
+            {
+              "criterio": "indústria",
+              "pontos": 1
+            },
+            {
+              "criterio": "sem orçamento",
+              "pontos": -1
+            }
+          ],
+          "score": 5,
+          "justificativa": "O lead tem uma necessidade clara e um prazo muito curto, mas não tem orçamento e não sabe quem decide."
+        },
+        "acao": {
+          "acao": "qualificar_mais",
+          "responsavel": "executivo_de_vendas",
+          "prazo_contato": "ate_1_semana",
+          "mensagem_sugerida": "Olá! Entendemos que você deseja fechar contrato rapidamente. Podemos conversar para entender melhor suas necessidades e como podemos ajudar?",
+          "motivo": "Necessário entender mais sobre a decisão e orçamento."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "morno",
+    "motivo_classificacao": "Interesse real, mas sem orçamento e sem saber quem decide.",
+    "extracao": {
+      "empresa": "indústria de cosméticos",
+      "setor": "cosméticos",
+      "eh_industria": true,
+      "funcionarios": 200,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": "fechar contrato",
+      "pedido_explicito": "nenhum",
+      "prazo_texto": "amanhã",
+      "prazo_meses": 0,
+      "orcamento": "sem_orcamento",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "setor",
+          "trecho": "indústria de cosméticos"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "200 funcionários"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "queremos fechar contrato amanhã!"
+        },
+        {
+          "campo": "orcamento",
+          "trecho": "não temos orçamento nenhum"
+        },
+        {
+          "campo": "papel_decisao",
+          "trecho": "não sei quem decide"
+        }
+      ]
+    },
+    "score": 5,
+    "criterios_score": [
+      {
+        "criterio": "dor clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 0
+      },
+      {
+        "criterio": "prazo ≤ 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 0
+      },
+      {
+        "criterio": "porte de 50 a 1.000",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "sem orçamento",
+        "pontos": -1
+      }
+    ],
+    "justificativa_score": "O lead tem uma necessidade clara e um prazo muito curto, mas não tem orçamento e não sabe quem decide.",
+    "acao": "qualificar_mais",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "ate_1_semana",
+    "mensagem_sugerida": "Olá! Entendemos que você deseja fechar contrato rapidamente. Podemos conversar para entender melhor suas necessidades e como podemos ajudar?",
+    "motivo_acao": "Necessário entender mais sobre a decisão e orçamento."
+  },
+  "tokens": {
+    "prompt_tokens": 1210,
+    "completion_tokens": 416,
+    "total_tokens": 1626,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.0004311,
+  "ms": 4893
+}

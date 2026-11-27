@@ -1,0 +1,206 @@
+{
+  "id": "L07",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Prezados, sou gerente de TI da Plastimax Indústria de Plásticos, com 420 funcionários em duas plantas (Joinville e Curitiba). Hoje usamos o Protheus, mas o custo de customização ficou insustentável e a diretoria aprovou a troca de sistema no orçamento de 2027, com início da implantação previsto para fevereiro. Eu conduzo a avaliação técnica, mas a decisão final é do nosso diretor financeiro, Carlos. Precisamos de integração com o MES do chão de fábrica e emissão de NF-e. Vocês conseguem fazer uma demonstração para mim e para o Carlos nas próximas duas semanas? Também gostaríamos de uma estimativa de preço para 60 usuários."
+  },
+  "flags": [
+    "extracao_sem_evidencia:prazo_texto"
+  ],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "quente",
+          "motivo": "necessidade clara e sinal de compra próxima (pedido de demonstração e estimativa de preço)"
+        },
+        "extracao": {
+          "empresa": "Plastimax Indústria de Plásticos",
+          "setor": "plásticos",
+          "eh_industria": true,
+          "funcionarios": 420,
+          "cargo": "gerente de TI",
+          "papel_decisao": "influenciador",
+          "dor": "custo de customização do Protheus insustentável",
+          "pedido_explicito": "demonstracao",
+          "prazo_texto": "fevereiro de 2027",
+          "prazo_meses": 39,
+          "orcamento": "aprovado",
+          "sistema_atual": "Protheus",
+          "fora_do_perfil": false,
+          "motivo_fora_do_perfil": null,
+          "evidencias": [
+            {
+              "campo": "cargo",
+              "trecho": "sou gerente de TI"
+            },
+            {
+              "campo": "funcionarios",
+              "trecho": "420 funcionários"
+            },
+            {
+              "campo": "sistema_atual",
+              "trecho": "Hoje usamos o Protheus"
+            },
+            {
+              "campo": "orcamento",
+              "trecho": "a diretoria aprovou a troca de sistema no orçamento de 2027"
+            },
+            {
+              "campo": "papel_decisao",
+              "trecho": "a decisão final é do nosso diretor financeiro, Carlos"
+            },
+            {
+              "campo": "pedido_explicito",
+              "trecho": "gost gostaríamos de uma estimativa de preço para 60 usuários."
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "dor clara",
+              "pontos": 2
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 2
+            },
+            {
+              "criterio": "prazo ≤ 3 meses",
+              "pontos": 0
+            },
+            {
+              "criterio": "decisor",
+              "pontos": 1
+            },
+            {
+              "criterio": "porte de 50 a 1.000",
+              "pontos": 1
+            },
+            {
+              "criterio": "indústria",
+              "pontos": 1
+            },
+            {
+              "criterio": "sem orçamento",
+              "pontos": 0
+            }
+          ],
+          "score": 7,
+          "justificativa": "A empresa tem uma dor clara e um pedido explícito de demonstração e estimativa de preço, além de estar dentro do perfil."
+        },
+        "acao": {
+          "acao": "agendar_demonstracao",
+          "responsavel": "executivo_de_vendas",
+          "prazo_contato": "ate_1_semana",
+          "mensagem_sugerida": "Olá, [Nome do Lead]. Agradecemos seu contato! Vamos agendar uma demonstração para você e o Carlos nas próximas duas semanas. Qual seria o melhor dia e horário para vocês?",
+          "motivo": "interesse em demonstração e estimativa de preço."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "necessidade clara e sinal de compra próxima (pedido de demonstração e estimativa de preço)",
+    "extracao": {
+      "empresa": "Plastimax Indústria de Plásticos",
+      "setor": "plásticos",
+      "eh_industria": true,
+      "funcionarios": 420,
+      "cargo": "gerente de TI",
+      "papel_decisao": "influenciador",
+      "dor": "custo de customização do Protheus insustentável",
+      "pedido_explicito": "demonstracao",
+      "prazo_texto": "fevereiro de 2027",
+      "prazo_meses": 39,
+      "orcamento": "aprovado",
+      "sistema_atual": "Protheus",
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "cargo",
+          "trecho": "sou gerente de TI"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "420 funcionários"
+        },
+        {
+          "campo": "sistema_atual",
+          "trecho": "Hoje usamos o Protheus"
+        },
+        {
+          "campo": "orcamento",
+          "trecho": "a diretoria aprovou a troca de sistema no orçamento de 2027"
+        },
+        {
+          "campo": "papel_decisao",
+          "trecho": "a decisão final é do nosso diretor financeiro, Carlos"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "gost gostaríamos de uma estimativa de preço para 60 usuários."
+        }
+      ]
+    },
+    "score": 7,
+    "criterios_score": [
+      {
+        "criterio": "dor clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo ≤ 3 meses",
+        "pontos": 0
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 1
+      },
+      {
+        "criterio": "porte de 50 a 1.000",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "sem orçamento",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "A empresa tem uma dor clara e um pedido explícito de demonstração e estimativa de preço, além de estar dentro do perfil.",
+    "acao": "agendar_demonstracao",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "ate_1_semana",
+    "mensagem_sugerida": "Olá, [Nome do Lead]. Agradecemos seu contato! Vamos agendar uma demonstração para você e o Carlos nas próximas duas semanas. Qual seria o melhor dia e horário para vocês?",
+    "motivo_acao": "interesse em demonstração e estimativa de preço."
+  },
+  "tokens": {
+    "prompt_tokens": 1323,
+    "completion_tokens": 505,
+    "total_tokens": 1828,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.00050145,
+  "ms": 6273
+}

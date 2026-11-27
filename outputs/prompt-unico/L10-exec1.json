@@ -1,0 +1,182 @@
+{
+  "id": "L10",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Sou diretora de operações da Alimentos Serra Verde (150 funcionários). Já vimos a demonstração de vocês e de mais um concorrente (Omie). Gostamos do módulo de produção, mas achamos o preço alto. Se conseguirem uma condição melhor, fechamos ainda este mês. Podem revisar a proposta?"
+  },
+  "flags": [
+    "extracao_sem_evidencia:sistema_atual"
+  ],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "quente",
+          "motivo": "necessidade clara e sinal de compra próxima (pedido explícito de revisão de proposta e prazo de decisão até o final do mês)"
+        },
+        "extracao": {
+          "empresa": "Alimentos Serra Verde",
+          "setor": "Alimentos",
+          "eh_industria": true,
+          "funcionarios": 150,
+          "cargo": "diretora de operações",
+          "papel_decisao": "decisor",
+          "dor": "preço alto do módulo de produção",
+          "pedido_explicito": "proposta",
+          "prazo_texto": "ainda este mês",
+          "prazo_meses": 1,
+          "orcamento": "sem_orcamento",
+          "sistema_atual": "nenhum",
+          "fora_do_perfil": false,
+          "motivo_fora_do_perfil": null,
+          "evidencias": [
+            {
+              "campo": "cargo",
+              "trecho": "Sou diretora de operações"
+            },
+            {
+              "campo": "funcionarios",
+              "trecho": "150 funcionários"
+            },
+            {
+              "campo": "pedido_explicito",
+              "trecho": "podem revisar a proposta?"
+            },
+            {
+              "campo": "prazo",
+              "trecho": "fechamos ainda este mês"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "dor clara",
+              "pontos": 2
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 2
+            },
+            {
+              "criterio": "prazo ≤ 3 meses",
+              "pontos": 2
+            },
+            {
+              "criterio": "decisor",
+              "pontos": 2
+            },
+            {
+              "criterio": "porte de 50 a 1.000",
+              "pontos": 1
+            },
+            {
+              "criterio": "indústria",
+              "pontos": 1
+            }
+          ],
+          "score": 10,
+          "justificativa": "A lead apresenta uma necessidade clara, fez um pedido explícito para revisão da proposta e tem um prazo de decisão curto, além de ser a decisora e estar dentro do perfil ideal."
+        },
+        "acao": {
+          "acao": "enviar_proposta",
+          "responsavel": "executivo_de_vendas",
+          "prazo_contato": "hoje",
+          "mensagem_sugerida": "Olá [Nome], agradecemos pelo seu feedback sobre a proposta. Vamos revisar as condições e enviar uma nova proposta ainda hoje para que possamos avançar. Estamos à disposição para qualquer dúvida!",
+          "motivo": "lead está pronta para fechar negócio com uma condição melhor."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "necessidade clara e sinal de compra próxima (pedido explícito de revisão de proposta e prazo de decisão até o final do mês)",
+    "extracao": {
+      "empresa": "Alimentos Serra Verde",
+      "setor": "Alimentos",
+      "eh_industria": true,
+      "funcionarios": 150,
+      "cargo": "diretora de operações",
+      "papel_decisao": "decisor",
+      "dor": "preço alto do módulo de produção",
+      "pedido_explicito": "proposta",
+      "prazo_texto": "ainda este mês",
+      "prazo_meses": 1,
+      "orcamento": "sem_orcamento",
+      "sistema_atual": "nenhum",
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "cargo",
+          "trecho": "Sou diretora de operações"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "150 funcionários"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "podem revisar a proposta?"
+        },
+        {
+          "campo": "prazo",
+          "trecho": "fechamos ainda este mês"
+        }
+      ]
+    },
+    "score": 10,
+    "criterios_score": [
+      {
+        "criterio": "dor clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo ≤ 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 2
+      },
+      {
+        "criterio": "porte de 50 a 1.000",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      }
+    ],
+    "justificativa_score": "A lead apresenta uma necessidade clara, fez um pedido explícito para revisão da proposta e tem um prazo de decisão curto, além de ser a decisora e estar dentro do perfil ideal.",
+    "acao": "enviar_proposta",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "hoje",
+    "mensagem_sugerida": "Olá [Nome], agradecemos pelo seu feedback sobre a proposta. Vamos revisar as condições e enviar uma nova proposta ainda hoje para que possamos avançar. Estamos à disposição para qualquer dúvida!",
+    "motivo_acao": "lead está pronta para fechar negócio com uma condição melhor."
+  },
+  "tokens": {
+    "prompt_tokens": 1247,
+    "completion_tokens": 436,
+    "total_tokens": 1683,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.00044865,
+  "ms": 5352
+}

@@ -1,0 +1,237 @@
+{
+  "id": "V05",
+  "modo": "pipeline-v1",
+  "entrada": {
+    "canal": "formulário do site",
+    "mensagem": "Precisamos implantar um ERP até o início de 2027 porque vamos abrir uma segunda unidade industrial. Sou o proprietário, temos 85 empregados. Me passem valores."
+  },
+  "flags": [
+    "texto_nulo_normalizado:empresa",
+    "texto_nulo_normalizado:setor",
+    "texto_nulo_normalizado:cargo",
+    "texto_nulo_normalizado:sistema_atual",
+    "texto_nulo_normalizado:motivo_fora_do_perfil",
+    "extracao_sem_evidencia:empresa",
+    "extracao_sem_evidencia:cargo",
+    "extracao_sem_evidencia:sistema_atual"
+  ],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 658,
+        "completion_tokens": 28
+      },
+      "saida": {
+        "classificacao": "quente",
+        "motivo": "pede valores e tem prazo de decisão claro até o início de 2027."
+      },
+      "ms": 897
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "texto_nulo_normalizado:empresa",
+        "texto_nulo_normalizado:setor",
+        "texto_nulo_normalizado:cargo",
+        "texto_nulo_normalizado:sistema_atual",
+        "texto_nulo_normalizado:motivo_fora_do_perfil",
+        "extracao_sem_evidencia:empresa",
+        "extracao_sem_evidencia:cargo",
+        "extracao_sem_evidencia:sistema_atual"
+      ],
+      "tokens": {
+        "prompt_tokens": 1108,
+        "completion_tokens": 179
+      },
+      "saida": {
+        "empresa": null,
+        "setor": null,
+        "eh_industria": true,
+        "funcionarios": 85,
+        "cargo": null,
+        "papel_decisao": "decisor",
+        "dor": "implantar um ERP",
+        "pedido_explicito": "preco",
+        "prazo_texto": "até o início de 2027",
+        "prazo_meses": 13,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "funcionarios",
+            "trecho": "temos 85 empregados"
+          },
+          {
+            "campo": "papel_decisao",
+            "trecho": "Sou o proprietário"
+          },
+          {
+            "campo": "pedido_explicito",
+            "trecho": "Me passem valores"
+          },
+          {
+            "campo": "prazo_texto",
+            "trecho": "Precisamos implantar um ERP até o início de 2027"
+          }
+        ]
+      },
+      "ms": 3070
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 807,
+        "completion_tokens": 168
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "dor preenchida",
+            "pontos": 2
+          },
+          {
+            "criterio": "pedido explícito de proposta",
+            "pontos": 2
+          },
+          {
+            "criterio": "prazo de 4 a 12 meses",
+            "pontos": 1
+          },
+          {
+            "criterio": "papel_decisao = 'decisor'",
+            "pontos": 2
+          },
+          {
+            "criterio": "porte no perfil (50 a 1.000 funcionários)",
+            "pontos": 1
+          },
+          {
+            "criterio": "é indústria",
+            "pontos": 1
+          },
+          {
+            "criterio": "ajuste de faixa para quente",
+            "pontos": 0
+          }
+        ],
+        "score": 9,
+        "justificativa": "O lead apresenta uma dor clara e um pedido explícito de proposta, além de ser um decisor em uma empresa do porte adequado. O prazo de decisão, embora seja longo, não compromete a classificação quente."
+      },
+      "ms": 2824
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1098,
+        "completion_tokens": 97
+      },
+      "saida": {
+        "acao": "enviar_proposta",
+        "responsavel": "executivo_de_vendas",
+        "prazo_contato": "hoje",
+        "mensagem_sugerida": "Olá! Entendemos que você precisa implantar um ERP até o início de 2027 e está interessado em receber valores. Vamos enviar uma proposta detalhada para você avaliar. Fico à disposição para qualquer dúvida!",
+        "motivo": "pede valores e tem prazo de decisão claro até o início de 2027."
+      },
+      "ms": 1655
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "pede valores e tem prazo de decisão claro até o início de 2027.",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": true,
+      "funcionarios": 85,
+      "cargo": null,
+      "papel_decisao": "decisor",
+      "dor": "implantar um ERP",
+      "pedido_explicito": "preco",
+      "prazo_texto": "até o início de 2027",
+      "prazo_meses": 13,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "funcionarios",
+          "trecho": "temos 85 empregados"
+        },
+        {
+          "campo": "papel_decisao",
+          "trecho": "Sou o proprietário"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "Me passem valores"
+        },
+        {
+          "campo": "prazo_texto",
+          "trecho": "Precisamos implantar um ERP até o início de 2027"
+        }
+      ]
+    },
+    "score": 9,
+    "criterios_score": [
+      {
+        "criterio": "dor preenchida",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito de proposta",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo de 4 a 12 meses",
+        "pontos": 1
+      },
+      {
+        "criterio": "papel_decisao = 'decisor'",
+        "pontos": 2
+      },
+      {
+        "criterio": "porte no perfil (50 a 1.000 funcionários)",
+        "pontos": 1
+      },
+      {
+        "criterio": "é indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "ajuste de faixa para quente",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "O lead apresenta uma dor clara e um pedido explícito de proposta, além de ser um decisor em uma empresa do porte adequado. O prazo de decisão, embora seja longo, não compromete a classificação quente.",
+    "acao": "enviar_proposta",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "hoje",
+    "mensagem_sugerida": "Olá! Entendemos que você precisa implantar um ERP até o início de 2027 e está interessado em receber valores. Vamos enviar uma proposta detalhada para você avaliar. Fico à disposição para qualquer dúvida!",
+    "motivo_acao": "pede valores e tem prazo de decisão claro até o início de 2027."
+  },
+  "tokens": {
+    "prompt_tokens": 3671,
+    "completion_tokens": 472
+  },
+  "custo": 0.0008338499999999999,
+  "ms": 8447
+}

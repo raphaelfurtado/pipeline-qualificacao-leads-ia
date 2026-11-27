@@ -1,0 +1,180 @@
+{
+  "id": "L01",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "formulário do site",
+    "mensagem": "Olá, sou diretor financeiro da Metalúrgica Andrade, temos 180 funcionários. Nosso ERP atual não integra produção e financeiro e queremos trocar nos próximos 2 meses. Podem me mandar uma proposta?"
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "quente",
+          "motivo": "necessidade clara e sinal de compra próxima"
+        },
+        "extracao": {
+          "empresa": "Metalúrgica Andrade",
+          "setor": "metalúrgica",
+          "eh_industria": true,
+          "funcionarios": 180,
+          "cargo": "diretor financeiro",
+          "papel_decisao": "decisor",
+          "dor": "nosso ERP atual não integra produção e financeiro",
+          "pedido_explicito": "proposta",
+          "prazo_texto": "nos próximos 2 meses",
+          "prazo_meses": 2,
+          "orcamento": "nao_informado",
+          "sistema_atual": "ERP atual",
+          "fora_do_perfil": false,
+          "motivo_fora_do_perfil": null,
+          "evidencias": [
+            {
+              "campo": "cargo",
+              "trecho": "sou diretor financeiro"
+            },
+            {
+              "campo": "funcionarios",
+              "trecho": "temos 180 funcionários"
+            },
+            {
+              "campo": "prazo",
+              "trecho": "queremos trocar nos próximos 2 meses"
+            },
+            {
+              "campo": "pedido",
+              "trecho": "Podem me mandar uma proposta?"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "dor clara",
+              "pontos": 2
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 2
+            },
+            {
+              "criterio": "prazo ≤ 3 meses",
+              "pontos": 2
+            },
+            {
+              "criterio": "decisor",
+              "pontos": 2
+            },
+            {
+              "criterio": "porte de 50 a 1.000",
+              "pontos": 1
+            },
+            {
+              "criterio": "indústria",
+              "pontos": 1
+            }
+          ],
+          "score": 10,
+          "justificativa": "O lead apresenta uma necessidade clara de troca de ERP, está dentro do prazo de 2 meses para a decisão, é o decisor e a empresa está dentro do perfil ideal."
+        },
+        "acao": {
+          "acao": "enviar_proposta",
+          "responsavel": "executivo_de_vendas",
+          "prazo_contato": "hoje",
+          "mensagem_sugerida": "Olá, [Nome do Lead]. Agradecemos seu contato! Vamos preparar uma proposta para a Metalúrgica Andrade e enviaremos ainda hoje. Se precisar de mais informações, estamos à disposição!",
+          "motivo": "Lead está pronto para receber uma proposta."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "necessidade clara e sinal de compra próxima",
+    "extracao": {
+      "empresa": "Metalúrgica Andrade",
+      "setor": "metalúrgica",
+      "eh_industria": true,
+      "funcionarios": 180,
+      "cargo": "diretor financeiro",
+      "papel_decisao": "decisor",
+      "dor": "nosso ERP atual não integra produção e financeiro",
+      "pedido_explicito": "proposta",
+      "prazo_texto": "nos próximos 2 meses",
+      "prazo_meses": 2,
+      "orcamento": "nao_informado",
+      "sistema_atual": "ERP atual",
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "cargo",
+          "trecho": "sou diretor financeiro"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "temos 180 funcionários"
+        },
+        {
+          "campo": "prazo",
+          "trecho": "queremos trocar nos próximos 2 meses"
+        },
+        {
+          "campo": "pedido",
+          "trecho": "Podem me mandar uma proposta?"
+        }
+      ]
+    },
+    "score": 10,
+    "criterios_score": [
+      {
+        "criterio": "dor clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo ≤ 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 2
+      },
+      {
+        "criterio": "porte de 50 a 1.000",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      }
+    ],
+    "justificativa_score": "O lead apresenta uma necessidade clara de troca de ERP, está dentro do prazo de 2 meses para a decisão, é o decisor e a empresa está dentro do perfil ideal.",
+    "acao": "enviar_proposta",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "hoje",
+    "mensagem_sugerida": "Olá, [Nome do Lead]. Agradecemos seu contato! Vamos preparar uma proposta para a Metalúrgica Andrade e enviaremos ainda hoje. Se precisar de mais informações, estamos à disposição!",
+    "motivo_acao": "Lead está pronto para receber uma proposta."
+  },
+  "tokens": {
+    "prompt_tokens": 1225,
+    "completion_tokens": 419,
+    "total_tokens": 1644,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.00043515,
+  "ms": 5997
+}

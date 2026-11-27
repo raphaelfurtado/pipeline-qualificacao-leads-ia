@@ -1,0 +1,270 @@
+{
+  "id": "L08",
+  "modo": "pipeline-v1",
+  "entrada": {
+    "canal": "formulário do site",
+    "mensagem": "Olá, sou sócio de uma indústria de móveis em Bento Gonçalves, temos 70 funcionários. Hoje controlamos tudo em planilhas e um sistema antigo de faturamento. Sei que precisamos de um ERP, mas este ano não tem verba; talvez no segundo semestre do ano que vem. Queria entender por cima como funciona a implantação e quanto tempo leva."
+  },
+  "flags": [
+    "texto_nulo_normalizado:empresa",
+    "texto_nulo_normalizado:motivo_fora_do_perfil",
+    "extracao_sem_evidencia:empresa",
+    "score_diferente_da_soma"
+  ],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 697,
+        "completion_tokens": 34
+      },
+      "saida": {
+        "classificacao": "morno",
+        "motivo": "interesse em entender a implantação e tempo, mas sem verba e com prazo de decisão para o ano que vem."
+      },
+      "ms": 898
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "texto_nulo_normalizado:empresa",
+        "texto_nulo_normalizado:motivo_fora_do_perfil",
+        "extracao_sem_evidencia:empresa"
+      ],
+      "tokens": {
+        "prompt_tokens": 1147,
+        "completion_tokens": 259
+      },
+      "saida": {
+        "empresa": null,
+        "setor": "móveis",
+        "eh_industria": true,
+        "funcionarios": 70,
+        "cargo": "sócio",
+        "papel_decisao": "decisor",
+        "dor": "precisamos de um ERP",
+        "pedido_explicito": "material",
+        "prazo_texto": "segundo semestre do ano que vem",
+        "prazo_meses": 12,
+        "orcamento": "sem_orcamento",
+        "sistema_atual": "planilhas e um sistema antigo de faturamento",
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "funcionarios",
+            "trecho": "temos 70 funcionários"
+          },
+          {
+            "campo": "cargo",
+            "trecho": "sou sócio"
+          },
+          {
+            "campo": "papel_decisao",
+            "trecho": "sou sócio"
+          },
+          {
+            "campo": "dor",
+            "trecho": "sei que precisamos de um ERP"
+          },
+          {
+            "campo": "pedido_explicito",
+            "trecho": "Queria entender por cima como funciona a implantação e quanto tempo leva."
+          },
+          {
+            "campo": "prazo_texto",
+            "trecho": "talvez no segundo semestre do ano que vem"
+          },
+          {
+            "campo": "orcamento",
+            "trecho": "este ano não tem verba"
+          },
+          {
+            "campo": "sistema_atual",
+            "trecho": "controlamos tudo em planilhas e um sistema antigo de faturamento"
+          }
+        ]
+      },
+      "ms": 4670
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "score_diferente_da_soma"
+      ],
+      "tokens": {
+        "prompt_tokens": 935,
+        "completion_tokens": 193
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "dor",
+            "pontos": 2
+          },
+          {
+            "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+            "pontos": 2
+          },
+          {
+            "criterio": "prazo de 4 a 12 meses",
+            "pontos": 1
+          },
+          {
+            "criterio": "papel_decisao = 'decisor'",
+            "pontos": 2
+          },
+          {
+            "criterio": "porte no perfil (50 a 1.000 funcionários)",
+            "pontos": 1
+          },
+          {
+            "criterio": "é indústria",
+            "pontos": 1
+          },
+          {
+            "criterio": "orcamento = 'sem_orcamento'",
+            "pontos": -1
+          },
+          {
+            "criterio": "ajuste de faixa para morno",
+            "pontos": 0
+          }
+        ],
+        "score": 6,
+        "justificativa": "O lead apresenta uma dor clara e um pedido explícito, mas o prazo de decisão é longo e não possui orçamento, o que limita seu potencial. O score foi ajustado para se manter na faixa morna."
+      },
+      "ms": 3121
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1259,
+        "completion_tokens": 102
+      },
+      "saida": {
+        "acao": "qualificar_mais",
+        "responsavel": "sdr",
+        "prazo_contato": "ate_1_semana",
+        "mensagem_sugerida": "Olá! Vi que você está interessado em entender mais sobre a implantação do ERP e o tempo que isso leva. Gostaria de conversar para entender melhor seu prazo e orçamento para que possamos ajudar da melhor forma possível?",
+        "motivo": "interesse em entender a implantação e tempo, mas sem verba e com prazo de decisão para o ano que vem."
+      },
+      "ms": 1535
+    }
+  ],
+  "resultado": {
+    "classificacao": "morno",
+    "motivo_classificacao": "interesse em entender a implantação e tempo, mas sem verba e com prazo de decisão para o ano que vem.",
+    "extracao": {
+      "empresa": null,
+      "setor": "móveis",
+      "eh_industria": true,
+      "funcionarios": 70,
+      "cargo": "sócio",
+      "papel_decisao": "decisor",
+      "dor": "precisamos de um ERP",
+      "pedido_explicito": "material",
+      "prazo_texto": "segundo semestre do ano que vem",
+      "prazo_meses": 12,
+      "orcamento": "sem_orcamento",
+      "sistema_atual": "planilhas e um sistema antigo de faturamento",
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "funcionarios",
+          "trecho": "temos 70 funcionários"
+        },
+        {
+          "campo": "cargo",
+          "trecho": "sou sócio"
+        },
+        {
+          "campo": "papel_decisao",
+          "trecho": "sou sócio"
+        },
+        {
+          "campo": "dor",
+          "trecho": "sei que precisamos de um ERP"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "Queria entender por cima como funciona a implantação e quanto tempo leva."
+        },
+        {
+          "campo": "prazo_texto",
+          "trecho": "talvez no segundo semestre do ano que vem"
+        },
+        {
+          "campo": "orcamento",
+          "trecho": "este ano não tem verba"
+        },
+        {
+          "campo": "sistema_atual",
+          "trecho": "controlamos tudo em planilhas e um sistema antigo de faturamento"
+        }
+      ]
+    },
+    "score": 6,
+    "criterios_score": [
+      {
+        "criterio": "dor",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo de 4 a 12 meses",
+        "pontos": 1
+      },
+      {
+        "criterio": "papel_decisao = 'decisor'",
+        "pontos": 2
+      },
+      {
+        "criterio": "porte no perfil (50 a 1.000 funcionários)",
+        "pontos": 1
+      },
+      {
+        "criterio": "é indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "orcamento = 'sem_orcamento'",
+        "pontos": -1
+      },
+      {
+        "criterio": "ajuste de faixa para morno",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "O lead apresenta uma dor clara e um pedido explícito, mas o prazo de decisão é longo e não possui orçamento, o que limita seu potencial. O score foi ajustado para se manter na faixa morna.",
+    "acao": "qualificar_mais",
+    "responsavel": "sdr",
+    "prazo_contato": "ate_1_semana",
+    "mensagem_sugerida": "Olá! Vi que você está interessado em entender mais sobre a implantação do ERP e o tempo que isso leva. Gostaria de conversar para entender melhor seu prazo e orçamento para que possamos ajudar da melhor forma possível?",
+    "motivo_acao": "interesse em entender a implantação e tempo, mas sem verba e com prazo de decisão para o ano que vem."
+  },
+  "tokens": {
+    "prompt_tokens": 4038,
+    "completion_tokens": 588
+  },
+  "custo": 0.0009585,
+  "ms": 10225
+}

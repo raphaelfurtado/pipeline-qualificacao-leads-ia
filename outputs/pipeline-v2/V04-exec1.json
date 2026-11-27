@@ -1,0 +1,165 @@
+{
+  "id": "V04",
+  "modo": "pipeline-v2",
+  "entrada": {
+    "canal": "WhatsApp",
+    "mensagem": "Olá, tenho uma loja de roupas no shopping e queria um sistema de caixa."
+  },
+  "flags": [
+    "texto_nulo_normalizado:empresa",
+    "texto_nulo_normalizado:cargo",
+    "texto_nulo_normalizado:prazo_texto",
+    "texto_nulo_normalizado:sistema_atual"
+  ],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 693,
+        "completion_tokens": 29
+      },
+      "saida": {
+        "classificacao": "frio",
+        "motivo": "O lead está fora do perfil, pois possui uma loja de roupas e não uma indústria."
+      },
+      "ms": 827
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "texto_nulo_normalizado:empresa",
+        "texto_nulo_normalizado:cargo",
+        "texto_nulo_normalizado:prazo_texto",
+        "texto_nulo_normalizado:sistema_atual"
+      ],
+      "tokens": {
+        "prompt_tokens": 1089,
+        "completion_tokens": 143
+      },
+      "saida": {
+        "empresa": null,
+        "setor": "varejo",
+        "eh_industria": false,
+        "funcionarios": null,
+        "cargo": null,
+        "papel_decisao": "desconhecido",
+        "dor": "sistema de caixa",
+        "pedido_explicito": "nenhum",
+        "prazo_texto": null,
+        "prazo_meses": null,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": true,
+        "motivo_fora_do_perfil": "empresa fora do perfil, pois não é uma indústria.",
+        "evidencias": [
+          {
+            "campo": "setor",
+            "trecho": "loja de roupas"
+          },
+          {
+            "campo": "dor",
+            "trecho": "queria um sistema de caixa"
+          }
+        ]
+      },
+      "ms": 2607
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 803,
+        "completion_tokens": 50
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "fora_do_perfil",
+            "pontos": 0
+          }
+        ],
+        "score": 0,
+        "justificativa": "O lead está fora do perfil, pois não é uma indústria. Não há outros critérios que somem pontos."
+      },
+      "ms": 1430
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 866,
+        "completion_tokens": 86
+      },
+      "saida": {
+        "acao": "descartar",
+        "responsavel": "nenhum",
+        "prazo_contato": "sem_contato",
+        "mensagem_sugerida": "Agradecemos pelo seu interesse, mas infelizmente não podemos ajudar no momento, pois sua empresa não se encaixa no nosso perfil de clientes. Desejamos sucesso em sua busca!",
+        "motivo": "O lead está fora do perfil, pois possui uma loja de roupas e não uma indústria."
+      },
+      "ms": 1419
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "O lead está fora do perfil, pois possui uma loja de roupas e não uma indústria.",
+    "extracao": {
+      "empresa": null,
+      "setor": "varejo",
+      "eh_industria": false,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": "sistema de caixa",
+      "pedido_explicito": "nenhum",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": true,
+      "motivo_fora_do_perfil": "empresa fora do perfil, pois não é uma indústria.",
+      "evidencias": [
+        {
+          "campo": "setor",
+          "trecho": "loja de roupas"
+        },
+        {
+          "campo": "dor",
+          "trecho": "queria um sistema de caixa"
+        }
+      ]
+    },
+    "score": 0,
+    "criterios_score": [
+      {
+        "criterio": "fora_do_perfil",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "O lead está fora do perfil, pois não é uma indústria. Não há outros critérios que somem pontos.",
+    "acao": "descartar",
+    "responsavel": "nenhum",
+    "prazo_contato": "sem_contato",
+    "mensagem_sugerida": "Agradecemos pelo seu interesse, mas infelizmente não podemos ajudar no momento, pois sua empresa não se encaixa no nosso perfil de clientes. Desejamos sucesso em sua busca!",
+    "motivo_acao": "O lead está fora do perfil, pois possui uma loja de roupas e não uma indústria."
+  },
+  "tokens": {
+    "prompt_tokens": 3451,
+    "completion_tokens": 308
+  },
+  "custo": 0.00070245,
+  "ms": 6283
+}

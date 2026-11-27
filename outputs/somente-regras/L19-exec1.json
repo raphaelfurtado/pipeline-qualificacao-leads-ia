@@ -1,0 +1,45 @@
+{
+  "id": "L19",
+  "modo": "somente-regras",
+  "entrada": {
+    "canal": "chat do site",
+    "mensagem": "asdkjh qwe 123 promoção imperdível clique aqui www.ganhe-dinheiro.xyz"
+  },
+  "flags": [],
+  "etapas": [],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "Regra: sinais de fora do perfil (estudante, emprego, fornecedor ou spam).",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": null,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "nenhum",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": true,
+      "motivo_fora_do_perfil": "Regra: sinal de fora do perfil.",
+      "evidencias": []
+    },
+    "score": 0,
+    "criterios_score": [],
+    "justificativa_score": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras).",
+    "acao": "descartar",
+    "responsavel": "nenhum",
+    "prazo_contato": "sem_contato",
+    "mensagem_sugerida": "Olá! Obrigado pela mensagem. No momento, não temos como ajudar com esse pedido.",
+    "motivo_acao": "Ação definida pela matriz de decisão (fallback por regras)."
+  },
+  "tokens": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "custo": 0,
+  "ms": 0
+}

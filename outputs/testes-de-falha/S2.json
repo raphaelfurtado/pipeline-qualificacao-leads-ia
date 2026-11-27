@@ -1,0 +1,180 @@
+{
+  "id": "L07",
+  "modo": "pipeline-v2",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Prezados, sou gerente de TI da Plastimax Indústria de Plásticos, com 420 funcionários em duas plantas (Joinville e Curitiba). Hoje usamos o Protheus, mas o custo de customização ficou insustentável e a diretoria aprovou a troca de sistema no orçamento de 2027, com início da implantação previsto para fevereiro. Eu conduzo a avaliação técnica, mas a decisão final é do nosso diretor financeiro, Carlos. Precisamos de integração com o MES do chão de fábrica e emissão de NF-e. Vocês conseguem fazer uma demonstração para mim e para o Carlos nas próximas duas semanas? Também gostaríamos de uma estimativa de preço para 60 usuários."
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 816,
+        "completion_tokens": 40
+      },
+      "saida": {
+        "classificacao": "quente",
+        "motivo": "A diretoria aprovou a troca de sistema no orçamento de 2027 e há um pedido claro de demonstração e estimativa de preço."
+      },
+      "ms": 959
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "fallback (erro na etapa)",
+      "tentativas": 2,
+      "erros": [
+        "tentativa 1: JSON inválido: Unterminated string in JSON at position 25 (line 1 column 26)",
+        "tentativa 2: JSON inválido: Unterminated string in JSON at position 25 (line 1 column 26)"
+      ],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "saida": {
+        "empresa": null,
+        "setor": null,
+        "eh_industria": true,
+        "funcionarios": 420,
+        "cargo": "gerente",
+        "papel_decisao": "influenciador",
+        "dor": "necessidade citada na mensagem",
+        "pedido_explicito": "preco",
+        "prazo_texto": null,
+        "prazo_meses": null,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": []
+      },
+      "ms": 1
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 758,
+        "completion_tokens": 159
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "dor",
+            "pontos": 2
+          },
+          {
+            "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+            "pontos": 2
+          },
+          {
+            "criterio": "papel_decisao = influenciador",
+            "pontos": 1
+          },
+          {
+            "criterio": "porte no perfil (50 a 1.000 funcionários)",
+            "pontos": 1
+          },
+          {
+            "criterio": "eh_industria = true",
+            "pontos": 1
+          },
+          {
+            "criterio": "orcamento = nao_informado",
+            "pontos": 0
+          }
+        ],
+        "score": 7,
+        "justificativa": "O lead apresenta uma necessidade clara e um pedido explícito, mas ocupa o papel de influenciador, o que reduz um pouco o score. O resultado final se mantém dentro da faixa de 'quente'."
+      },
+      "ms": 2652
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 979,
+        "completion_tokens": 95
+      },
+      "saida": {
+        "acao": "agendar_demonstracao",
+        "responsavel": "executivo_de_vendas",
+        "prazo_contato": "hoje",
+        "mensagem_sugerida": "Olá! Entendemos que a diretoria aprovou a troca de sistema e que você está interessado em uma demonstração e estimativa de preço. Vamos agendar uma demonstração para que possamos apresentar nossas soluções?",
+        "motivo": "O lead pediu explicitamente uma demonstração e estimativa de preço."
+      },
+      "ms": 1737
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "A diretoria aprovou a troca de sistema no orçamento de 2027 e há um pedido claro de demonstração e estimativa de preço.",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": true,
+      "funcionarios": 420,
+      "cargo": "gerente",
+      "papel_decisao": "influenciador",
+      "dor": "necessidade citada na mensagem",
+      "pedido_explicito": "preco",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": []
+    },
+    "score": 7,
+    "criterios_score": [
+      {
+        "criterio": "dor",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+        "pontos": 2
+      },
+      {
+        "criterio": "papel_decisao = influenciador",
+        "pontos": 1
+      },
+      {
+        "criterio": "porte no perfil (50 a 1.000 funcionários)",
+        "pontos": 1
+      },
+      {
+        "criterio": "eh_industria = true",
+        "pontos": 1
+      },
+      {
+        "criterio": "orcamento = nao_informado",
+        "pontos": 0
+      }
+    ],
+    "justificativa_score": "O lead apresenta uma necessidade clara e um pedido explícito, mas ocupa o papel de influenciador, o que reduz um pouco o score. O resultado final se mantém dentro da faixa de 'quente'.",
+    "acao": "agendar_demonstracao",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "hoje",
+    "mensagem_sugerida": "Olá! Entendemos que a diretoria aprovou a troca de sistema e que você está interessado em uma demonstração e estimativa de preço. Vamos agendar uma demonstração para que possamos apresentar nossas soluções?",
+    "motivo_acao": "O lead pediu explicitamente uma demonstração e estimativa de preço."
+  },
+  "tokens": {
+    "prompt_tokens": 2553,
+    "completion_tokens": 294
+  },
+  "custo": 0.00055935,
+  "ms": 5349
+}

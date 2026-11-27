@@ -1,0 +1,184 @@
+{
+  "id": "L13",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "WhatsApp",
+    "mensagem": "Sou dono de uma pequena serralheria com 8 funcionários e quero organizar o estoque e as notas. Vocês atendem empresas do meu tamanho? Preciso para já."
+  },
+  "flags": [
+    "score_diferente_da_soma",
+    "texto_nulo_normalizado:empresa",
+    "texto_nulo_normalizado:sistema_atual"
+  ],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "frio",
+          "motivo": "Fora do perfil, empresa com menos de 20 funcionários."
+        },
+        "extracao": {
+          "empresa": "null",
+          "setor": "serralheria",
+          "eh_industria": true,
+          "funcionarios": 8,
+          "cargo": "dono",
+          "papel_decisao": "decisor",
+          "dor": "organizar o estoque e as notas",
+          "pedido_explicito": "nenhum",
+          "prazo_texto": "para já",
+          "prazo_meses": null,
+          "orcamento": "nao_informado",
+          "sistema_atual": "null",
+          "fora_do_perfil": true,
+          "motivo_fora_do_perfil": "empresa com menos de 20 funcionários",
+          "evidencias": [
+            {
+              "campo": "funcionarios",
+              "trecho": "8 funcionários"
+            },
+            {
+              "campo": "perfil",
+              "trecho": "pequena serralheria"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "dor clara",
+              "pontos": 2
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 0
+            },
+            {
+              "criterio": "prazo ≤ 3 meses",
+              "pontos": 2
+            },
+            {
+              "criterio": "decisor",
+              "pontos": 2
+            },
+            {
+              "criterio": "porte de 50 a 1.000",
+              "pontos": -1
+            },
+            {
+              "criterio": "indústria",
+              "pontos": 1
+            },
+            {
+              "criterio": "sem orçamento",
+              "pontos": -1
+            },
+            {
+              "criterio": "fora do perfil",
+              "pontos": -2
+            }
+          ],
+          "score": 1,
+          "justificativa": "A lead apresenta uma dor clara e é o decisor, mas está fora do perfil por ter menos de 20 funcionários."
+        },
+        "acao": {
+          "acao": "descartar",
+          "responsavel": "nenhum",
+          "prazo_contato": "sem_contato",
+          "mensagem_sugerida": "Agradecemos o contato, mas no momento não atendemos empresas com menos de 20 funcionários. Se precisar de informações futuras, estamos à disposição!",
+          "motivo": "Fora do perfil."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "Fora do perfil, empresa com menos de 20 funcionários.",
+    "extracao": {
+      "empresa": "null",
+      "setor": "serralheria",
+      "eh_industria": true,
+      "funcionarios": 8,
+      "cargo": "dono",
+      "papel_decisao": "decisor",
+      "dor": "organizar o estoque e as notas",
+      "pedido_explicito": "nenhum",
+      "prazo_texto": "para já",
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": "null",
+      "fora_do_perfil": true,
+      "motivo_fora_do_perfil": "empresa com menos de 20 funcionários",
+      "evidencias": [
+        {
+          "campo": "funcionarios",
+          "trecho": "8 funcionários"
+        },
+        {
+          "campo": "perfil",
+          "trecho": "pequena serralheria"
+        }
+      ]
+    },
+    "score": 1,
+    "criterios_score": [
+      {
+        "criterio": "dor clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 0
+      },
+      {
+        "criterio": "prazo ≤ 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 2
+      },
+      {
+        "criterio": "porte de 50 a 1.000",
+        "pontos": -1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "sem orçamento",
+        "pontos": -1
+      },
+      {
+        "criterio": "fora do perfil",
+        "pontos": -2
+      }
+    ],
+    "justificativa_score": "A lead apresenta uma dor clara e é o decisor, mas está fora do perfil por ter menos de 20 funcionários.",
+    "acao": "descartar",
+    "responsavel": "nenhum",
+    "prazo_contato": "sem_contato",
+    "mensagem_sugerida": "Agradecemos o contato, mas no momento não atendemos empresas com menos de 20 funcionários. Se precisar de informações futuras, estamos à disposição!",
+    "motivo_acao": "Fora do perfil."
+  },
+  "tokens": {
+    "prompt_tokens": 1219,
+    "completion_tokens": 388,
+    "total_tokens": 1607,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.00041565,
+  "ms": 5192
+}

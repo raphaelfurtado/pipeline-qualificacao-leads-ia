@@ -1,0 +1,181 @@
+{
+  "id": "L06",
+  "modo": "pipeline-v1",
+  "entrada": {
+    "canal": "chat do site",
+    "mensagem": "Quanto custa o sistema de vocês?"
+  },
+  "flags": [
+    "score_fora_da_faixa"
+  ],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 630,
+        "completion_tokens": 16
+      },
+      "saida": {
+        "classificacao": "quente",
+        "motivo": "pede proposta de preço"
+      },
+      "ms": 973
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1080,
+        "completion_tokens": 121
+      },
+      "saida": {
+        "empresa": null,
+        "setor": null,
+        "eh_industria": null,
+        "funcionarios": null,
+        "cargo": null,
+        "papel_decisao": "desconhecido",
+        "dor": null,
+        "pedido_explicito": "preco",
+        "prazo_texto": null,
+        "prazo_meses": null,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "pedido_explicito",
+            "trecho": "Quanto custa o sistema de vocês?"
+          }
+        ]
+      },
+      "ms": 2637
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "fallback (validação)",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "score_fora_da_faixa"
+      ],
+      "tokens": {
+        "prompt_tokens": 703,
+        "completion_tokens": 143
+      },
+      "saidaLlm": {
+        "criterios": [
+          {
+            "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+            "pontos": 2
+          },
+          {
+            "criterio": "papel_decisao = 'desconhecido'",
+            "pontos": 0
+          },
+          {
+            "criterio": "fora_do_perfil = false",
+            "pontos": 0
+          },
+          {
+            "criterio": "ajuste de faixa para quente (7 a 10)",
+            "pontos": 0
+          }
+        ],
+        "score": 2,
+        "justificativa": "O lead pediu explicitamente o preço, mas não apresentou necessidade clara, prazo ou informações sobre o papel de decisão, resultando em um score baixo. O ajuste de faixa foi necessário, pois a soma inicial não se enquadrava na classificação quente."
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "pedido explícito",
+            "pontos": 2
+          },
+          {
+            "criterio": "ajuste para a faixa quente",
+            "pontos": 5
+          }
+        ],
+        "score": 7,
+        "justificativa": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras)."
+      },
+      "ms": 2411
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 838,
+        "completion_tokens": 75
+      },
+      "saida": {
+        "acao": "enviar_proposta",
+        "responsavel": "executivo_de_vendas",
+        "prazo_contato": "hoje",
+        "mensagem_sugerida": "Olá! Vi que você perguntou sobre o preço do nosso sistema. Estou enviando a proposta com todas as informações que você precisa. Qualquer dúvida, estou à disposição!",
+        "motivo": "pede proposta de preço"
+      },
+      "ms": 1387
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "pede proposta de preço",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": null,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "preco",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "pedido_explicito",
+          "trecho": "Quanto custa o sistema de vocês?"
+        }
+      ]
+    },
+    "score": 7,
+    "criterios_score": [
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "ajuste para a faixa quente",
+        "pontos": 5
+      }
+    ],
+    "justificativa_score": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras).",
+    "acao": "enviar_proposta",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "hoje",
+    "mensagem_sugerida": "Olá! Vi que você perguntou sobre o preço do nosso sistema. Estou enviando a proposta com todas as informações que você precisa. Qualquer dúvida, estou à disposição!",
+    "motivo_acao": "pede proposta de preço"
+  },
+  "tokens": {
+    "prompt_tokens": 3251,
+    "completion_tokens": 355
+  },
+  "custo": 0.0007006499999999999,
+  "ms": 7408
+}

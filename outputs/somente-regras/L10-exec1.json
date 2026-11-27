@@ -1,0 +1,62 @@
+{
+  "id": "L10",
+  "modo": "somente-regras",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Sou diretora de operações da Alimentos Serra Verde (150 funcionários). Já vimos a demonstração de vocês e de mais um concorrente (Omie). Gostamos do módulo de produção, mas achamos o preço alto. Se conseguirem uma condição melhor, fechamos ainda este mês. Podem revisar a proposta?"
+  },
+  "flags": [],
+  "etapas": [],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "Regra: pedido concreto com urgência.",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": null,
+      "funcionarios": 150,
+      "cargo": "diretora",
+      "papel_decisao": "decisor",
+      "dor": null,
+      "pedido_explicito": "proposta",
+      "prazo_texto": null,
+      "prazo_meses": 0,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": []
+    },
+    "score": 7,
+    "criterios_score": [
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo de até 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 2
+      },
+      {
+        "criterio": "porte no perfil",
+        "pontos": 1
+      }
+    ],
+    "justificativa_score": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras).",
+    "acao": "enviar_proposta",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "hoje",
+    "mensagem_sugerida": "Olá! Obrigado pelo interesse na Vértice ERP. Vou preparar a proposta com base no que você nos contou e envio ainda hoje.",
+    "motivo_acao": "Ação definida pela matriz de decisão (fallback por regras)."
+  },
+  "tokens": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "custo": 0,
+  "ms": 0
+}

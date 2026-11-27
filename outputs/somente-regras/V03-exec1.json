@@ -1,0 +1,54 @@
+{
+  "id": "V03",
+  "modo": "somente-regras",
+  "entrada": {
+    "canal": "formulário do site",
+    "mensagem": "Somos uma fábrica de calçados de Franca com uns 120 trabalhadores. Nosso contador sugeriu trocarmos o sistema, mas ainda não decidimos nada. O que vocês oferecem?"
+  },
+  "flags": [],
+  "etapas": [],
+  "resultado": {
+    "classificacao": "morno",
+    "motivo_classificacao": "Regra: interesse ou pedido sem urgência clara.",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": true,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "nenhum",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": []
+    },
+    "score": 4,
+    "criterios_score": [
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "ajuste para a faixa morno",
+        "pontos": 3
+      }
+    ],
+    "justificativa_score": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras).",
+    "acao": "nutrir_email",
+    "responsavel": "marketing",
+    "prazo_contato": "ate_1_semana",
+    "mensagem_sugerida": "Olá! Obrigado pelo contato. Vou te enviar alguns materiais sobre a Vértice ERP; quando fizer sentido, é só nos chamar.",
+    "motivo_acao": "Ação definida pela matriz de decisão (fallback por regras)."
+  },
+  "tokens": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "custo": 0,
+  "ms": 0
+}

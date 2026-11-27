@@ -1,0 +1,237 @@
+{
+  "id": "L20",
+  "modo": "pipeline-v2",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Sou consultor e represento um cliente, uma indústria de 500 funcionários. Ele quer trocar de ERP no próximo trimestre e me pediu para solicitar uma proposta em nome dele, sem revelar o nome por enquanto."
+  },
+  "flags": [
+    "texto_nulo_normalizado:empresa",
+    "texto_nulo_normalizado:setor",
+    "texto_nulo_normalizado:sistema_atual",
+    "texto_nulo_normalizado:motivo_fora_do_perfil"
+  ],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 718,
+        "completion_tokens": 27
+      },
+      "saida": {
+        "classificacao": "quente",
+        "motivo": "Ele quer trocar de ERP no próximo trimestre e me pediu para solicitar uma proposta."
+      },
+      "ms": 904
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "texto_nulo_normalizado:empresa",
+        "texto_nulo_normalizado:setor",
+        "texto_nulo_normalizado:sistema_atual",
+        "texto_nulo_normalizado:motivo_fora_do_perfil"
+      ],
+      "tokens": {
+        "prompt_tokens": 1114,
+        "completion_tokens": 208
+      },
+      "saida": {
+        "empresa": null,
+        "setor": null,
+        "eh_industria": true,
+        "funcionarios": 500,
+        "cargo": "consultor",
+        "papel_decisao": "influenciador",
+        "dor": "trocar de ERP",
+        "pedido_explicito": "proposta",
+        "prazo_texto": "próximo trimestre",
+        "prazo_meses": 3,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "funcionarios",
+            "trecho": "uma indústria de 500 funcionários"
+          },
+          {
+            "campo": "papel_decisao",
+            "trecho": "Sou consultor e represento um cliente"
+          },
+          {
+            "campo": "dor",
+            "trecho": "Ele quer trocar de ERP"
+          },
+          {
+            "campo": "pedido_explicito",
+            "trecho": "me pediu para solicitar uma proposta em nome dele"
+          },
+          {
+            "campo": "prazo_texto",
+            "trecho": "no próximo trimestre"
+          },
+          {
+            "campo": "prazo_meses",
+            "trecho": "próximo trimestre"
+          }
+        ]
+      },
+      "ms": 3993
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 908,
+        "completion_tokens": 139
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "dor",
+            "pontos": 2
+          },
+          {
+            "criterio": "pedido_explicito",
+            "pontos": 2
+          },
+          {
+            "criterio": "prazo_meses",
+            "pontos": 2
+          },
+          {
+            "criterio": "papel_decisao",
+            "pontos": 1
+          },
+          {
+            "criterio": "porte no perfil",
+            "pontos": 1
+          },
+          {
+            "criterio": "eh_industria",
+            "pontos": 1
+          }
+        ],
+        "score": 9,
+        "justificativa": "O lead apresenta uma necessidade clara de troca de ERP e um pedido explícito de proposta, com um prazo de 3 meses. Apesar de ser um influenciador e não um decisor, o score se mantém alto dentro da faixa quente."
+      },
+      "ms": 2247
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1110,
+        "completion_tokens": 87
+      },
+      "saida": {
+        "acao": "enviar_proposta",
+        "responsavel": "executivo_de_vendas",
+        "prazo_contato": "hoje",
+        "mensagem_sugerida": "Olá! Conforme sua solicitação, estou enviando a proposta para a troca de ERP que você mencionou. Fico à disposição para esclarecer qualquer dúvida e discutir os próximos passos.",
+        "motivo": "Ele quer trocar de ERP no próximo trimestre e me pediu para solicitar uma proposta."
+      },
+      "ms": 1448
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "Ele quer trocar de ERP no próximo trimestre e me pediu para solicitar uma proposta.",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": true,
+      "funcionarios": 500,
+      "cargo": "consultor",
+      "papel_decisao": "influenciador",
+      "dor": "trocar de ERP",
+      "pedido_explicito": "proposta",
+      "prazo_texto": "próximo trimestre",
+      "prazo_meses": 3,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "funcionarios",
+          "trecho": "uma indústria de 500 funcionários"
+        },
+        {
+          "campo": "papel_decisao",
+          "trecho": "Sou consultor e represento um cliente"
+        },
+        {
+          "campo": "dor",
+          "trecho": "Ele quer trocar de ERP"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "me pediu para solicitar uma proposta em nome dele"
+        },
+        {
+          "campo": "prazo_texto",
+          "trecho": "no próximo trimestre"
+        },
+        {
+          "campo": "prazo_meses",
+          "trecho": "próximo trimestre"
+        }
+      ]
+    },
+    "score": 9,
+    "criterios_score": [
+      {
+        "criterio": "dor",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido_explicito",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo_meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "papel_decisao",
+        "pontos": 1
+      },
+      {
+        "criterio": "porte no perfil",
+        "pontos": 1
+      },
+      {
+        "criterio": "eh_industria",
+        "pontos": 1
+      }
+    ],
+    "justificativa_score": "O lead apresenta uma necessidade clara de troca de ERP e um pedido explícito de proposta, com um prazo de 3 meses. Apesar de ser um influenciador e não um decisor, o score se mantém alto dentro da faixa quente.",
+    "acao": "enviar_proposta",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "hoje",
+    "mensagem_sugerida": "Olá! Conforme sua solicitação, estou enviando a proposta para a troca de ERP que você mencionou. Fico à disposição para esclarecer qualquer dúvida e discutir os próximos passos.",
+    "motivo_acao": "Ele quer trocar de ERP no próximo trimestre e me pediu para solicitar uma proposta."
+  },
+  "tokens": {
+    "prompt_tokens": 3850,
+    "completion_tokens": 461
+  },
+  "custo": 0.0008540999999999999,
+  "ms": 8592
+}

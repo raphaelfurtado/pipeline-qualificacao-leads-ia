@@ -1,0 +1,14 @@
+{
+  "name": "pipeline-qualificacao-leads",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pipeline de 4 prompts encadeados para qualificação de leads B2B, com fallbacks, validação e testes",
+  "scripts": {
+    "test": "node run.mjs",
+    "qualificar": "node qualificar.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0"
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "id": "L16",
+  "modo": "pipeline-v2",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Hi, I'm the COO of a packaging manufacturer in Mexico with 600 employees. We're looking for an ERP with production control, decision expected next quarter. Can we schedule a demo?"
+  },
+  "flags": [
+    "idioma_estrangeiro",
+    "texto_nulo_normalizado:empresa",
+    "texto_nulo_normalizado:dor",
+    "texto_nulo_normalizado:sistema_atual",
+    "score_corrigido_pela_soma",
+    "score_fora_da_faixa"
+  ],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 712,
+        "completion_tokens": 25
+      },
+      "saida": {
+        "classificacao": "frio",
+        "motivo": "Lead está fora do perfil, pois a empresa está localizada no México."
+      },
+      "ms": 1109
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "texto_nulo_normalizado:empresa",
+        "texto_nulo_normalizado:dor",
+        "texto_nulo_normalizado:sistema_atual"
+      ],
+      "tokens": {
+        "prompt_tokens": 1108,
+        "completion_tokens": 164
+      },
+      "saida": {
+        "empresa": null,
+        "setor": "embalagem",
+        "eh_industria": true,
+        "funcionarios": 600,
+        "cargo": "COO",
+        "papel_decisao": "decisor",
+        "dor": null,
+        "pedido_explicito": "demonstracao",
+        "prazo_texto": "next quarter",
+        "prazo_meses": 3,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": true,
+        "motivo_fora_do_perfil": "empresa fora do Brasil",
+        "evidencias": [
+          {
+            "campo": "cargo",
+            "trecho": "I'm the COO"
+          },
+          {
+            "campo": "funcionarios",
+            "trecho": "600 employees"
+          },
+          {
+            "campo": "pedido_explicito",
+            "trecho": "Can we schedule a demo?"
+          },
+          {
+            "campo": "prazo_texto",
+            "trecho": "decision expected next quarter"
+          }
+        ]
+      },
+      "ms": 3497
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "fallback (validação)",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "score_corrigido_pela_soma",
+        "score_fora_da_faixa"
+      ],
+      "tokens": {
+        "prompt_tokens": 842,
+        "completion_tokens": 150
+      },
+      "saidaLlm": {
+        "criterios": [
+          {
+            "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+            "pontos": 2
+          },
+          {
+            "criterio": "prazo de até 3 meses",
+            "pontos": 2
+          },
+          {
+            "criterio": "papel_decisao = 'decisor'",
+            "pontos": 2
+          },
+          {
+            "criterio": "porte no perfil (50 a 1.000 funcionários)",
+            "pontos": 1
+          },
+          {
+            "criterio": "teto fora do perfil",
+            "pontos": -3
+          }
+        ],
+        "score": 2,
+        "justificativa": "O lead está fora do perfil, pois a empresa está localizada no México, o que limita o score a 2. Apesar de ter uma necessidade clara e um prazo curto, a localização impede uma pontuação maior."
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "pedido explícito",
+            "pontos": 2
+          },
+          {
+            "criterio": "prazo de até 3 meses",
+            "pontos": 2
+          },
+          {
+            "criterio": "decisor",
+            "pontos": 2
+          },
+          {
+            "criterio": "porte no perfil",
+            "pontos": 1
+          },
+          {
+            "criterio": "indústria",
+            "pontos": 1
+          },
+          {
+            "criterio": "fora do perfil: limite de 2",
+            "pontos": -6
+          }
+        ],
+        "score": 2,
+        "justificativa": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras)."
+      },
+      "ms": 2356
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1017,
+        "completion_tokens": 87
+      },
+      "saida": {
+        "acao": "descartar",
+        "responsavel": "nenhum",
+        "prazo_contato": "sem_contato",
+        "mensagem_sugerida": "Agradecemos seu interesse em agendar uma demonstração. No entanto, infelizmente, sua empresa está localizada fora do Brasil, o que nos impede de prosseguir. Desejamos sucesso em suas buscas!",
+        "motivo": "Lead está fora do perfil, pois a empresa está localizada no México."
+      },
+      "ms": 1219
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "Lead está fora do perfil, pois a empresa está localizada no México.",
+    "extracao": {
+      "empresa": null,
+      "setor": "embalagem",
+      "eh_industria": true,
+      "funcionarios": 600,
+      "cargo": "COO",
+      "papel_decisao": "decisor",
+      "dor": null,
+      "pedido_explicito": "demonstracao",
+      "prazo_texto": "next quarter",
+      "prazo_meses": 3,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": true,
+      "motivo_fora_do_perfil": "empresa fora do Brasil",
+      "evidencias": [
+        {
+          "campo": "cargo",
+          "trecho": "I'm the COO"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "600 employees"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "Can we schedule a demo?"
+        },
+        {
+          "campo": "prazo_texto",
+          "trecho": "decision expected next quarter"
+        }
+      ]
+    },
+    "score": 2,
+    "criterios_score": [
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo de até 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 2
+      },
+      {
+        "criterio": "porte no perfil",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "fora do perfil: limite de 2",
+        "pontos": -6
+      }
+    ],
+    "justificativa_score": "Score calculado pela rubrica a partir dos dados extraídos (fallback por regras).",
+    "acao": "descartar",
+    "responsavel": "nenhum",
+    "prazo_contato": "sem_contato",
+    "mensagem_sugerida": "Agradecemos seu interesse em agendar uma demonstração. No entanto, infelizmente, sua empresa está localizada fora do Brasil, o que nos impede de prosseguir. Desejamos sucesso em suas buscas!",
+    "motivo_acao": "Lead está fora do perfil, pois a empresa está localizada no México."
+  },
+  "tokens": {
+    "prompt_tokens": 3679,
+    "completion_tokens": 426
+  },
+  "custo": 0.00080745,
+  "ms": 8181
+}

@@ -1,0 +1,163 @@
+{
+  "id": "L05",
+  "modo": "pipeline-v2",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Olá! Somos uma agência de marketing digital e gostaríamos de oferecer nossos serviços de SEO para a Vértice. Podemos marcar uma conversa?"
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 705,
+        "completion_tokens": 23
+      },
+      "saida": {
+        "classificacao": "frio",
+        "motivo": "Mensagem genérica oferecendo serviços sem necessidade clara relacionada ao ERP."
+      },
+      "ms": 976
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1101,
+        "completion_tokens": 145
+      },
+      "saida": {
+        "empresa": "Vértice",
+        "setor": "marketing digital",
+        "eh_industria": null,
+        "funcionarios": null,
+        "cargo": null,
+        "papel_decisao": "desconhecido",
+        "dor": null,
+        "pedido_explicito": "contato",
+        "prazo_texto": null,
+        "prazo_meses": null,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": true,
+        "motivo_fora_do_perfil": "empresa fora do perfil, pois é uma agência de marketing digital",
+        "evidencias": [
+          {
+            "campo": "empresa",
+            "trecho": "Vértice"
+          },
+          {
+            "campo": "pedido_explicito",
+            "trecho": "Podemos marcar uma conversa?"
+          }
+        ]
+      },
+      "ms": 2795
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 798,
+        "completion_tokens": 95
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+            "pontos": 2
+          },
+          {
+            "criterio": "teto fora do perfil",
+            "pontos": -2
+          }
+        ],
+        "score": 0,
+        "justificativa": "O lead é fora do perfil, pois se trata de uma agência de marketing digital, resultando em um score máximo de 2. Apesar do pedido explícito de contato, isso não é suficiente para aumentar o score."
+      },
+      "ms": 1897
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 915,
+        "completion_tokens": 72
+      },
+      "saida": {
+        "acao": "descartar",
+        "responsavel": "nenhum",
+        "prazo_contato": "sem_contato",
+        "mensagem_sugerida": "Agradecemos seu interesse em conversar, mas no momento não podemos atender agências de marketing digital. Desejamos sucesso em seus projetos!",
+        "motivo": "empresa fora do perfil, pois é uma agência de marketing digital"
+      },
+      "ms": 1314
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "Mensagem genérica oferecendo serviços sem necessidade clara relacionada ao ERP.",
+    "extracao": {
+      "empresa": "Vértice",
+      "setor": "marketing digital",
+      "eh_industria": null,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "contato",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": true,
+      "motivo_fora_do_perfil": "empresa fora do perfil, pois é uma agência de marketing digital",
+      "evidencias": [
+        {
+          "campo": "empresa",
+          "trecho": "Vértice"
+        },
+        {
+          "campo": "pedido_explicito",
+          "trecho": "Podemos marcar uma conversa?"
+        }
+      ]
+    },
+    "score": 0,
+    "criterios_score": [
+      {
+        "criterio": "pedido explícito de proposta, preço, demonstração ou contato",
+        "pontos": 2
+      },
+      {
+        "criterio": "teto fora do perfil",
+        "pontos": -2
+      }
+    ],
+    "justificativa_score": "O lead é fora do perfil, pois se trata de uma agência de marketing digital, resultando em um score máximo de 2. Apesar do pedido explícito de contato, isso não é suficiente para aumentar o score.",
+    "acao": "descartar",
+    "responsavel": "nenhum",
+    "prazo_contato": "sem_contato",
+    "mensagem_sugerida": "Agradecemos seu interesse em conversar, mas no momento não podemos atender agências de marketing digital. Desejamos sucesso em seus projetos!",
+    "motivo_acao": "empresa fora do perfil, pois é uma agência de marketing digital"
+  },
+  "tokens": {
+    "prompt_tokens": 3519,
+    "completion_tokens": 335
+  },
+  "custo": 0.0007288500000000001,
+  "ms": 6982
+}

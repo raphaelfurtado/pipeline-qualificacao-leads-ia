@@ -1,0 +1,177 @@
+{
+  "id": "V04",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "WhatsApp",
+    "mensagem": "Olá, tenho uma loja de roupas no shopping e queria um sistema de caixa."
+  },
+  "flags": [
+    "texto_nulo_normalizado:empresa",
+    "texto_nulo_normalizado:cargo",
+    "texto_nulo_normalizado:prazo_texto",
+    "texto_nulo_normalizado:sistema_atual"
+  ],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "frio",
+          "motivo": "Fora do perfil, pois a empresa não é uma indústria."
+        },
+        "extracao": {
+          "empresa": "null",
+          "setor": "varejo",
+          "eh_industria": false,
+          "funcionarios": null,
+          "cargo": "null",
+          "papel_decisao": "desconhecido",
+          "dor": "sistema de caixa",
+          "pedido_explicito": "nenhum",
+          "prazo_texto": "null",
+          "prazo_meses": null,
+          "orcamento": "nao_informado",
+          "sistema_atual": "null",
+          "fora_do_perfil": true,
+          "motivo_fora_do_perfil": "Não é uma indústria, mas sim uma loja de roupas.",
+          "evidencias": [
+            {
+              "campo": "setor",
+              "trecho": "loja de roupas"
+            },
+            {
+              "campo": "fora_do_perfil",
+              "trecho": "não é uma indústria"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "dor clara",
+              "pontos": 2
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 0
+            },
+            {
+              "criterio": "prazo ≤ 3 meses",
+              "pontos": 0
+            },
+            {
+              "criterio": "decisor",
+              "pontos": 0
+            },
+            {
+              "criterio": "porte de 50 a 1.000",
+              "pontos": 0
+            },
+            {
+              "criterio": "indústria",
+              "pontos": 0
+            },
+            {
+              "criterio": "sem orçamento",
+              "pontos": -1
+            }
+          ],
+          "score": 1,
+          "justificativa": "A lead expressou uma dor clara, mas está fora do perfil de cliente ideal."
+        },
+        "acao": {
+          "acao": "descartar",
+          "responsavel": "nenhum",
+          "prazo_contato": "sem_contato",
+          "mensagem_sugerida": "Agradecemos o contato, mas no momento não atendemos lojas de roupas. Desejamos sucesso em sua busca!",
+          "motivo": "Lead fora do perfil."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "Fora do perfil, pois a empresa não é uma indústria.",
+    "extracao": {
+      "empresa": "null",
+      "setor": "varejo",
+      "eh_industria": false,
+      "funcionarios": null,
+      "cargo": "null",
+      "papel_decisao": "desconhecido",
+      "dor": "sistema de caixa",
+      "pedido_explicito": "nenhum",
+      "prazo_texto": "null",
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": "null",
+      "fora_do_perfil": true,
+      "motivo_fora_do_perfil": "Não é uma indústria, mas sim uma loja de roupas.",
+      "evidencias": [
+        {
+          "campo": "setor",
+          "trecho": "loja de roupas"
+        },
+        {
+          "campo": "fora_do_perfil",
+          "trecho": "não é uma indústria"
+        }
+      ]
+    },
+    "score": 1,
+    "criterios_score": [
+      {
+        "criterio": "dor clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 0
+      },
+      {
+        "criterio": "prazo ≤ 3 meses",
+        "pontos": 0
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 0
+      },
+      {
+        "criterio": "porte de 50 a 1.000",
+        "pontos": 0
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 0
+      },
+      {
+        "criterio": "sem orçamento",
+        "pontos": -1
+      }
+    ],
+    "justificativa_score": "A lead expressou uma dor clara, mas está fora do perfil de cliente ideal.",
+    "acao": "descartar",
+    "responsavel": "nenhum",
+    "prazo_contato": "sem_contato",
+    "mensagem_sugerida": "Agradecemos o contato, mas no momento não atendemos lojas de roupas. Desejamos sucesso em sua busca!",
+    "motivo_acao": "Lead fora do perfil."
+  },
+  "tokens": {
+    "prompt_tokens": 1200,
+    "completion_tokens": 360,
+    "total_tokens": 1560,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.000396,
+  "ms": 4459
+}

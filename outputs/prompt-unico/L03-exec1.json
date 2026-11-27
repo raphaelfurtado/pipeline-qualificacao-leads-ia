@@ -1,0 +1,174 @@
+{
+  "id": "L03",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "formulário do site",
+    "mensagem": "Bom dia. Trabalho no setor de compras de uma fábrica de embalagens (uns 300 funcionários). Estamos começando a pesquisar sistemas de gestão para o ano que vem. Vocês têm material sobre o produto?"
+  },
+  "flags": [
+    "score_fora_da_faixa"
+  ],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "morno",
+          "motivo": "Interesse em sistemas de gestão, mas sem prazo próximo e sem pedido explícito."
+        },
+        "extracao": {
+          "empresa": "fábrica de embalagens",
+          "setor": "embalagens",
+          "eh_industria": true,
+          "funcionarios": 300,
+          "cargo": "setor de compras",
+          "papel_decisao": "influenciador",
+          "dor": null,
+          "pedido_explicito": "material",
+          "prazo_texto": "ano que vem",
+          "prazo_meses": 12,
+          "orcamento": "nao_informado",
+          "sistema_atual": null,
+          "fora_do_perfil": false,
+          "motivo_fora_do_perfil": null,
+          "evidencias": [
+            {
+              "campo": "interesse",
+              "trecho": "começando a pesquisar sistemas de gestão para o ano que vem"
+            },
+            {
+              "campo": "funcionarios",
+              "trecho": "uns 300 funcionários"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "dor clara",
+              "pontos": 0
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 1
+            },
+            {
+              "criterio": "prazo ≤ 3 meses",
+              "pontos": 0
+            },
+            {
+              "criterio": "decisor",
+              "pontos": 1
+            },
+            {
+              "criterio": "porte de 50 a 1.000",
+              "pontos": 1
+            },
+            {
+              "criterio": "indústria",
+              "pontos": 1
+            },
+            {
+              "criterio": "sem orçamento",
+              "pontos": -1
+            }
+          ],
+          "score": 3,
+          "justificativa": "Interesse em pesquisar sistemas de gestão, mas sem urgência e sem orçamento definido."
+        },
+        "acao": {
+          "acao": "nutrir_email",
+          "responsavel": "marketing",
+          "prazo_contato": "ate_1_semana",
+          "mensagem_sugerida": "Olá! Agradecemos seu contato. Temos materiais sobre nosso sistema de gestão que podem ser úteis para sua pesquisa. Vamos enviar algumas informações por e-mail. Se precisar de algo mais, estamos à disposição!",
+          "motivo": "Lead está pesquisando opções para o próximo ano e pode se beneficiar de informações adicionais."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "morno",
+    "motivo_classificacao": "Interesse em sistemas de gestão, mas sem prazo próximo e sem pedido explícito.",
+    "extracao": {
+      "empresa": "fábrica de embalagens",
+      "setor": "embalagens",
+      "eh_industria": true,
+      "funcionarios": 300,
+      "cargo": "setor de compras",
+      "papel_decisao": "influenciador",
+      "dor": null,
+      "pedido_explicito": "material",
+      "prazo_texto": "ano que vem",
+      "prazo_meses": 12,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "interesse",
+          "trecho": "começando a pesquisar sistemas de gestão para o ano que vem"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "uns 300 funcionários"
+        }
+      ]
+    },
+    "score": 3,
+    "criterios_score": [
+      {
+        "criterio": "dor clara",
+        "pontos": 0
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 1
+      },
+      {
+        "criterio": "prazo ≤ 3 meses",
+        "pontos": 0
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 1
+      },
+      {
+        "criterio": "porte de 50 a 1.000",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      },
+      {
+        "criterio": "sem orçamento",
+        "pontos": -1
+      }
+    ],
+    "justificativa_score": "Interesse em pesquisar sistemas de gestão, mas sem urgência e sem orçamento definido.",
+    "acao": "nutrir_email",
+    "responsavel": "marketing",
+    "prazo_contato": "ate_1_semana",
+    "mensagem_sugerida": "Olá! Agradecemos seu contato. Temos materiais sobre nosso sistema de gestão que podem ser úteis para sua pesquisa. Vamos enviar algumas informações por e-mail. Se precisar de algo mais, estamos à disposição!",
+    "motivo_acao": "Lead está pesquisando opções para o próximo ano e pode se beneficiar de informações adicionais."
+  },
+  "tokens": {
+    "prompt_tokens": 1226,
+    "completion_tokens": 399,
+    "total_tokens": 1625,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.00042329999999999993,
+  "ms": 5101
+}

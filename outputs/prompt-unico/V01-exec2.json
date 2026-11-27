@@ -1,0 +1,188 @@
+{
+  "id": "V01",
+  "modo": "prompt-unico",
+  "entrada": {
+    "canal": "e-mail",
+    "mensagem": "Boa tarde, aqui é a Fernanda, controller da Fundição Gaúcha (cerca de 230 pessoas). A diretoria liberou verba para substituir o Datasul e precisamos assinar até o fim de janeiro. Conseguem nos apresentar o sistema na terça?"
+  },
+  "flags": [],
+  "etapas": [
+    {
+      "etapa": "unico",
+      "fonte": "llm",
+      "saida": {
+        "classificacao": {
+          "classificacao": "quente",
+          "motivo": "necessidade clara e sinal de compra próxima (prazo de decisão até o fim de janeiro)"
+        },
+        "extracao": {
+          "empresa": "Fundição Gaúcha",
+          "setor": "fundição",
+          "eh_industria": true,
+          "funcionarios": 230,
+          "cargo": "controller",
+          "papel_decisao": "decisor",
+          "dor": "substituir o Datasul",
+          "pedido_explicito": "demonstracao",
+          "prazo_texto": "até o fim de janeiro",
+          "prazo_meses": 2,
+          "orcamento": "aprovado",
+          "sistema_atual": "Datasul",
+          "fora_do_perfil": false,
+          "motivo_fora_do_perfil": null,
+          "evidencias": [
+            {
+              "campo": "cargo",
+              "trecho": "controller"
+            },
+            {
+              "campo": "funcionarios",
+              "trecho": "cerca de 230 pessoas"
+            },
+            {
+              "campo": "orcamento",
+              "trecho": "a diretoria liberou verba"
+            },
+            {
+              "campo": "prazo",
+              "trecho": "precisamos assinar até o fim de janeiro"
+            },
+            {
+              "campo": "pedido",
+              "trecho": "conseguem nos apresentar o sistema na terça?"
+            }
+          ]
+        },
+        "score": {
+          "criterios": [
+            {
+              "criterio": "dor clara",
+              "pontos": 2
+            },
+            {
+              "criterio": "pedido explícito",
+              "pontos": 2
+            },
+            {
+              "criterio": "prazo ≤ 3 meses",
+              "pontos": 2
+            },
+            {
+              "criterio": "decisor",
+              "pontos": 2
+            },
+            {
+              "criterio": "porte de 50 a 1.000",
+              "pontos": 1
+            },
+            {
+              "criterio": "indústria",
+              "pontos": 1
+            }
+          ],
+          "score": 10,
+          "justificativa": "A lead apresenta uma necessidade clara de substituição de sistema, com um pedido explícito para demonstração e um prazo de decisão próximo, além de ser uma indústria dentro do perfil."
+        },
+        "acao": {
+          "acao": "agendar_demonstracao",
+          "responsavel": "executivo_de_vendas",
+          "prazo_contato": "ate_2_dias",
+          "mensagem_sugerida": "Olá Fernanda, agradecemos seu contato! Vamos agendar a demonstração do nosso sistema para terça-feira. Qual horário seria mais conveniente para você?",
+          "motivo": "interesse em apresentar o sistema rapidamente devido ao prazo de decisão."
+        }
+      }
+    }
+  ],
+  "resultado": {
+    "classificacao": "quente",
+    "motivo_classificacao": "necessidade clara e sinal de compra próxima (prazo de decisão até o fim de janeiro)",
+    "extracao": {
+      "empresa": "Fundição Gaúcha",
+      "setor": "fundição",
+      "eh_industria": true,
+      "funcionarios": 230,
+      "cargo": "controller",
+      "papel_decisao": "decisor",
+      "dor": "substituir o Datasul",
+      "pedido_explicito": "demonstracao",
+      "prazo_texto": "até o fim de janeiro",
+      "prazo_meses": 2,
+      "orcamento": "aprovado",
+      "sistema_atual": "Datasul",
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "cargo",
+          "trecho": "controller"
+        },
+        {
+          "campo": "funcionarios",
+          "trecho": "cerca de 230 pessoas"
+        },
+        {
+          "campo": "orcamento",
+          "trecho": "a diretoria liberou verba"
+        },
+        {
+          "campo": "prazo",
+          "trecho": "precisamos assinar até o fim de janeiro"
+        },
+        {
+          "campo": "pedido",
+          "trecho": "conseguem nos apresentar o sistema na terça?"
+        }
+      ]
+    },
+    "score": 10,
+    "criterios_score": [
+      {
+        "criterio": "dor clara",
+        "pontos": 2
+      },
+      {
+        "criterio": "pedido explícito",
+        "pontos": 2
+      },
+      {
+        "criterio": "prazo ≤ 3 meses",
+        "pontos": 2
+      },
+      {
+        "criterio": "decisor",
+        "pontos": 2
+      },
+      {
+        "criterio": "porte de 50 a 1.000",
+        "pontos": 1
+      },
+      {
+        "criterio": "indústria",
+        "pontos": 1
+      }
+    ],
+    "justificativa_score": "A lead apresenta uma necessidade clara de substituição de sistema, com um pedido explícito para demonstração e um prazo de decisão próximo, além de ser uma indústria dentro do perfil.",
+    "acao": "agendar_demonstracao",
+    "responsavel": "executivo_de_vendas",
+    "prazo_contato": "ate_2_dias",
+    "mensagem_sugerida": "Olá Fernanda, agradecemos seu contato! Vamos agendar a demonstração do nosso sistema para terça-feira. Qual horário seria mais conveniente para você?",
+    "motivo_acao": "interesse em apresentar o sistema rapidamente devido ao prazo de decisão."
+  },
+  "tokens": {
+    "prompt_tokens": 1238,
+    "completion_tokens": 443,
+    "total_tokens": 1681,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "custo": 0.0004515,
+  "ms": 5834
+}

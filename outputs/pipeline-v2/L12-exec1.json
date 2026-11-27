@@ -1,0 +1,151 @@
+{
+  "id": "L12",
+  "modo": "pipeline-v2",
+  "entrada": {
+    "canal": "Instagram",
+    "mensagem": "Vi o anúncio de vocês. Talvez tenha interesse."
+  },
+  "flags": [
+    "score_diferente_da_soma"
+  ],
+  "etapas": [
+    {
+      "etapa": "1-classificar",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 685,
+        "completion_tokens": 18
+      },
+      "saida": {
+        "classificacao": "frio",
+        "motivo": "sem necessidade clara, mensagem genérica"
+      },
+      "ms": 691
+    },
+    {
+      "etapa": "2-extrair",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 1081,
+        "completion_tokens": 119
+      },
+      "saida": {
+        "empresa": null,
+        "setor": null,
+        "eh_industria": null,
+        "funcionarios": null,
+        "cargo": null,
+        "papel_decisao": "desconhecido",
+        "dor": null,
+        "pedido_explicito": "nenhum",
+        "prazo_texto": null,
+        "prazo_meses": null,
+        "orcamento": "nao_informado",
+        "sistema_atual": null,
+        "fora_do_perfil": false,
+        "motivo_fora_do_perfil": null,
+        "evidencias": [
+          {
+            "campo": "pedido_explicito",
+            "trecho": "Talvez tenha interesse."
+          }
+        ]
+      },
+      "ms": 2488
+    },
+    {
+      "etapa": "3-score",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [
+        "score_diferente_da_soma"
+      ],
+      "tokens": {
+        "prompt_tokens": 755,
+        "completion_tokens": 70
+      },
+      "saida": {
+        "criterios": [
+          {
+            "criterio": "teto fora do perfil",
+            "pontos": -2
+          }
+        ],
+        "score": 0,
+        "justificativa": "O lead não apresenta necessidade clara, não fez pedido explícito e não possui informações suficientes para pontuar. Portanto, o score é ajustado para o teto de 0, conforme a classificação fria."
+      },
+      "ms": 1545
+    },
+    {
+      "etapa": "4-proxima-acao",
+      "fonte": "llm",
+      "tentativas": 1,
+      "erros": [],
+      "flags": [],
+      "tokens": {
+        "prompt_tokens": 837,
+        "completion_tokens": 82
+      },
+      "saida": {
+        "acao": "nutrir_email",
+        "responsavel": "marketing",
+        "prazo_contato": "ate_1_semana",
+        "mensagem_sugerida": "Olá! Agradecemos seu contato. Embora não tenhamos uma necessidade clara no momento, gostaríamos de compartilhar conteúdos relevantes que podem ser úteis para você. Fique à vontade para nos procurar quando precisar!",
+        "motivo": "sem necessidade clara, mensagem genérica"
+      },
+      "ms": 1431
+    }
+  ],
+  "resultado": {
+    "classificacao": "frio",
+    "motivo_classificacao": "sem necessidade clara, mensagem genérica",
+    "extracao": {
+      "empresa": null,
+      "setor": null,
+      "eh_industria": null,
+      "funcionarios": null,
+      "cargo": null,
+      "papel_decisao": "desconhecido",
+      "dor": null,
+      "pedido_explicito": "nenhum",
+      "prazo_texto": null,
+      "prazo_meses": null,
+      "orcamento": "nao_informado",
+      "sistema_atual": null,
+      "fora_do_perfil": false,
+      "motivo_fora_do_perfil": null,
+      "evidencias": [
+        {
+          "campo": "pedido_explicito",
+          "trecho": "Talvez tenha interesse."
+        }
+      ]
+    },
+    "score": 0,
+    "criterios_score": [
+      {
+        "criterio": "teto fora do perfil",
+        "pontos": -2
+      }
+    ],
+    "justificativa_score": "O lead não apresenta necessidade clara, não fez pedido explícito e não possui informações suficientes para pontuar. Portanto, o score é ajustado para o teto de 0, conforme a classificação fria.",
+    "acao": "nutrir_email",
+    "responsavel": "marketing",
+    "prazo_contato": "ate_1_semana",
+    "mensagem_sugerida": "Olá! Agradecemos seu contato. Embora não tenhamos uma necessidade clara no momento, gostaríamos de compartilhar conteúdos relevantes que podem ser úteis para você. Fique à vontade para nos procurar quando precisar!",
+    "motivo_acao": "sem necessidade clara, mensagem genérica"
+  },
+  "tokens": {
+    "prompt_tokens": 3358,
+    "completion_tokens": 289
+  },
+  "custo": 0.0006771,
+  "ms": 6155
+}
